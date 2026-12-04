@@ -1,78 +1,99 @@
-import { useState } from 'react';
-import lanesData from '../../data/lanesData.json';
-import { useLanguageContext } from '../../hooks/useLanguageContext';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { useState } from 'react'
+import lanesData from '../../data/lanesData.json'
+import { useLanguageContext } from '../../hooks/useLanguageContext'
 
 export const LanesSection = () => {
-  const { t } = useLanguageContext();
-  const [active, setActive] = useState('top');
-  const lane = lanesData.lanes.find(l => l.id === active);
+  const { t } = useLanguageContext()
+  const [active, setActive] = useState('top')
+  const lane = lanesData.lanes.find((l) => l.id === active)
 
   return (
-    <section className="py-5" style={{ background: '#010a13', color: '#f0e6d2', overflow: 'hidden' }}>
-      <div className="container">
-        <div className="row align-items-center min-vh-75">
-          
+    <section className="py-12" style={{ background: '#010a13', color: '#f0e6d2', overflow: 'hidden' }}>
+      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
+        <div className="flex flex-wrap -mx-3 [&>*]:px-3 items-center min-h-[75vh]">
           {/* COLOANA STÂNGA: Control Panel */}
-          <div className="col-lg-5 text-center text-lg-start">
-            <h2 className="display-3 fw-bold text-uppercase mb-3 italic-style" style={{ letterSpacing: '2px' }}>
+          <div className="w-full min-[992px]:w-5/12 text-center min-[992px]:text-start">
+            <h2
+              className="text-[calc(1.575rem+3.3vw)] min-[1200px]:text-[4rem] leading-[1.2] font-bold uppercase mb-4 italic-style"
+              style={{ letterSpacing: '2px' }}
+            >
               {t('lanes_header')}
             </h2>
-            <p className="mb-5 opacity-75 fw-light" style={{ maxWidth: '450px', fontSize: '0.95rem' }}>
-              There are five positions that make up the recommended team comp for the game. Each lane lends itself to certain kinds of champions and roles—try them all or lock in to the lane that calls you.
+            <p className="mb-12 opacity-75 font-light" style={{ maxWidth: '450px', fontSize: '0.95rem' }}>
+              There are five positions that make up the recommended team comp for the game. Each lane lends
+              itself to certain kinds of champions and roles—try them all or lock in to the lane that calls
+              you.
             </p>
 
-            <div className="d-flex justify-content-center justify-content-lg-start gap-3">
-              {lanesData.lanes.map(l => (
-                <div 
-                  key={l.id} 
-                  onClick={() => setActive(l.id)}
-                  className="text-center transition-all"
-                  style={{ cursor: 'pointer', width: '75px' }}
+            <ToggleGroup
+              type="single"
+              value={active}
+              onValueChange={(value) => {
+                if (value) setActive(value)
+              }}
+              aria-label={t('lanes_header')}
+              className="w-full flex-wrap justify-center gap-4 min-[992px]:justify-start"
+            >
+              {lanesData.lanes.map((l) => (
+                <ToggleGroupItem
+                  key={l.id}
+                  value={l.id}
+                  className="h-auto w-[75px] flex-col gap-0 rounded-none p-0 text-center hover:bg-transparent data-[state=on]:bg-transparent"
                 >
-                  <div className={`position-relative d-inline-block p-1 rounded-circle mb-2 ${active === l.id ? 'active-ring' : 'inactive-ring'}`}>
-                    <img 
-                      src={l.icon} 
-                      alt={l.id} 
-                      width="75" height="75" 
+                  <div
+                    className={`relative inline-block p-1 rounded-full mb-2 ${active === l.id ? 'active-ring' : 'inactive-ring'}`}
+                  >
+                    <img
+                      src={l.icon}
+                      alt={l.id}
+                      width="75"
+                      height="75"
                       style={{ filter: active === l.id ? 'none' : 'brightness(0.4) grayscale(100%)' }}
                     />
                   </div>
-                  <div className="fw-bold text-uppercase" style={{ fontSize: '0.65rem', color: active === l.id ? '#c8a84b' : '#555', letterSpacing: '1px' }}>
+                  <div
+                    className="font-bold uppercase"
+                    style={{
+                      fontSize: '0.65rem',
+                      color: active === l.id ? '#c8a84b' : '#555',
+                      letterSpacing: '1px',
+                    }}
+                  >
                     {t(`lane_${l.id}_name`)}
                   </div>
-                </div>
+                </ToggleGroupItem>
               ))}
-            </div>
+            </ToggleGroup>
           </div>
 
-          <div className="col-lg-7 position-relative text-center mt-5 mt-lg-0">
-            <div className="position-relative d-inline-block">
+          <div className="w-full min-[992px]:w-7/12 relative text-center mt-12 min-[992px]:mt-0">
+            <div className="relative inline-block">
               {/* Imaginea hărții preluată din JSON (photo) */}
-              <img 
-                src={lane?.photo} 
-                alt="Map View" 
-                className="img-fluid animate-fade-in"
-                style={{ 
-                  maxHeight: '500px', 
+              <img
+                src={lane?.photo}
+                alt="Map View"
+                className="h-auto max-w-full animate-fade-in"
+                style={{
+                  maxHeight: '500px',
                   maskImage: 'radial-gradient(circle, black 70%, transparent 100%)',
-                  WebkitMaskImage: 'radial-gradient(circle, black 70%, transparent 100%)'
+                  WebkitMaskImage: 'radial-gradient(circle, black 70%, transparent 100%)',
                 }}
               />
             </div>
 
             {/* Info Lane sub hartă */}
-            <div className="mt-4 animate-fade-in">
-              <h3 className="h4 fw-bold text-uppercase italic-style mb-2">{t(`lane_${lane.id}_name`)}</h3>
-              <p className="small opacity-75 mx-auto" style={{ maxWidth: '500px' }}>
+            <div className="mt-6 animate-fade-in">
+              <h3 className="text-[calc(1.275rem+0.3vw)] min-[1200px]:text-[1.5rem] leading-[1.2] font-bold uppercase italic-style mb-2">
+                {t(`lane_${lane.id}_name`)}
+              </h3>
+              <p className="text-[0.875em] opacity-75 mx-auto" style={{ maxWidth: '500px' }}>
                 {t(`lane_${lane.id}_desc`)}
               </p>
             </div>
           </div>
-
         </div>
       </div>
-
-    
     </section>
-  );
-};
+  )
+}

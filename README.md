@@ -22,7 +22,7 @@ Open `http://localhost:3000`. The application uses the Next.js App Router in `sr
 | Champion Gallery | Details & Lore |
 | :---: | :---: |
 | ![Champions Screenshot](./screenshots/image-2.png) | ![Champion Details Screenshot](./screenshots/image-3.png) |
-| *Adaptive Grid: col-xl-5 with LoL card aspect ratio.* | *Dynamic Rendering: Skills, Skins, and Stats.* |
+| *Adaptive Tailwind grid with LoL card proportions.* | *Dynamic Rendering: Skills, Skins, and Stats.* |
 
 | Champion Abilities | Champion Skins |
 | :---: | :---: |
@@ -56,14 +56,14 @@ Open `http://localhost:3000`. The application uses the Next.js App Router in `sr
 * `ChampContext`: Custom system for data fetching and caching for best practices.
 
 ### 🎨 Design and UI (Hextech aesthetic)
-* **Dynamic CSS Injection**: Use of the `dangerouslySetInnerHTML` method to keep styles atomic and isolated inside components.
+* **Component styles** use Tailwind CSS, inline styles, and local rules for interactive states and animations.
 * **League UI System**: Implementation of brand colors: **Hextech Gold (#c8aa55)** and **Deep Navy (#010a13)**.
-* **Responsive Grid**: Flexible column system (Bootstrap + Custom CSS) that maintains LoL card proportions regardless of resolution.
+* **Responsive Grid**: Flexible Tailwind grid that maintains LoL card proportions regardless of resolution.
 
 ### ⚙️ Detailed Business Logic
 * **Stateful URL Filtering**: Search filters (tags, sorting, query) are synchronized directly in the URL via `useSearchParams`, allowing page state to be saved.
 * **Build Tree Algorithm**: Recursive algorithm for building the object hierarchy in `ItemPopover`, using a lookup map for $O(1)$ performance.
-* **Accordion Logic**: Using dynamic `scrollHeight` via `useRef` for smooth animations of opening/closing object categories.
+* **Accordion Logic**: Radix Collapsible keeps the open item category synchronized with the URL.
 
 ---
 

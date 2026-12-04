@@ -6,47 +6,99 @@ import { RuneDetail } from '../../components/rune/RuneDetail'
 import { RuneNode } from '../../components/rune/RuneNode'
 
 const PATH_COLORS = {
-  Precision:   { accent: '#c8a84b', glow: 'rgba(200,168,75,0.3)',  dim: 'rgba(200,168,75,0.12)', ring: '#c8a84b' },
-  Domination:  { accent: '#d04455', glow: 'rgba(208,68,85,0.3)',   dim: 'rgba(208,68,85,0.12)',  ring: '#d04455' },
-  Sorcery:     { accent: '#9b72e0', glow: 'rgba(155,114,224,0.3)', dim: 'rgba(155,114,224,0.12)',ring: '#9b72e0' },
-  Resolve:     { accent: '#4caa6e', glow: 'rgba(76,170,110,0.3)',  dim: 'rgba(76,170,110,0.12)', ring: '#4caa6e' },
-  Inspiration: { accent: '#4abfcf', glow: 'rgba(74,191,207,0.3)',  dim: 'rgba(74,191,207,0.12)', ring: '#4abfcf' },
+  Precision: {
+    accent: '#c8a84b',
+    glow: 'rgba(200,168,75,0.3)',
+    dim: 'rgba(200,168,75,0.12)',
+    ring: '#c8a84b',
+  },
+  Domination: {
+    accent: '#d04455',
+    glow: 'rgba(208,68,85,0.3)',
+    dim: 'rgba(208,68,85,0.12)',
+    ring: '#d04455',
+  },
+  Sorcery: {
+    accent: '#9b72e0',
+    glow: 'rgba(155,114,224,0.3)',
+    dim: 'rgba(155,114,224,0.12)',
+    ring: '#9b72e0',
+  },
+  Resolve: { accent: '#4caa6e', glow: 'rgba(76,170,110,0.3)', dim: 'rgba(76,170,110,0.12)', ring: '#4caa6e' },
+  Inspiration: {
+    accent: '#4abfcf',
+    glow: 'rgba(74,191,207,0.3)',
+    dim: 'rgba(74,191,207,0.12)',
+    ring: '#4abfcf',
+  },
 }
-
-
-
-
 
 export const RunePathPage = () => {
   const { pathId, runeName } = useParams()
   const router = useRouter()
-  const { runes: allPaths, loading, } = useChampContext()
-  const path = allPaths.find(p => String(p.id) === String(pathId))
-  const selectedRune = path?.slots.flatMap(slot => slot.runes).find(
-    rune => rune.name.toLowerCase() === runeName?.toLowerCase()
-  ) ?? null
+  const { runes: allPaths, loading } = useChampContext()
+  const path = allPaths.find((p) => String(p.id) === String(pathId))
+  const selectedRune =
+    path?.slots
+      .flatMap((slot) => slot.runes)
+      .find((rune) => rune.name.toLowerCase() === runeName?.toLowerCase()) ?? null
 
   const handleSelectRune = (rune) => {
     router.replace(`/runes/${pathId}/${encodeURIComponent(rune.name.toLowerCase())}`, { scroll: false })
   }
 
-  const color = path ? (PATH_COLORS[path.name] || PATH_COLORS.Precision) : PATH_COLORS.Precision
+  const color = path ? PATH_COLORS[path.name] || PATH_COLORS.Precision : PATH_COLORS.Precision
 
-  if (loading) return (
-    <div className="runes-loading">
-      <div className="runes-loading-bar" />
-      <span>LOADING...</span>
-    </div>
-  )
+  if (loading)
+    return (
+      <div
+        className="runes-loading"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100vh',
+          background: '#05070a',
+          color: 'rgba(200,168,75,0.5)',
+          fontSize: '11px',
+          letterSpacing: '0.2em',
+          gap: '14px',
+          fontFamily: "'Syne', sans-serif",
+        }}
+      >
+        <div className="runes-loading-bar" style={{ overflow: 'hidden' }} />
+        <span>LOADING...</span>
+      </div>
+    )
 
-  if (!path) return (
-    <div className="runes-loading">
-      <span>Path not found</span>
-    </div>
-  )
+  if (!path)
+    return (
+      <div
+        className="runes-loading"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          height: '100vh',
+          background: '#05070a',
+          color: 'rgba(200,168,75,0.5)',
+          fontSize: '11px',
+          letterSpacing: '0.2em',
+          gap: '14px',
+          fontFamily: "'Syne', sans-serif",
+        }}
+      >
+        <span>Path not found</span>
+      </div>
+    )
 
   return (
-    <div className="runepath-page" style={{ '--accent': color.accent, '--glow': color.glow, '--dim': color.dim }}>
+    <div
+      className="runepath-page"
+      style={{ '--accent': color.accent, '--glow': color.glow, '--dim': color.dim }}
+    >
       <style>{`
         .runepath-page {
           min-height: 100vh;
@@ -57,38 +109,16 @@ export const RunePathPage = () => {
         }
 
         /* ── TOP NAV ── */
-        .runepath-nav {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          padding: 20px 32px;
-          border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
 
         .runepath-back {
-          background: none;
           border: 1px solid rgba(255,255,255,0.08);
           color: rgba(200,190,165,0.5);
-          font-family: inherit;
-          font-size: 11px;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          padding: 7px 14px;
           border-radius: 4px;
-          cursor: pointer;
-          transition: color 0.15s, border-color 0.15s;
         }
 
         .runepath-back:hover {
           color: var(--accent);
           border-color: var(--accent);
-        }
-
-        .runepath-path-tabs {
-          display: flex;
-          gap: 10px;
-          flex: 1;
-          justify-content: center;
         }
 
         .path-tab {
@@ -132,84 +162,18 @@ export const RunePathPage = () => {
         .path-tab.active img { opacity: 1; }
 
         /* ── MAIN LAYOUT ── */
-        .runepath-body {
-          display: flex;
-          flex: 1;
-          gap: 0;
-        }
 
         /* ── TREE PANEL ── */
-        .runepath-tree {
-          flex: 0 0 420px;
-          padding: 40px 32px 40px 48px;
-          border-right: 1px solid rgba(255,255,255,0.05);
-          display: flex;
-          flex-direction: column;
-          gap: 0;
-        }
-
-        .tree-path-header {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          margin-bottom: 40px;
-        }
 
         .tree-path-ring {
           width: 60px;
           height: 60px;
-          border-radius: 50%;
-          border: 2px solid var(--accent);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          background: rgba(0,0,0,0.5);
-          box-shadow: 0 0 20px var(--glow);
-          flex-shrink: 0;
         }
 
         .tree-path-ring img {
           width: 36px;
           height: 36px;
           object-fit: contain;
-        }
-
-        .tree-path-name {
-          font-size: 20px;
-          font-weight: 700;
-          letter-spacing: 0.15em;
-          text-transform: uppercase;
-          color: var(--accent);
-        }
-
-        .tree-slot {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          margin-bottom: 8px;
-          position: relative;
-        }
-
-        .tree-slot-label {
-          font-size: 9px;
-          letter-spacing: 0.25em;
-          text-transform: uppercase;
-          color: rgba(255,255,255,0.2);
-          margin-bottom: 4px;
-        }
-
-        .tree-slot-runes {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-        }
-
-        .tree-connector {
-          width: 1px;
-          height: 28px;
-          background: linear-gradient(180deg, var(--accent), transparent);
-          margin: 0 auto;
-          opacity: 0.2;
         }
 
         /* ── RUNE NODES ── */
@@ -287,13 +251,6 @@ export const RunePathPage = () => {
         }
 
         /* ── DETAIL PANEL ── */
-        .runepath-detail {
-          flex: 1;
-          padding: 48px 48px;
-          display: flex;
-          align-items: flex-start;
-          justify-content: flex-start;
-        }
 
         .rune-detail {
           max-width: 480px;
@@ -394,26 +351,12 @@ export const RunePathPage = () => {
         }
 
         /* ── LOADING ── */
-        .runes-loading {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          height: 100vh;
-          background: #05070a;
-          color: rgba(200,168,75,0.5);
-          font-size: 11px;
-          letter-spacing: 0.2em;
-          gap: 14px;
-          font-family: 'Syne', sans-serif;
-        }
 
         .runes-loading-bar {
           width: 160px;
           height: 1px;
           background: rgba(200,168,75,0.1);
           position: relative;
-          overflow: hidden;
         }
 
         .runes-loading-bar::after {
@@ -431,29 +374,57 @@ export const RunePathPage = () => {
       `}</style>
 
       {/* TOP NAV */}
-      <div className="runepath-nav">
-        <button className="runepath-back" onClick={() => router.push('/runes')}>
+      <div
+        className="runepath-nav"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '16px',
+          padding: '20px 32px',
+          borderBottom: '1px solid rgba(255,255,255,0.05)',
+        }}
+      >
+        <button
+          className="runepath-back"
+          style={{
+            background: 'none',
+            fontFamily: 'inherit',
+            fontSize: '11px',
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            padding: '7px 14px',
+            cursor: 'pointer',
+            transition: 'color 0.15s, border-color 0.15s',
+          }}
+          onClick={() => router.push('/runes')}
+        >
           ← Rune Paths
         </button>
-        <div className="runepath-path-tabs">
-          {allPaths.map(p => {
+        <div
+          className="runepath-path-tabs"
+          style={{
+            display: 'flex',
+            gap: '10px',
+            flex: '1',
+            justifyContent: 'center',
+          }}
+        >
+          {allPaths.map((p) => {
             const c = PATH_COLORS[p.name] || PATH_COLORS.Precision
             return (
               <button
                 key={p.id}
                 className={`path-tab${String(p.id) === String(pathId) ? ' active' : ''}`}
-                style={String(p.id) === String(pathId)
-                  ? { '--accent': c.accent, '--glow': c.glow, '--dim': c.dim }
-                  : {}
+                style={
+                  String(p.id) === String(pathId)
+                    ? { '--accent': c.accent, '--glow': c.glow, '--dim': c.dim }
+                    : {}
                 }
                 onClick={() => {
                   router.push(`/runes/${p.id}/${encodeURIComponent(p.name.toLowerCase())}`)
                 }}
               >
-                <img
-                  src={`https://ddragon.leagueoflegends.com/cdn/img/${p.icon}`}
-                  alt={p.name}
-                />
+                <img src={`https://ddragon.leagueoflegends.com/cdn/img/${p.icon}`} alt={p.name} />
                 {p.name}
               </button>
             )
@@ -462,28 +433,98 @@ export const RunePathPage = () => {
       </div>
 
       {/* BODY */}
-      <div className="runepath-body">
+      <div className="runepath-body" style={{ display: 'flex', flex: '1', gap: 0 }}>
         {/* LEFT: TREE */}
-        <div className="runepath-tree">
-          <div className="tree-path-header">
-            <div className="tree-path-ring">
-              <img
-                src={`https://ddragon.leagueoflegends.com/cdn/img/${path.icon}`}
-                alt={path.name}
-              />
+        <div
+          className="runepath-tree"
+          style={{
+            flex: '0 0 420px',
+            padding: '40px 32px 40px 48px',
+            borderRight: '1px solid rgba(255,255,255,0.05)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 0,
+          }}
+        >
+          <div
+            className="tree-path-header"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '16px',
+              marginBottom: '40px',
+            }}
+          >
+            <div
+              className="tree-path-ring"
+              style={{
+                borderRadius: '50%',
+                border: '2px solid var(--accent)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: 'rgba(0,0,0,0.5)',
+                boxShadow: '0 0 20px var(--glow)',
+                flexShrink: 0,
+              }}
+            >
+              <img src={`https://ddragon.leagueoflegends.com/cdn/img/${path.icon}`} alt={path.name} />
             </div>
-            <div className="tree-path-name">{path.name}</div>
+            <div
+              className="tree-path-name"
+              style={{
+                fontSize: '20px',
+                fontWeight: '700',
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
+                color: 'var(--accent)',
+              }}
+            >
+              {path.name}
+            </div>
           </div>
 
           {path.slots.map((slot, slotIdx) => (
             <div key={slotIdx}>
-              {slotIdx > 0 && <div className="tree-connector" />}
-              <div className="tree-slot">
-                <div className="tree-slot-label">
+              {slotIdx > 0 && (
+                <div
+                  className="tree-connector"
+                  style={{
+                    width: '1px',
+                    height: '28px',
+                    background: 'linear-gradient(180deg, var(--accent), transparent)',
+                    margin: '0 auto',
+                    opacity: '0.2',
+                  }}
+                />
+              )}
+              <div
+                className="tree-slot"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px',
+                  marginBottom: '8px',
+                  position: 'relative',
+                }}
+              >
+                <div
+                  className="tree-slot-label"
+                  style={{
+                    fontSize: '9px',
+                    letterSpacing: '0.25em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(255,255,255,0.2)',
+                    marginBottom: '4px',
+                  }}
+                >
                   {slotIdx === 0 ? 'Keystone' : `Slot ${slotIdx}`}
                 </div>
-                <div className="tree-slot-runes">
-                  {slot.runes.map(rune => (
+                <div
+                  className="tree-slot-runes"
+                  style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
+                >
+                  {slot.runes.map((rune) => (
                     <RuneNode
                       key={rune.id}
                       rune={rune}
@@ -500,7 +541,16 @@ export const RunePathPage = () => {
         </div>
 
         {/* RIGHT: DETAIL */}
-        <div className="runepath-detail">
+        <div
+          className="runepath-detail"
+          style={{
+            flex: '1',
+            padding: '48px 48px',
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'flex-start',
+          }}
+        >
           <RuneDetail rune={selectedRune} path={path} color={color} />
         </div>
       </div>
