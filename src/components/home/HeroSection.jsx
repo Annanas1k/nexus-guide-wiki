@@ -11,7 +11,7 @@ export const HeroSection = () => {
 
   return (
     <section
-      className="relative h-screen flex items-center text-[#f8f9fa] overflow-hidden"
+      className="relative flex min-h-[calc(100svh-var(--header-height))] items-start overflow-hidden pt-16 pb-28 text-[#f8f9fa] lg:pt-28"
       style={{
         background: `linear-gradient(rgba(1, 10, 19, 0.7), rgba(1, 10, 19, 0.7)), url(${bgUrl})`,
         backgroundSize: 'cover',
@@ -20,7 +20,7 @@ export const HeroSection = () => {
     >
       {/* Grid overlay */}
       <div
-        className="absolute w-full h-full opacity-25"
+        className="absolute inset-0 opacity-25"
         style={{
           backgroundImage: 'radial-gradient(#c8a84b 0.5px, transparent 0.5px)',
           backgroundSize: '30px 30px',

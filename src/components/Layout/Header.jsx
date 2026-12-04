@@ -24,7 +24,8 @@ export function Header() {
           href={href}
           aria-current={pathname === href ? 'page' : undefined}
           className={cn(
-            'relative block py-[25px] text-[0.8rem] font-bold tracking-[2px] uppercase transition-colors hover:text-[#f0e6d2]',
+            'relative flex items-center whitespace-nowrap text-[0.8rem] font-bold tracking-[2px] uppercase transition-colors hover:text-[#f0e6d2]',
+            inSheet ? 'py-5' : 'h-full',
             isActive
               ? 'text-[#f0e6d2] after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-[#c8a84b] after:shadow-[0_0_10px_#c8a84b]'
               : 'text-[#a0a0a0]',
@@ -38,12 +39,9 @@ export function Header() {
   }
 
   return (
-    <nav
-      className="fixed inset-x-0 top-0 z-40 border-b"
-      style={{ background: 'rgba(1, 10, 19, 0.95)', borderColor: '#c8a84b4d', backdropFilter: 'blur(10px)' }}
-    >
-      <div className="mx-auto flex min-h-[70px] w-full items-center justify-between px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-        <Link className="flex items-center gap-2 py-4" href="/">
+    <nav className="sticky top-0 z-40 border-b border-[#c8a84b4d] bg-[#010a13]/55 backdrop-blur-md">
+      <div className="mx-auto flex h-[calc(var(--header-height)-1px)] w-full max-w-[1600px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <Link className="flex shrink-0 items-center gap-2 whitespace-nowrap" href="/">
           <GiDervishSwords style={{ color: '#c8a84b', fontSize: '1.8rem' }} />
           <span
             style={{
@@ -57,9 +55,9 @@ export function Header() {
             NEXUS <span style={{ color: '#c8a84b' }}>GUIDE</span>
           </span>
         </Link>
-        <div className="hidden flex-1 items-center min-[992px]:flex">
-          <ul className="mx-auto flex gap-6">{renderLinks(false)}</ul>
-        </div>
+        <ul className="hidden h-full items-stretch gap-8 min-[992px]:flex">
+          {renderLinks(false)}
+        </ul>
 
         <Sheet>
           <SheetTrigger asChild>
