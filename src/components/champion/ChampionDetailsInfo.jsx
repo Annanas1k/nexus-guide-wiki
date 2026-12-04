@@ -1,24 +1,9 @@
-import { useUserContext } from "../../hooks/useUserContext";
 import { StatRow } from "./StatRow";
-import { FaHeart, FaRegHeart } from "react-icons/fa"
 import { getChampSplash } from '../../utils/helpers'
 import { useLanguageContext } from '../../hooks/useLanguageContext'
 
 export const ChampionDetailsInfo = ({ champion }) => {
-    const { user, toggleFavorite } = useUserContext()
     const { t } = useLanguageContext();
-
-    const isFavorite = user?.favorites?.includes(champion.id);
-
-    const handleFavoriteClick = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (!user) {
-            alert("You need to be an user!");
-            return;
-        }
-        toggleFavorite(champion.id);
-    }
 
     const difficultyLabel = champion.info.difficulty < 4 ? 'LOW' : champion.info.difficulty < 8 ? 'MEDIUM' : 'HIGH';
 
@@ -61,15 +46,6 @@ export const ChampionDetailsInfo = ({ champion }) => {
                                     <span className="stat-box-label">{t('difficulty_stats')}</span>
                                     <span className="stat-box-value">{difficultyLabel}</span>
                                 </div>
-
-                                {/* Favorite Button - Stilizat ca Action Button */}
-                                <button 
-                                    onClick={handleFavoriteClick}
-                                    className={`lol-action-btn ${isFavorite ? 'active' : ''}`}
-                                >
-                                    {isFavorite ? <FaHeart /> : <FaRegHeart />}
-                                    <span>{isFavorite ? t('delete_from_favorite') : t('add_to_favorite')}</span>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -162,27 +138,6 @@ export const ChampionDetailsInfo = ({ champion }) => {
                     font-weight: 800;
                     text-transform: uppercase;
                     font-size: 0.9rem;
-                }
-                .lol-action-btn {
-                    background: transparent;
-                    border: 1px solid #c8a84b;
-                    color: #c8a84b;
-                    padding: 12px 25px;
-                    font-weight: 800;
-                    text-transform: uppercase;
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    transition: 0.3s;
-                    font-size: 0.8rem;
-                }
-                .lol-action-btn:hover {
-                    background: rgba(200, 168, 75, 0.1);
-                    box-shadow: inset 0 0 10px rgba(200, 168, 75, 0.3);
-                }
-                .lol-action-btn.active {
-                    background: #c8a84b;
-                    color: #010a13;
                 }
                 .stats-panel-hex {
                     background: rgba(1, 10, 19, 0.8);

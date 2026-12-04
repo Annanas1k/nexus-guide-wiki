@@ -1,27 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
-import { useUserContext } from '../../hooks/useUserContext';
-import { FaHeart, FaRegHeart } from "react-icons/fa"
 import { getChampImage } from '../../utils/helpers'
 
 export const ChampionListItem = React.memo(({ champion, version }) => {
   const navigate = useNavigate();
-  const { user, toggleFavorite } = useUserContext()
-
-  const isFavorite = user?.favorites?.includes(champion.id);
-
-  const handleFavoriteClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    if (!user) {
-      alert("You need to be an user!");
-      return;
-    }
-
-    toggleFavorite(champion.id);
-  }
-
   const iconUrl = getChampImage(version, champion.id)
 
   return (
@@ -50,14 +32,6 @@ export const ChampionListItem = React.memo(({ champion, version }) => {
           <span key={tag} className="tag-badge">{tag}</span>
         ))}
       </div>
-
-      {/* Buton Favorit Stilizat */}
-      <button 
-        onClick={handleFavoriteClick}
-        className={`fav-list-btn ${isFavorite ? 'active' : ''}`}
-      >
-        {isFavorite ? <FaHeart /> : <FaRegHeart />}
-      </button>
 
       <style dangerouslySetInnerHTML={{ __html: `
         .lol-list-item {
@@ -133,25 +107,6 @@ export const ChampionListItem = React.memo(({ champion, version }) => {
           text-transform: uppercase;
           font-weight: bold;
           background: rgba(1, 10, 19, 0.6);
-        }
-
-        .fav-list-btn {
-          background: transparent;
-          border: none;
-          color: #555;
-          font-size: 1.2rem;
-          transition: 0.3s;
-          padding: 0 10px;
-        }
-
-        .fav-list-btn:hover {
-          color: #f0e6d2;
-          transform: scale(1.2);
-        }
-
-        .fav-list-btn.active {
-          color: #ff4655;
-          filter: drop-shadow(0 0 5px rgba(255, 70, 85, 0.4));
         }
       `}} />
     </div>

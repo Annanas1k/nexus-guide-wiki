@@ -6,13 +6,6 @@ An advanced web platform developed for exploring the League of Legends ecosystem
 
 ## 📸 Visual Presentation (Screenshots)
 
-### 🔐 Authentication & Security
-*Secure access interface with dynamic backgrounds (Aatrox/Yasuo) and real-time validations.*
-| Authentication | Create account |
-| :---: | :---: |
-| ![Login screenshot](./screenshots/image.png) | ![Register screenshot](./screenshots/image-1.png) |
-| *Logic: UserContext & Session persistence.* | *Logic: Input validation and labels in multiple languages.* |
-
 ### ⚔️ Champion Universe
 *Complex filtering and visualization system for champion data.*
 | Champion Gallery | Details & Lore |
@@ -48,7 +41,6 @@ An advanced web platform developed for exploring the League of Legends ecosystem
 * **Functional Components & Hooks**: Modern implementation based solely on Hooks (`useState`, `useEffect`, `useRef`).
 * **Advanced Memoization**: Using `useMemo` and `useCallback` to stabilize function references and prevent costly re-renders in lists of 160+ champions.
 * **Context API**: Centralized state management for:
-* `UserContext`: Authentication, favorites management.
 * `LanguageContext`: Custom system for switching between RO/EN.
 * `ChampContext`: Custom system for data fetching and caching for best practices.
 

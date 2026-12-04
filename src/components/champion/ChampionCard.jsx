@@ -1,28 +1,10 @@
 import { useNavigate } from "react-router"
-import { useUserContext } from "../../hooks/useUserContext"
-import { FaHeart, FaRegHeart } from "react-icons/fa"
 import {getChampLoading} from '../../utils/helpers'
 
 
 
 export const ChampionCard = ({champion}) => {
     const navigate = useNavigate()
-    const {user, toggleFavorite} = useUserContext()
-
-    const isFavorite = user?.favorites?.includes(champion.id);
-
-    const handleFavoriteClick = (e) => {
-        e.preventDefault(); 
-        e.stopPropagation();
-        
-        if (!user) {
-            alert("You need to be an user!");
-            return;
-        }
-        
-        toggleFavorite(champion.id);
-    }
-
     const cardImageUrl = getChampLoading(champion.id)
 
     return (
@@ -35,14 +17,6 @@ export const ChampionCard = ({champion}) => {
                     <img src={cardImageUrl} alt={champion.name} className="champion-img"/>
                     <div className="champion-overlay"></div>
                 </div>
-
-                {/* Buton Favorite (Inimă) stilizat */}
-                <button 
-                    onClick={handleFavoriteClick}
-                    className={`fav-button ${isFavorite ? 'is-fav' : ''}`}
-                >
-                    {isFavorite ? <FaHeart /> : <FaRegHeart />}
-                </button>
 
                 {/* Numele Champion-ului cu font League */}
                 <div className="champion-info">
@@ -117,33 +91,6 @@ export const ChampionCard = ({champion}) => {
                         font-style: italic;
                         font-size: 0.9rem;
                         text-align: center;
-                    }
-
-                    .fav-button {
-                        position: absolute;
-                        top: 10px;
-                        right: 10px;
-                        z-index: 10;
-                        background: rgba(1, 10, 19, 0.6);
-                        border: 1px solid #c8a84b4d;
-                        color: #c8a84b;
-                        width: 35px;
-                        height: 35px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        border-radius: 4px; /* Mai pătrat ca în Hextech */
-                        transition: 0.3s;
-                    }
-
-                    .fav-button:hover {
-                        background: #c8a84b;
-                        color: #010a13;
-                    }
-
-                    .is-fav {
-                        color: #ff4655 !important;
-                        border-color: #ff4655 !important;
                     }
                 `}} />
             </div>

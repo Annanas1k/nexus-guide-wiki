@@ -3,9 +3,6 @@
   "nav_champions": "Чемпионы",
   "nav_items": "Предметы",
   "nav_runes": "Руны",
-  "btn_login": "ВОЙТИ",
-  "btn_register": "РЕГИСТРАЦИЯ",
-  "btn_logout": "ВЫЙТИ",
 
   "footer_copyright_notice": "League of Legends и все связанные логотипы являются товарными знаками, знаками обслуживания и/или зарегистрированными товарными знаками Riot Games, Inc.",
   "footer_privacy": "Политика конфиденциальности",
@@ -60,8 +57,6 @@
   "gold_sort": "Золото",
   "name_sort": "Название",
 
-  "add_to_favorite": "Добавить в избранное",
-  "delete_from_favorite": "Удалить из избранного",
   "role_stats": "РОЛЬ",
   "difficulty_stats": "СЛОЖНОСТЬ",
 
@@ -106,40 +101,5 @@
   "map_title": "Изучи",
   "map_accent": "Карту",
   "map_obj_label": "Стратегическая цель",
-  "map_pro_tip": "СОВЕТ ПРОФИ",
-
-  "login_title": "ВХОД",
-  "register_title": "СОЗДАНИЕ АККАУНТА",
-  "email_label": "EMAIL АДРЕС",
-  "email_placeholder": "name@example.com",
-  "username_label": "ИМЯ ПОЛЬЗОВАТЕЛЯ",
-  "username_placeholder": "Выберите имя призывателя",
-  "password_label": "ПАРОЛЬ",
-  "password_placeholder": "Минимум 8 символов",
-  "login_btn": "ВОЙТИ",
-  "register_btn": "СОЗДАТЬ АККАУНТ",
-  "loading": "АУТЕНТИФИКАЦИЯ...",
-  "go_to_register": "ЕЩЁ НЕ С НАМИ? ПРИСОЕДИНЯЙСЯ",
-  "already_have_account": "УЖЕ ЕСТЬ АККАУНТ?",
-  "error_default": "ЧТО-ТО ПОШЛО НЕ ТАК",
-
-  "profile_rank_label": "ПРИЗЫВАТЕЛЬ",
-  "logout_btn": "ВЫЙТИ",
-  "favorites_title": "ИЗБРАННЫЕ ЧЕМПИОНЫ",
-  "search_favorites_placeholder": "ПОИСК В ИЗБРАННОМ...",
-  "view_grid": "СЕТКА",
-  "view_list": "СПИСОК",
-  "no_search_results": "В ИЗБРАННОМ НИЧЕГО НЕ НАЙДЕНО.",
-  "no_favorites_yet": "ДОБАВЬ ЧЕМПИОНОВ В ИЗБРАННОЕ, ЧТОБЫ УВИДЕТЬ ИХ ЗДЕСЬ.",
-
-  "edit_profile_title": "НАСТРОЙКИ ПРОФИЛЯ",
-  "account_info": "ИНФОРМАЦИЯ ОБ АККАУНТЕ",
-  "security_settings": "БЕЗОПАСНОСТЬ",
-  "current_password_label": "ТЕКУЩИЙ ПАРОЛЬ",
-  "new_password_label": "НОВЫЙ ПАРОЛЬ",
-  "save_changes_btn": "СОХРАНИТЬ ИЗМЕНЕНИЯ",
-  "saving_btn": "СОХРАНЕНИЕ...",
-  "cancel_btn": "ОТМЕНА",
-  "edit_profile_btn": "РЕДАКТИРОВАТЬ ПРОФИЛЬ",
-  "view_favorites": "ПОСМОТРЕТЬ ИЗБРАННОЕ"
+  "map_pro_tip": "СОВЕТ ПРОФИ"
 }

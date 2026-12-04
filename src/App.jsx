@@ -3,20 +3,14 @@ import { HomePage } from "./pages/HomePage/HomePage"
 import { Routes, Route } from "react-router"
 import {ChampionPage} from './pages/ChampionPages/ChampionPage'
 import { ChampionDetails } from "./pages/ChampionPages/ChampionDetails"
-import {Login} from './pages/auth/Login'
-import {Register} from './pages/auth/Register'
 import {Test} from './pages/test/Test'
 
 
 import "./App.css"
-import { UserProfile } from "./pages/auth/Profile"
-import { ProtectedRoute } from "./components/Layout/ProtectedRoute"
 import { NotFound } from "./pages/NotFound/NotFound"
 import { ItemsPage } from "./pages/ItemsPage/ItemsPage"
 import { RunesPage } from "./pages/RunesPage/RunesPage"
 import { RunePathPage } from "./pages/RunesPage/RunesPathPage"
-import { EditProfilePanel } from "./pages/auth/EditProfile"
-import { FavoritesList } from "./pages/auth/FavoriteList"
 function App() {
 
   return (
@@ -41,21 +35,7 @@ function App() {
           <Route path=":pathId/:runeName" element={<RunePathPage />} />
         </Route>
 
-        <Route path="/auth" >
-          <Route path="login" element={<Login />} />
-          <Route path="register" element={<Register />} />
-        </Route>
-
         <Route path="/test" element={<Test />} />
-
-        <Route element={<ProtectedRoute />}>
-            <Route path="/profile" element={<UserProfile />}>
-              <Route index element={<FavoritesList />} />
-              <Route path="edit" element={<EditProfilePanel />} />
-          </Route>
-        </Route>
-
-        
 
         <Route path="*"  element={<NotFound />}/>
       </Route>
