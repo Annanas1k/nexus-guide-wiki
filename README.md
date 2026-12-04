@@ -4,6 +4,17 @@ An advanced web platform developed for exploring the League of Legends ecosystem
 
 ---
 
+## Run locally
+
+```sh
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`. The application uses the Next.js App Router in `src/app`. For a local production check, run `npm run build` and then `npm start`.
+
+---
+
 ## 📸 Visual Presentation (Screenshots)
 
 ### ⚔️ Champion Universe

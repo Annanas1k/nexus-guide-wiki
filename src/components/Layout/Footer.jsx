@@ -1,3 +1,5 @@
+'use client'
+
 import { FaDiscord, FaReddit, FaYoutube } from "react-icons/fa";
 import { useLanguageContext } from '../../hooks/useLanguageContext';
 

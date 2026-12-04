@@ -1,7 +1,10 @@
-import { Link, useNavigate } from "react-router";
+'use client'
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export const NotFound = () => {
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const styles = {
     page404: {
@@ -68,14 +71,14 @@ export const NotFound = () => {
                 
                 <div className="d-flex justify-content-center mt-4">
                   <button 
-                    onClick={() => navigate(-1)} 
+                    onClick={() => router.back()} 
                     style={styles.btnBack}
                   >
                     ← Go Back
                   </button>
 
                   <Link 
-                    to="/" 
+                    href="/" 
                     style={styles.linkHome}
                   >
                     Go to Home

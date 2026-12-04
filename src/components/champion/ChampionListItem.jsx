@@ -1,15 +1,15 @@
 import React from 'react';
-import { useNavigate } from 'react-router';
+import { useRouter } from 'next/navigation';
 import { getChampImage } from '../../utils/helpers'
 
 export const ChampionListItem = React.memo(({ champion, version }) => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const iconUrl = getChampImage(version, champion.id)
 
   return (
     <div 
       className="lol-list-item"
-      onClick={() => navigate(`/champions/${champion.id}`)}
+      onClick={() => router.push(`/champions/${champion.id}`)}
     >
       {/* Container Imagine cu Border Hextech */}
       <div className="img-hex-wrapper">

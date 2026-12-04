@@ -1,18 +1,21 @@
+'use client'
+
 import { useMemo, useCallback } from 'react'
-import { useParams, useNavigate, useSearchParams } from 'react-router'
+import { useParams, useRouter } from 'next/navigation'
 import { useChampContext } from "../../hooks/useChampContext"
 import { ItemSidebar } from "../../components/items/ItemSidebar"
 import { ItemSectionAccordion } from "../../components/items/ItemSectionAccordion"
 import { useLanguageContext } from '../../hooks/useLanguageContext'
 
 
+import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'
+
 export const ItemsPage = () => {
   const {  t } = useLanguageContext();
   const { items, loading, version, itemTree } = useChampContext()
-  console.log(items)
   const { section } = useParams()
-  const navigate = useNavigate()
-  const [searchParams, setSearchParams] = useSearchParams()
+  const router = useRouter()
+  const [searchParams, setSearchParams] = useCatalogSearchParams()
 
   const search = searchParams.get('q') || ''
   const sort = searchParams.get('sort') || 'gold'
@@ -128,9 +131,9 @@ export const ItemsPage = () => {
   const handleSectionClick = (header) => {
     const slug = header.toLowerCase()
     if (activeSection === slug) {
-      navigate('/items', { replace: true })
+      router.replace('/items')
     } else {
-      navigate(`/items/${slug}`)
+      router.push(`/items/${encodeURIComponent(slug)}`)
     }
   }
 

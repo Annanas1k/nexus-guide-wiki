@@ -1,16 +1,16 @@
-import { useNavigate } from "react-router"
+import { useRouter } from "next/navigation"
 import {getChampLoading} from '../../utils/helpers'
 
 
 
 export const ChampionCard = ({champion}) => {
-    const navigate = useNavigate()
+    const router = useRouter()
     const cardImageUrl = getChampLoading(champion.id)
 
     return (
             <div 
                 className="champion-card-wrapper"
-                onClick={() => navigate(`/champions/${champion.id}`)}
+                onClick={() => router.push(`/champions/${champion.id}`)}
             >
                 {/* Imaginea Champion-ului cu gradient de umbră */}
                 <div className="champion-image-container">

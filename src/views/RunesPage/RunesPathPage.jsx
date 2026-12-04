@@ -1,5 +1,6 @@
-import { useState, useMemo, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router'
+'use client'
+
+import { useParams, useRouter } from 'next/navigation'
 import { useChampContext } from '../../hooks/useChampContext'
 import { RuneDetail } from '../../components/rune/RuneDetail'
 import { RuneNode } from '../../components/rune/RuneNode'
@@ -18,29 +19,15 @@ const PATH_COLORS = {
 
 export const RunePathPage = () => {
   const { pathId, runeName } = useParams()
-  const navigate = useNavigate()
+  const router = useRouter()
   const { runes: allPaths, loading, } = useChampContext()
-  const path = useMemo(
-    () => allPaths.find(p => String(p.id) === String(pathId)),
-    [allPaths, pathId]
-  )
-
-  const [selectedRune, setSelectedRune] = useState(null)
-
-  // Sync selectedRune from URL param
-  useEffect(() => {
-    if (!path || !runeName) return
-    for (const slot of path.slots) {
-      const found = slot.runes.find(
-        r => r.name.toLowerCase() === decodeURIComponent(runeName).toLowerCase()
-      )
-      if (found) { setSelectedRune(found); return }
-    }
-  }, [path, runeName])
+  const path = allPaths.find(p => String(p.id) === String(pathId))
+  const selectedRune = path?.slots.flatMap(slot => slot.runes).find(
+    rune => rune.name.toLowerCase() === runeName?.toLowerCase()
+  ) ?? null
 
   const handleSelectRune = (rune) => {
-    setSelectedRune(rune)
-    navigate(`/runes/${pathId}/${encodeURIComponent(rune.name.toLowerCase())}`, { replace: true })
+    router.replace(`/runes/${pathId}/${encodeURIComponent(rune.name.toLowerCase())}`, { scroll: false })
   }
 
   const color = path ? (PATH_COLORS[path.name] || PATH_COLORS.Precision) : PATH_COLORS.Precision
@@ -445,7 +432,7 @@ export const RunePathPage = () => {
 
       {/* TOP NAV */}
       <div className="runepath-nav">
-        <button className="runepath-back" onClick={() => navigate('/runes')}>
+        <button className="runepath-back" onClick={() => router.push('/runes')}>
           ← Rune Paths
         </button>
         <div className="runepath-path-tabs">
@@ -460,8 +447,7 @@ export const RunePathPage = () => {
                   : {}
                 }
                 onClick={() => {
-                  setSelectedRune(null)
-                  navigate(`/runes/${p.id}/${encodeURIComponent(p.name.toLowerCase())}`)
+                  router.push(`/runes/${p.id}/${encodeURIComponent(p.name.toLowerCase())}`)
                 }}
               >
                 <img

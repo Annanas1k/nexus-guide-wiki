@@ -23,10 +23,13 @@ const riotLocale = useMemo(() => {
   const [version, setVersion] = useState(null)
 
   useEffect(() => {
+    let active = true
+
     const loadData = async () => {
       try {
         setLoading(true) 
         const latestVersion = await getLatestVersion()
+        if (!active) return
         setVersion(latestVersion)
 
         const cachedVersion = localStorage.getItem('riot_version')
@@ -54,6 +57,8 @@ const riotLocale = useMemo(() => {
             fetchRunes(latestVersion, riotLocale)
           ])
 
+          if (!active) return
+
           const champsArray = Object.values(champsData)
           localStorage.setItem(`champions_data_${riotLocale}`, JSON.stringify(champsArray))
           localStorage.setItem(`items_data_${riotLocale}`, JSON.stringify(itemsData))
@@ -68,12 +73,14 @@ const riotLocale = useMemo(() => {
           setLoading(false)
         }
       } catch (err) {
+        if (!active) return
         console.error("Failed to fetch data: ", err)
         setLoading(false)
       }
     }
 
     loadData()
+    return () => { active = false }
   }, [riotLocale]) 
 
   const value = useMemo(() => ({

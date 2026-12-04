@@ -1,4 +1,6 @@
-import { useParams } from "react-router"
+'use client'
+
+import { useParams } from "next/navigation"
 import { useChampContext } from "../../hooks/useChampContext"
 import { useEffect, useState, useMemo } from "react"
 import { fetchChampionDetails } from "../../services/api"
@@ -11,7 +13,7 @@ import { LoadingSpinner } from "../NotFound/LoadingSpinner"
 export const ChampionDetails =() =>{
 
     const  {championId} = useParams()
-    const { version } = useChampContext()
+    const { version, loading } = useChampContext()
     const { locale, t } = useLanguageContext();
 const riotLocale = useMemo(() => {
   switch (locale) {
@@ -22,30 +24,36 @@ const riotLocale = useMemo(() => {
     default:
       return 'en_US';
   }
-}, [locale]);    const [champion, setChampion] = useState(null)
-    const [loading, setLoading] = useState(true)
+}, [locale]);
+    const [result, setResult] = useState(null)
 
 
-    useEffect(()=>{
-        const getDetails = async () =>{
-            if(!version) return null
-            const newChampion = await fetchChampionDetails(version, championId, riotLocale)
-            setChampion(newChampion)
-            setLoading(false)
-        }
-        if(version){
-            getDetails()
-        }
+    useEffect(() => {
+        if (!version) return
+        let active = true
+
+        fetchChampionDetails(version, championId, riotLocale).then(
+            (details) => {
+                if (active) setResult({ champion: details, championId, version, riotLocale })
+            },
+            () => {
+                if (active) setResult({ champion: null, championId, version, riotLocale })
+            }
+        )
+
+        return () => { active = false }
     }, [championId, version, riotLocale])
 
-    if(loading) return <LoadingSpinner />
-    if(!champion) return <p>{t('champ_404')}</p>
-
+    if (loading || (version && (result?.championId !== championId ||
+        result.version !== version || result.riotLocale !== riotLocale))) {
+        return <LoadingSpinner />
+    }
+    const champion = result?.champion
+    if (!champion) return <p>{t('champ_404')}</p>
 
     return(
         <>
         <div className="champion-details-wrapper">
-             {console.log(champion)}
              <ChampionDetailsInfo champion={champion} />
              <ChampionDetailsAbility champion={champion} version={version} />
              <ChampionDetailsSkins champion={champion} />

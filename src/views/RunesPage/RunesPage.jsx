@@ -1,4 +1,6 @@
-import { useNavigate } from 'react-router'
+'use client'
+
+import { useRouter } from 'next/navigation'
 import { useChampContext } from '../../hooks/useChampContext'
 import { useLanguageContext } from '../../hooks/useLanguageContext'
 import { LoadingSpinner } from '../NotFound/LoadingSpinner'
@@ -22,7 +24,7 @@ const PATH_COLORS = {
 
 export const RunesPage = () => {
   const { runes: paths, loading, } = useChampContext()
-  const navigate = useNavigate()
+  const router = useRouter()
    const { t } = useLanguageContext();
 
 
@@ -256,7 +258,7 @@ export const RunesPage = () => {
                 '--accent': color.accent,
                 '--glow': color.glow,
               }}
-              onClick={() => navigate(`/runes/${path.id}/${encodeURIComponent(path.name.toLowerCase())}`)}
+              onClick={() => router.push(`/runes/${path.id}/${encodeURIComponent(path.name.toLowerCase())}`)}
               onMouseEnter={e => {
                 e.currentTarget.style.background = color.bg
                 e.currentTarget.style.borderColor = color.accent + '40'

@@ -1,8 +1,11 @@
-import { useMemo, useState } from "react"
+'use client'
+
+import { useMemo } from "react"
 import { useChampContext } from "../../hooks/useChampContext"
 import { ChampionCard } from '../../components/champion/ChampionCard'
 import { ChampionSkeleton } from '../../components/skeletons/ChampionSkeleton'
-import { useSearchParams } from "react-router"
+import { useCatalogSearchParams } from "../../hooks/useCatalogSearchParams"
+import { useStoredPreference } from "../../hooks/useStoredPreference"
 import roles from "../../data/roles.json"
 import { ChampionListItem } from "../../components/champion/ChampionListItem"
 import { useLanguageContext } from '../../hooks/useLanguageContext'
@@ -11,10 +14,9 @@ import { FaThLarge, FaList } from 'react-icons/fa'
 export const ChampionPage = () => {
     const { t } = useLanguageContext();
     const { champions, loading, version } = useChampContext()
-    const [searchParams, setSearchParams] = useSearchParams()
+    const [searchParams, setSearchParams] = useCatalogSearchParams()
     
-    // Corecție logică: Folosim o stare inițială bazată pe localStorage
-    const [viewMode, setViewMode] = useState(() => localStorage.getItem("viewMode") || "grid")
+    const [viewMode, setViewMode] = useStoredPreference("viewMode", "grid")
 
     const query = searchParams.get("search") || ""
     const activeRole = searchParams.get("role") || "All"
@@ -51,7 +53,6 @@ export const ChampionPage = () => {
 
     const handleViewChange = (mode) => {
         setViewMode(mode)
-        localStorage.setItem("viewMode", mode)
     }
 
     return (

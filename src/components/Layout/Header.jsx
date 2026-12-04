@@ -1,35 +1,42 @@
-import { Link, NavLink } from "react-router";
+'use client'
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaGlobe } from "react-icons/fa";
 import { GiDervishSwords } from "react-icons/gi";
 import { useLanguageContext } from '../../hooks/useLanguageContext'
 
 export const Header = () => {
+    const pathname = usePathname()
     const { locale, toggleLanguage, t } = useLanguageContext()
 
     return (
         <nav className="navbar navbar-expand-lg navbar-dark fixed-top py-0" style={navStyle}>
             <div className="container">
                 {/* Logo cu accent auriu */}
-                <Link className="navbar-brand d-flex align-items-center gap-2 py-3" to="/">
+                <Link className="navbar-brand d-flex align-items-center gap-2 py-3" href="/">
                     <GiDervishSwords style={{ color: '#c8a84b', fontSize: '1.8rem' }} />
                     <span style={logoTextStyle}>NEXUS <span style={{ color: '#c8a84b' }}>GUIDE</span></span>
                 </Link>
 
                 <div className="collapse navbar-collapse">
                     <ul className="navbar-nav mx-auto mb-2 mb-lg-0 gap-4">
-                        {['learn', 'champions', 'items', 'runes'].map((item) => (
-                            <li className="nav-item" key={item}>
-                                <NavLink 
-                                    className={({ isActive }) => 
-                                        `nav-link fw-bold text-uppercase position-relative lol-nav-link ${isActive ? 'active-link' : ''}`
-                                    } 
-                                    to={item === 'learn' ? '/' : `/${item}`}
-                                    style={navLinkStyle}
-                                >
-                                    {t(`nav_${item}`)}
-                                </NavLink>
-                            </li>
-                        ))}
+                        {['learn', 'champions', 'items', 'runes'].map((item) => {
+                            const href = item === 'learn' ? '/' : `/${item}`
+                            const isActive = pathname === href || (href !== '/' && pathname.startsWith(`${href}/`))
+                            return (
+                                <li className="nav-item" key={item}>
+                                    <Link
+                                        className={`nav-link fw-bold text-uppercase position-relative lol-nav-link ${isActive ? 'active-link' : ''}`}
+                                        href={href}
+                                        aria-current={pathname === href ? "page" : undefined}
+                                        style={navLinkStyle}
+                                    >
+                                        {t(`nav_${item}`)}
+                                    </Link>
+                                </li>
+                            )
+                        })}
                     </ul>
                     
                     <div className="d-flex align-items-center gap-4">
@@ -47,7 +54,7 @@ export const Header = () => {
                             >RO</button>
                             <span className="mx-2 opacity-25" style={{ color: '#c8a84b' }}>|</span>
                             <button 
-                                className={`btn-lang ${locale === 'tu' ? 'active-lang' : ''}`}
+                                className={`btn-lang ${locale === 'ru' ? 'active-lang' : ''}`}
                                 onClick={() => toggleLanguage('ru')}
                             >RU</button>
                         </div>
