@@ -1,10 +1,10 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
 import { getAbilityVideoUrl } from '../../utils/helpers'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 export const ChampionDetailsAbility = ({ champion, version }) => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
   const [selectedIndex, setSelectedIndex] = useState(0)
 
   const allAbilities = [

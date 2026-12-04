@@ -1,10 +1,10 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
 import mapData from '../../data/mapData.json'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 export const MapSection = () => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
   const [activeZone, setActiveZone] = useState('nexus-blue')
   const zone = mapData.zones.find((z) => z.id === activeZone)
 

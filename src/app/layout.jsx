@@ -1,23 +1,56 @@
+'use client'
+
 import '../index.css'
-import { MainLayout } from '../components/Layout/MainLayout'
-import Providers from './providers'
+import { useEffect, useState } from 'react'
 import { Inter } from 'next/font/google'
+import { I18nextProvider } from 'react-i18next'
+import { Footer } from '../components/Layout/Footer'
+import { Header } from '../components/Layout/Header'
+import { createCatalogI18n } from '../i18n'
+import { languagePreferenceKey, useLanguageStore } from '../stores/languageStore'
+import { useCatalogStore } from '../stores/catalogStore'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
-export const metadata = {
-  title: 'Nexus Guide',
-  description: 'Explore League of Legends champions, items and runes.',
-  icons: { icon: '/favicon.svg' },
-}
-
 export default function RootLayout({ children }) {
+  const [i18n] = useState(createCatalogI18n)
+  const locale = useLanguageStore(state => state.locale)
+  const hydrated = useLanguageStore(state => state.hydrated)
+
+  useEffect(() => {
+    const { readPreference } = useLanguageStore.getState()
+    readPreference()
+
+    function syncPreference(event) {
+      if (event.storageArea === localStorage && (event.key === languagePreferenceKey || event.key === null)) {
+        readPreference()
+      }
+    }
+
+    window.addEventListener('storage', syncPreference)
+    return () => window.removeEventListener('storage', syncPreference)
+  }, [])
+
+  useEffect(() => {
+    if (!hydrated) return
+    if (i18n.language !== locale) void i18n.changeLanguage(locale)
+    void useCatalogStore.getState().loadCatalog(locale)
+  }, [hydrated, i18n, locale])
+
   return (
-    <html lang="en" className={`dark ${inter.variable}`}>
+    <html lang={locale} className={`dark ${inter.variable}`}>
       <body>
-        <Providers>
-          <MainLayout>{children}</MainLayout>
-        </Providers>
+        <title>Nexus Guide</title>
+        <meta name="description" content="Explore League of Legends champions, items and runes." />
+        <link rel="icon" href="/favicon.svg" />
+
+        <I18nextProvider i18n={i18n}>
+          <div className="main-wrapper">
+            <Header />
+            <main className="page-content">{children}</main>
+            <Footer />
+          </div>
+        </I18nextProvider>
       </body>
     </html>
   )

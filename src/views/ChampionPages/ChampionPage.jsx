@@ -3,19 +3,21 @@
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useMemo } from 'react'
-import { useChampContext } from '../../hooks/useChampContext'
+import { useCatalogStore } from '@/stores/catalogStore'
 import { ChampionCard } from '../../components/champion/ChampionCard'
 import { ChampionSkeleton } from '../../components/skeletons/ChampionSkeleton'
 import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'
 import { useStoredPreference } from '../../hooks/useStoredPreference'
 import roles from '../../data/roles.json'
 import { ChampionListItem } from '../../components/champion/ChampionListItem'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 import { FaThLarge, FaList } from 'react-icons/fa'
 
 export const ChampionPage = () => {
-  const { t } = useLanguageContext()
-  const { champions, loading, version } = useChampContext()
+  const { t } = useTranslation()
+  const champions = useCatalogStore(state => state.champions)
+  const loading = useCatalogStore(state => state.loading)
+  const version = useCatalogStore(state => state.version)
   const [searchParams, setSearchParams] = useCatalogSearchParams()
 
   const [viewMode, setViewMode] = useStoredPreference('viewMode', 'grid')

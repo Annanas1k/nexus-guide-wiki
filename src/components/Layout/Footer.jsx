@@ -1,10 +1,10 @@
 'use client'
 
 import { FaDiscord, FaReddit, FaYoutube } from 'react-icons/fa'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 export const Footer = () => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
 
   return (
     <footer

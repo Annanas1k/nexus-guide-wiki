@@ -5,7 +5,9 @@ import { usePathname } from 'next/navigation'
 import { MenuIcon } from 'lucide-react'
 import { FaGlobe } from 'react-icons/fa'
 import { GiDervishSwords } from 'react-icons/gi'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
+import { supportedLocales } from '../../i18n'
+import { useLanguageStore } from '@/stores/languageStore'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -15,20 +17,20 @@ const links = ['learn', 'champions', 'items', 'runes']
 
 export function Header() {
   const pathname = usePathname()
-  const { locale, toggleLanguage, t } = useLanguageContext()
+  const { t } = useTranslation()
+  const locale = useLanguageStore(state => state.locale)
+  const setLocale = useLanguageStore(state => state.setLocale)
 
   const languageSelector = (
     <ToggleGroup
       type="single"
       value={locale}
-      onValueChange={(value) => {
-        if (value) toggleLanguage(value)
-      }}
+      onValueChange={setLocale}
       aria-label="Language"
       className="h-8 gap-0 border border-[rgba(200,168,75,0.3)] bg-black px-3"
     >
       <FaGlobe className="mr-2" size={10} style={{ color: '#c8a84b' }} />
-      {['en', 'ro', 'ru'].map((lang) => (
+      {supportedLocales.map((lang) => (
         <ToggleGroupItem
           key={lang}
           value={lang}

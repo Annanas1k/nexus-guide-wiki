@@ -5,10 +5,10 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import { getChampSkinSplash } from '../../utils/helpers'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 export const ChampionDetailsSkins = ({ champion }) => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
   const skins = champion.skins.filter((skin) => !skin.parentSkin)
   const [activeSkin, setActiveSkin] = useState(skins[0])
 

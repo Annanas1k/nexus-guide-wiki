@@ -1,10 +1,10 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
 import lanesData from '../../data/lanesData.json'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 export const LanesSection = () => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
   const [active, setActive] = useState('top')
   const lane = lanesData.lanes.find((l) => l.id === active)
 

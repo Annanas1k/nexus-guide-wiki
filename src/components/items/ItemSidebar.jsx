@@ -1,5 +1,5 @@
 import { Checkbox } from '@/components/ui/checkbox'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 const FILTER_TAGS = [
   { langKey: 'filter_damage', value: 'Damage' },
@@ -19,7 +19,7 @@ const FILTER_TAGS = [
 ]
 
 export const ItemSidebar = ({ selectedTags, onTagToggle, onClear }) => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
 
   return (
     <div

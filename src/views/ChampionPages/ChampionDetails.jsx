@@ -1,20 +1,22 @@
 'use client'
 
 import { useParams } from "next/navigation"
-import { useChampContext } from "../../hooks/useChampContext"
+import { useCatalogStore } from '@/stores/catalogStore'
 import { useEffect, useState, useMemo } from "react"
 import { fetchChampionDetails } from "../../services/api"
 import { ChampionDetailsInfo } from "../../components/champion/ChampionDetailsInfo"
 import { ChampionDetailsAbility } from "../../components/champion/ChampionDetailAbitily"
 import { ChampionDetailsSkins } from "../../components/champion/ChampionDetailsSkins"
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from "../NotFound/LoadingSpinner"
 
 export const ChampionDetails =() =>{
 
     const  {championId} = useParams()
-    const { version, loading } = useChampContext()
-    const { locale, t } = useLanguageContext();
+    const version = useCatalogStore(state => state.version)
+    const loading = useCatalogStore(state => state.loading)
+    const { i18n, t } = useTranslation()
+    const locale = i18n.language
 const riotLocale = useMemo(() => {
   switch (locale) {
     case 'ru':
@@ -29,7 +31,7 @@ const riotLocale = useMemo(() => {
 
 
     useEffect(() => {
-        if (!version) return
+        if (loading || !version) return
         let active = true
 
         fetchChampionDetails(version, championId, riotLocale).then(
@@ -42,7 +44,7 @@ const riotLocale = useMemo(() => {
         )
 
         return () => { active = false }
-    }, [championId, version, riotLocale])
+    }, [championId, version, riotLocale, loading])
 
     if (loading || (version && (result?.championId !== championId ||
         result.version !== version || result.riotLocale !== riotLocale))) {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useParams, useRouter } from 'next/navigation'
-import { useChampContext } from '../../hooks/useChampContext'
+import { useCatalogStore } from '@/stores/catalogStore'
 import { RuneDetail } from '../../components/rune/RuneDetail'
 import { RuneNode } from '../../components/rune/RuneNode'
 
@@ -36,7 +36,8 @@ const PATH_COLORS = {
 export const RunePathPage = () => {
   const { pathId, runeName } = useParams()
   const router = useRouter()
-  const { runes: allPaths, loading } = useChampContext()
+  const allPaths = useCatalogStore(state => state.runes)
+  const loading = useCatalogStore(state => state.loading)
   const path = allPaths.find((p) => String(p.id) === String(pathId))
   const selectedRune =
     path?.slots

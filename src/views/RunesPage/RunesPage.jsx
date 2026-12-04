@@ -1,8 +1,8 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useChampContext } from '../../hooks/useChampContext'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useCatalogStore } from '@/stores/catalogStore'
+import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from '../NotFound/LoadingSpinner'
 
 const PATH_SUBTITLES = {
@@ -22,9 +22,10 @@ const PATH_COLORS = {
 }
 
 export const RunesPage = () => {
-  const { runes: paths, loading } = useChampContext()
+  const paths = useCatalogStore(state => state.runes)
+  const loading = useCatalogStore(state => state.loading)
   const router = useRouter()
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
 
   if (loading) return <LoadingSpinner />
 

@@ -1,9 +1,9 @@
 import { StatRow } from './StatRow'
 import { getChampSplash } from '../../utils/helpers'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 export const ChampionDetailsInfo = ({ champion }) => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
 
   const difficultyLabel =
     champion.info.difficulty < 4 ? 'LOW' : champion.info.difficulty < 8 ? 'MEDIUM' : 'HIGH'

@@ -1,9 +1,9 @@
 import { Button } from '@/components/ui/button'
 import React from 'react'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 export const HeroSection = () => {
-  const { t } = useLanguageContext()
+  const { t } = useTranslation()
 
   // Link-ul pentru background-ul de tip Nexus
   const bgUrl =

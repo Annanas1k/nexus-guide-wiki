@@ -12,16 +12,19 @@ import {
 } from '@/components/ui/select'
 import { useMemo, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { useChampContext } from '../../hooks/useChampContext'
+import { useCatalogStore } from '@/stores/catalogStore'
 import { ItemSidebar } from '../../components/items/ItemSidebar'
 import { ItemSectionAccordion } from '../../components/items/ItemSectionAccordion'
-import { useLanguageContext } from '../../hooks/useLanguageContext'
+import { useTranslation } from 'react-i18next'
 
 import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'
 
 export const ItemsPage = () => {
-  const { t } = useLanguageContext()
-  const { items, loading, version, itemTree } = useChampContext()
+  const { t } = useTranslation()
+  const items = useCatalogStore(state => state.items)
+  const loading = useCatalogStore(state => state.loading)
+  const version = useCatalogStore(state => state.version)
+  const itemTree = useCatalogStore(state => state.itemTree)
   const { section } = useParams()
   const router = useRouter()
   const [searchParams, setSearchParams] = useCatalogSearchParams()

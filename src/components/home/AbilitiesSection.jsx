@@ -1,13 +1,14 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState, useEffect } from 'react'
-import { useChampContext } from '../../hooks/useChampContext'
-import { useLanguageContext } from '../../hooks/useLanguageContext' //
+import { useCatalogStore } from '@/stores/catalogStore'
+import { useTranslation } from 'react-i18next'
 import { fetchSummonerSpells } from '../../services/api' //
 import itemsData from '../../data/itemsData.json'
 
 export const AbilitiesSection = () => {
-  const { version } = useChampContext()
-  const { locale, t } = useLanguageContext() //
+  const version = useCatalogStore(state => state.version)
+  const { i18n, t } = useTranslation()
+  const locale = i18n.language
   const [activeTab, setActiveTab] = useState('summoners')
   const [summoners, setSummoners] = useState([])
 
