@@ -1,31 +1,32 @@
 'use client'
 
 import { useParams, useRouter } from 'next/navigation'
+import { useTranslation } from 'react-i18next'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { RuneDetail } from '../../components/rune/RuneDetail'
 import { RuneNode } from '../../components/rune/RuneNode'
 
 const PATH_COLORS = {
-  Precision: {
+  8000: {
     accent: '#c8a84b',
     glow: 'rgba(200,168,75,0.3)',
     dim: 'rgba(200,168,75,0.12)',
     ring: '#c8a84b',
   },
-  Domination: {
+  8100: {
     accent: '#d04455',
     glow: 'rgba(208,68,85,0.3)',
     dim: 'rgba(208,68,85,0.12)',
     ring: '#d04455',
   },
-  Sorcery: {
+  8200: {
     accent: '#9b72e0',
     glow: 'rgba(155,114,224,0.3)',
     dim: 'rgba(155,114,224,0.12)',
     ring: '#9b72e0',
   },
-  Resolve: { accent: '#4caa6e', glow: 'rgba(76,170,110,0.3)', dim: 'rgba(76,170,110,0.12)', ring: '#4caa6e' },
-  Inspiration: {
+  8400: { accent: '#4caa6e', glow: 'rgba(76,170,110,0.3)', dim: 'rgba(76,170,110,0.12)', ring: '#4caa6e' },
+  8300: {
     accent: '#4abfcf',
     glow: 'rgba(74,191,207,0.3)',
     dim: 'rgba(74,191,207,0.12)',
@@ -36,6 +37,7 @@ const PATH_COLORS = {
 export const RunePathPage = () => {
   const { pathId, runeName } = useParams()
   const router = useRouter()
+  const { t } = useTranslation()
   const allPaths = useCatalogStore(state => state.runes)
   const loading = useCatalogStore(state => state.loading)
   const path = allPaths.find((p) => String(p.id) === String(pathId))
@@ -48,7 +50,7 @@ export const RunePathPage = () => {
     router.replace(`/runes/${pathId}/${encodeURIComponent(rune.name.toLowerCase())}`, { scroll: false })
   }
 
-  const color = path ? PATH_COLORS[path.name] || PATH_COLORS.Precision : PATH_COLORS.Precision
+  const color = path ? PATH_COLORS[path.id] || PATH_COLORS[8000] : PATH_COLORS[8000]
 
   if (loading)
     return (
@@ -69,7 +71,7 @@ export const RunePathPage = () => {
         }}
       >
         <div className="runes-loading-bar" style={{ overflow: 'hidden' }} />
-        <span>LOADING...</span>
+        <span>{t('catalog_loading', { defaultValue: 'LOADING...' })}</span>
       </div>
     )
 
@@ -91,7 +93,7 @@ export const RunePathPage = () => {
           fontFamily: "'Syne', sans-serif",
         }}
       >
-        <span>Path not found</span>
+        <span>{t('rune_path_not_found', { defaultValue: 'Path not found' })}</span>
       </div>
     )
 
@@ -399,7 +401,7 @@ export const RunePathPage = () => {
           }}
           onClick={() => router.push('/runes')}
         >
-          ← Rune Paths
+          ← {t('rune_paths', { defaultValue: 'Rune Paths' })}
         </button>
         <div
           className="runepath-path-tabs"
@@ -411,7 +413,7 @@ export const RunePathPage = () => {
           }}
         >
           {allPaths.map((p) => {
-            const c = PATH_COLORS[p.name] || PATH_COLORS.Precision
+            const c = PATH_COLORS[p.id] || PATH_COLORS[8000]
             return (
               <button
                 key={p.id}

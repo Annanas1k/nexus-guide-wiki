@@ -6,6 +6,7 @@ import { Inter } from 'next/font/google'
 import { I18nextProvider } from 'react-i18next'
 import { Footer } from '../components/Layout/Footer'
 import { Header } from '../components/Layout/Header'
+import { QuickActions } from '../components/Layout/QuickActions'
 import { createCatalogI18n } from '../i18n'
 import { languagePreferenceKey, useLanguageStore } from '../stores/languageStore'
 import { useCatalogStore } from '../stores/catalogStore'
@@ -50,6 +51,7 @@ export default function RootLayout({ children }) {
             <main className="page-content">{children}</main>
             <Footer />
           </div>
+          <QuickActions />
         </I18nextProvider>
       </body>
     </html>

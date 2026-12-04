@@ -1,7 +1,9 @@
+import { useTranslation } from 'react-i18next'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { ItemGrid } from './ItemGrid'
 
 export const ItemSectionAccordion = ({ section, version, isOpen, onToggle, allItemsMap }) => {
+  const { t } = useTranslation()
   return (
     <Collapsible
       className="section-accordion"
@@ -135,7 +137,7 @@ export const ItemSectionAccordion = ({ section, version, isOpen, onToggle, allIt
                 fontStyle: 'italic',
               }}
             >
-              No items match current filters
+              {t('items_empty', { defaultValue: 'No items match current filters' })}
             </div>
           ) : (
             <ItemGrid items={section.items} version={version} allItemsMap={allItemsMap} />

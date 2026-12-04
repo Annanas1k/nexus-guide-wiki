@@ -6,19 +6,19 @@ import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from '../NotFound/LoadingSpinner'
 
 const PATH_SUBTITLES = {
-  Precision: 'Become a legend',
-  Domination: 'Hunt and eliminate prey',
-  Sorcery: 'Unleash destruction',
-  Resolve: 'Live forever',
-  Inspiration: 'Outwit mere mortals',
+  8000: 'Become a legend',
+  8100: 'Hunt and eliminate prey',
+  8200: 'Unleash destruction',
+  8400: 'Live forever',
+  8300: 'Outwit mere mortals',
 }
 
 const PATH_COLORS = {
-  Precision: { accent: '#c8a84b', glow: 'rgba(200,168,75,0.25)', bg: 'rgba(200,168,75,0.06)' },
-  Domination: { accent: '#c0374a', glow: 'rgba(192,55,74,0.25)', bg: 'rgba(192,55,74,0.06)' },
-  Sorcery: { accent: '#7b57cc', glow: 'rgba(123,87,204,0.25)', bg: 'rgba(123,87,204,0.06)' },
-  Resolve: { accent: '#4caa6e', glow: 'rgba(76,170,110,0.25)', bg: 'rgba(76,170,110,0.06)' },
-  Inspiration: { accent: '#4abfcf', glow: 'rgba(74,191,207,0.25)', bg: 'rgba(74,191,207,0.06)' },
+  8000: { accent: '#c8a84b', glow: 'rgba(200,168,75,0.25)', bg: 'rgba(200,168,75,0.06)' },
+  8100: { accent: '#c0374a', glow: 'rgba(192,55,74,0.25)', bg: 'rgba(192,55,74,0.06)' },
+  8200: { accent: '#7b57cc', glow: 'rgba(123,87,204,0.25)', bg: 'rgba(123,87,204,0.06)' },
+  8400: { accent: '#4caa6e', glow: 'rgba(76,170,110,0.25)', bg: 'rgba(76,170,110,0.06)' },
+  8300: { accent: '#4abfcf', glow: 'rgba(74,191,207,0.25)', bg: 'rgba(74,191,207,0.06)' },
 }
 
 export const RunesPage = () => {
@@ -199,7 +199,7 @@ export const RunesPage = () => {
         }}
       >
         {paths.map((path) => {
-          const color = PATH_COLORS[path.name] || PATH_COLORS.Precision
+          const color = PATH_COLORS[path.id] || PATH_COLORS[8000]
           const keystones = path.slots[0]?.runes || []
           return (
             <div
@@ -278,7 +278,7 @@ export const RunesPage = () => {
                   marginBottom: '24px',
                 }}
               >
-                {PATH_SUBTITLES[path.name] || ''}
+                {t(`rune_subtitle_${path.id}`, { defaultValue: PATH_SUBTITLES[path.id] || '' })}
               </div>
 
               <div

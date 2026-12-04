@@ -160,7 +160,7 @@ export const ItemsPage = () => {
         className="flex h-screen flex-col items-center justify-center gap-4 bg-[#040404] text-[13px] tracking-[0.15em] text-[#c8aa55]/60"
       >
         <Skeleton className="h-0.5 w-[200px] rounded-sm bg-[#c8aa55]/40" />
-        <span>LOADING DATA...</span>
+        <span>{t('catalog_loading', { defaultValue: 'LOADING DATA...' })}</span>
       </div>
     )
 

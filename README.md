@@ -51,7 +51,7 @@ Open `http://localhost:3000`. The application uses the Next.js App Router in `sr
 ### ⚛️ Frontend Architecture
 * **Functional Components & Hooks**: Modern implementation based solely on Hooks (`useState`, `useEffect`, `useRef`).
 * **Advanced Memoization**: Using `useMemo` and `useCallback` to stabilize function references and prevent costly re-renders in lists of 160+ champions.
-* **Language preferences** use a Zustand store. i18next and react-i18next supply the bundled English, Romanian, and Russian translations.
+* **Language preferences** use a Zustand store. i18next and react-i18next supply the bundled English, Romanian, Russian, Latin American Spanish, and Brazilian Portuguese translations.
 * **Catalog state** uses a Zustand store to fetch and cache champions, items, and runes by language.
 
 ### 🎨 Design and UI (Hextech aesthetic)

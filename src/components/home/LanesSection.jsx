@@ -21,9 +21,7 @@ export const LanesSection = () => {
               {t('lanes_header')}
             </h2>
             <p className="mb-12 opacity-75 font-light" style={{ maxWidth: '450px', fontSize: '0.95rem' }}>
-              There are five positions that make up the recommended team comp for the game. Each lane lends
-              itself to certain kinds of champions and roles—try them all or lock in to the lane that calls
-              you.
+              {t('lane_info')}
             </p>
 
             <ToggleGroup

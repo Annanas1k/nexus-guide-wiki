@@ -1,4 +1,9 @@
 {
+  "quick_actions_label": "Быстрые действия",
+  "quick_actions_language": "Выбрать язык",
+  "quick_actions_theme": "Изменить тему",
+  "quick_actions_theme_pending": "Переключение темы пока недоступно",
+  "quick_actions_github": "Открыть проект на GitHub",
   "nav_learn": "Обучение",
   "nav_champions": "Чемпионы",
   "nav_items": "Предметы",

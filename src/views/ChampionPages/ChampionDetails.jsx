@@ -2,8 +2,8 @@
 
 import { useParams } from "next/navigation"
 import { useCatalogStore } from '@/stores/catalogStore'
-import { useEffect, useState, useMemo } from "react"
-import { fetchChampionDetails } from "../../services/api"
+import { useEffect, useState } from "react"
+import { fetchChampionDetails, toRiotLocale } from "../../services/api"
 import { ChampionDetailsInfo } from "../../components/champion/ChampionDetailsInfo"
 import { ChampionDetailsAbility } from "../../components/champion/ChampionDetailAbitily"
 import { ChampionDetailsSkins } from "../../components/champion/ChampionDetailsSkins"
@@ -16,17 +16,7 @@ export const ChampionDetails =() =>{
     const version = useCatalogStore(state => state.version)
     const loading = useCatalogStore(state => state.loading)
     const { i18n, t } = useTranslation()
-    const locale = i18n.language
-const riotLocale = useMemo(() => {
-  switch (locale) {
-    case 'ru':
-      return 'ru_RU';
-    case 'ro':
-      return 'ro_RO';
-    default:
-      return 'en_US';
-  }
-}, [locale]);
+    const riotLocale = toRiotLocale(i18n.language)
     const [result, setResult] = useState(null)
 
 

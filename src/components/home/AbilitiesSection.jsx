@@ -2,7 +2,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState, useEffect } from 'react'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { useTranslation } from 'react-i18next'
-import { fetchSummonerSpells } from '../../services/api' //
+import { fetchSummonerSpells } from '../../services/api'
 import itemsData from '../../data/itemsData.json'
 
 export const AbilitiesSection = () => {
@@ -15,11 +15,11 @@ export const AbilitiesSection = () => {
   const cleanDescription = (text) => text.replace(/<[^>]*>?/gm, '')
 
   useEffect(() => {
+    if (!version) return
+    let active = true
+
     const getSummoners = async () => {
       try {
-        if (!version) return
-
-        // Fetch direct de la Riot pentru a primi descrierile traduse
         const data = await fetchSummonerSpells(version, locale)
 
         const relevantIds = [
@@ -31,14 +31,15 @@ export const AbilitiesSection = () => {
           'SummonerExhaust',
         ]
         const filtered = Object.values(data).filter((s) => relevantIds.includes(s.id))
-        setSummoners(filtered)
+        if (active) setSummoners(filtered)
       } catch (err) {
-        console.error('Failed to fetch summoners:', err)
+        if (active) console.error('Failed to fetch summoners:', err)
       }
     }
 
     getSummoners()
-  }, [version, locale]) // Se declanșează la schimbarea limbii
+    return () => { active = false }
+  }, [version, locale])
 
   return (
     <section className="abilities-section py-12" style={{ background: '#010a13', color: '#f0e6d2' }}>

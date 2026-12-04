@@ -1,4 +1,9 @@
 {
+  "quick_actions_label": "Quick actions",
+  "quick_actions_language": "Choose language",
+  "quick_actions_theme": "Change theme",
+  "quick_actions_theme_pending": "Theme switching is not available yet",
+  "quick_actions_github": "View project on GitHub",
   "nav_learn": "Learn To Play",
   "nav_champions": "Champions",
   "nav_items": "Items",

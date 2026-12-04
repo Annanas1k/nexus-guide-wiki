@@ -1,10 +1,9 @@
 'use client'
 
 import { create } from 'zustand'
-import { fetchChampions, fetchItems, fetchItemsTree, fetchRunes, getLatestVersion } from '../services/api'
+import { fetchChampions, fetchItems, fetchItemsTree, fetchRunes, getLatestVersion, toRiotLocale } from '../services/api'
 
 const emptyCatalog = { champions: [], items: {}, itemTree: [], runes: [], version: null }
-const riotLocales = { en: 'en_US', ro: 'ro_RO', ru: 'ru_RU' }
 
 function readCache(locale, version) {
   try {
@@ -41,7 +40,7 @@ export const useCatalogStore = create((set) => {
     loading: true,
 
     async loadCatalog(locale) {
-      const riotLocale = riotLocales[locale] ?? riotLocales.en
+      const riotLocale = toRiotLocale(locale)
       if (activeRequest?.locale === riotLocale) return
 
       const request = { locale: riotLocale }

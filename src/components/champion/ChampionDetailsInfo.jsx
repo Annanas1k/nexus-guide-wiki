@@ -6,7 +6,7 @@ export const ChampionDetailsInfo = ({ champion }) => {
   const { t } = useTranslation()
 
   const difficultyLabel =
-    champion.info.difficulty < 4 ? 'LOW' : champion.info.difficulty < 8 ? 'MEDIUM' : 'HIGH'
+    champion.info.difficulty < 4 ? 'low' : champion.info.difficulty < 8 ? 'medium' : 'high'
 
   return (
     <section
@@ -170,7 +170,7 @@ export const ChampionDetailsInfo = ({ champion }) => {
                       fontSize: '0.9rem',
                     }}
                   >
-                    {difficultyLabel}
+                    {t(`difficulty_${difficultyLabel}`, { defaultValue: difficultyLabel.toUpperCase() })}
                   </span>
                 </div>
               </div>
@@ -204,13 +204,13 @@ export const ChampionDetailsInfo = ({ champion }) => {
                   className="title-decor"
                   style={{ width: '4px', height: '15px', background: '#c8a84b' }}
                 ></span>
-                CHAMPION STATS
+                {t('champion_stats', { defaultValue: 'CHAMPION STATS' })}
               </h6>
               <div className="stats-rows">
-                <StatRow label="Attack" value={champion.info.attack} />
-                <StatRow label="Defense" value={champion.info.defense} />
-                <StatRow label="Magic" value={champion.info.magic} />
-                <StatRow label="Difficulty" value={champion.info.difficulty} />
+                <StatRow label={t('stat_attack', { defaultValue: 'Attack' })} value={champion.info.attack} />
+                <StatRow label={t('stat_defense', { defaultValue: 'Defense' })} value={champion.info.defense} />
+                <StatRow label={t('stat_magic', { defaultValue: 'Magic' })} value={champion.info.magic} />
+                <StatRow label={t('difficulty_label', { defaultValue: 'Difficulty' })} value={champion.info.difficulty} />
               </div>
             </div>
           </div>

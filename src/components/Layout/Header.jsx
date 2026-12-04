@@ -3,14 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { MenuIcon } from 'lucide-react'
-import { FaGlobe } from 'react-icons/fa'
 import { GiDervishSwords } from 'react-icons/gi'
 import { useTranslation } from 'react-i18next'
-import { supportedLocales } from '../../i18n'
-import { useLanguageStore } from '@/stores/languageStore'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
 
 const links = ['learn', 'champions', 'items', 'runes']
@@ -18,30 +14,6 @@ const links = ['learn', 'champions', 'items', 'runes']
 export function Header() {
   const pathname = usePathname()
   const { t } = useTranslation()
-  const locale = useLanguageStore(state => state.locale)
-  const setLocale = useLanguageStore(state => state.setLocale)
-
-  const languageSelector = (
-    <ToggleGroup
-      type="single"
-      value={locale}
-      onValueChange={setLocale}
-      aria-label="Language"
-      className="h-8 gap-0 border border-[rgba(200,168,75,0.3)] bg-black px-3"
-    >
-      <FaGlobe className="mr-2" size={10} style={{ color: '#c8a84b' }} />
-      {supportedLocales.map((lang) => (
-        <ToggleGroupItem
-          key={lang}
-          value={lang}
-          style={{ color: locale === lang ? '#c8a84b' : '#777' }}
-          className="h-auto min-w-0 rounded-none px-1.5 py-0 text-[10px] font-extrabold data-[state=on]:bg-transparent"
-        >
-          {lang.toUpperCase()}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
-  )
 
   function renderLinks(inSheet) {
     return links.map((item) => {
@@ -87,7 +59,6 @@ export function Header() {
         </Link>
         <div className="hidden flex-1 items-center min-[992px]:flex">
           <ul className="mx-auto flex gap-6">{renderLinks(false)}</ul>
-          {languageSelector}
         </div>
 
         <Sheet>
@@ -107,7 +78,6 @@ export function Header() {
           >
             <SheetTitle className="pr-10 text-[#f0e6d2]">Nexus Guide</SheetTitle>
             <ul className="mb-6">{renderLinks(true)}</ul>
-            {languageSelector}
           </SheetContent>
         </Sheet>
       </div>

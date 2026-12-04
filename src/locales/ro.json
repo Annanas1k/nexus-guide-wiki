@@ -1,4 +1,9 @@
 {
+  "quick_actions_label": "Acțiuni rapide",
+  "quick_actions_language": "Alege limba",
+  "quick_actions_theme": "Schimbă tema",
+  "quick_actions_theme_pending": "Comutarea temei va fi disponibilă ulterior",
+  "quick_actions_github": "Vezi proiectul pe GitHub",
   "nav_learn": "Învață să joci",
   "nav_champions": "Campioni",
   "nav_items": "Obiecte",

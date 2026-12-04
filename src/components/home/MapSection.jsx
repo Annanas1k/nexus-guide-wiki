@@ -57,7 +57,7 @@ export const MapSection = () => {
                 height="20"
                 style={{ filter: activeZone === z.id ? 'brightness(0)' : 'none' }}
               />
-              {z.label.toUpperCase()}
+              {t(`map_zone_${z.id}_label`, { defaultValue: z.label }).toUpperCase()}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -75,7 +75,7 @@ export const MapSection = () => {
                   <div className="w-full min-[768px]:w-6/12 relative">
                     <img
                       src={zone.photo}
-                      alt={zone.title}
+                      alt={t(`map_zone_${zone.id}_label`, { defaultValue: zone.title })}
                       className="w-full h-full"
                       style={{ objectFit: 'cover', minHeight: '400px' }}
                     />
@@ -109,10 +109,10 @@ export const MapSection = () => {
                       className="text-[calc(1.425rem+2.1vw)] min-[1200px]:text-[3rem] leading-[1.2] font-bold uppercase mb-6"
                       style={{ fontFamily: 'Cinzel, serif' }}
                     >
-                      {zone.title}
+                      {t(`map_zone_${zone.id}_label`, { defaultValue: zone.title })}
                     </h3>
                     <p className="text-base font-light mb-6 opacity-75" style={{ lineHeight: '1.8' }}>
-                      {zone.desc}
+                      {t(`map_zone_${zone.id}_desc`, { defaultValue: zone.desc })}
                     </p>
 
                     <div
@@ -125,7 +125,7 @@ export const MapSection = () => {
                       >
                         // {t('map_pro_tip')}
                       </span>
-                      <p className="text-[0.875em] m-0 italic opacity-90">{zone.tip}</p>
+                      <p className="text-[0.875em] m-0 italic opacity-90">{t(`map_zone_${zone.id}_tip`, { defaultValue: zone.tip })}</p>
                     </div>
                   </div>
                 </div>
