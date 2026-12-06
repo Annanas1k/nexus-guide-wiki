@@ -69,7 +69,7 @@ export const ChampionPage = () => {
         className="champion-page-header"
         style={{
           background: 'linear-gradient(to bottom, #0a1428 0%, #010a13 100%)',
-          padding: '60px 0 30px',
+          padding: 'calc(var(--header-height) + 24px) 0 30px',
           borderBottom: '1px solid #1e2328',
         }}
       >

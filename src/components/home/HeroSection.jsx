@@ -11,7 +11,7 @@ export const HeroSection = () => {
 
   return (
     <section
-      className="relative flex min-h-[calc(100svh-var(--header-height))] items-start overflow-hidden pt-16 pb-28 text-[#f8f9fa] lg:pt-28"
+      className="relative flex min-h-svh items-center overflow-hidden pt-[calc(var(--header-height)+1.5rem)] pb-28 text-[#f8f9fa] lg:pt-28"
       style={{
         background: `linear-gradient(rgba(1, 10, 19, 0.7), rgba(1, 10, 19, 0.7)), url(${bgUrl})`,
         backgroundSize: 'cover',

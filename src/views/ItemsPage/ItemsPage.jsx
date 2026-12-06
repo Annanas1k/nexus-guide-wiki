@@ -206,15 +206,15 @@ export const ItemsPage = () => {
           borderRight: '1px solid rgba(200,170,85,0.15)',
           padding: '28px 0 28px 0',
           position: 'sticky',
-          top: 0,
-          height: '100vh',
+          top: 'var(--header-height)',
+          height: 'calc(100dvh - var(--header-height))',
           overflowY: 'auto',
         }}
       >
         <ItemSidebar selectedTags={selectedTags} onTagToggle={onTagToggle} onClear={onClear} />
       </div>
 
-      <div className="items-main" style={{ flex: '1', padding: '28px 32px', overflow: 'hidden' }}>
+      <div className="items-main" style={{ flex: '1', padding: 'calc(var(--header-height) + 28px) 32px 28px', overflow: 'hidden' }}>
         <div
           className="items-topbar"
           style={{

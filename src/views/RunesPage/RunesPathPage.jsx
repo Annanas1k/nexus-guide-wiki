@@ -383,7 +383,7 @@ export const RunePathPage = () => {
           display: 'flex',
           alignItems: 'center',
           gap: '16px',
-          padding: '20px 32px',
+          padding: 'calc(var(--header-height) + 20px) 32px 20px',
           borderBottom: '1px solid rgba(255,255,255,0.05)',
         }}
       >

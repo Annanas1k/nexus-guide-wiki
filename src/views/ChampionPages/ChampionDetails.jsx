@@ -41,7 +41,7 @@ export const ChampionDetails =() =>{
         return <LoadingSpinner />
     }
     const champion = result?.champion
-    if (!champion) return <p>{t('champ_404')}</p>
+    if (!champion) return <p className="pt-[var(--header-height)]">{t('champ_404')}</p>
 
     return(
         <>

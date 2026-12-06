@@ -9,7 +9,7 @@ export const MapSection = () => {
   const zone = mapData.zones.find((z) => z.id === activeZone)
 
   return (
-    <section className="py-12" id="map-section" style={{ background: '#010a13', color: '#f0e6d2' }}>
+    <section className="flex min-h-svh items-center py-12" id="map-section" style={{ background: '#010a13', color: '#f0e6d2' }}>
       <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
         {/* Header cu design minimalist */}
         <div className="mb-12 text-center">

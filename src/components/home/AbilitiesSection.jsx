@@ -42,7 +42,7 @@ export const AbilitiesSection = () => {
   }, [version, locale])
 
   return (
-    <section className="abilities-section py-12" style={{ background: '#010a13', color: '#f0e6d2' }}>
+    <section className="abilities-section flex min-h-svh items-center py-12" style={{ background: '#010a13', color: '#f0e6d2' }}>
       <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
         {/* Header Tradus */}
         <div className="text-center mb-12">

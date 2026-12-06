@@ -6,10 +6,10 @@ import { LanesSection }     from '../../components/home/LanesSection'
 import { AbilitiesSection } from '../../components/home/AbilitiesSection'
 
 export const HomePage = () => (
-  <main style={{ background: '#05070a', overflowX: 'hidden' }}>
+  <div className="overflow-x-hidden bg-[#05070a]">
     <HeroSection />
     <MapSection />
     <LanesSection />
     <AbilitiesSection />
-  </main>
+  </div>
 )

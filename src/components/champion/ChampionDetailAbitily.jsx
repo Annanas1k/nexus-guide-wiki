@@ -15,7 +15,7 @@ export const ChampionDetailsAbility = ({ champion, version }) => {
   const currentAbility = allAbilities[selectedIndex]
 
   return (
-    <section className="abilities-lol-container" style={{ padding: '50px 0', background: '#010a13' }}>
+    <section className="abilities-lol-container flex min-h-svh items-center py-12" style={{ background: '#010a13' }}>
       <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
         <div className="text-center mb-12">
           <h2

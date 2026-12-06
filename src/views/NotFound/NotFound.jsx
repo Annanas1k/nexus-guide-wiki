@@ -8,7 +8,7 @@ export const NotFound = () => {
 
   const styles = {
     page404: {
-      padding: '40px 0',
+      padding: 'calc(var(--header-height) + 16px) 0 40px',
       background: '#fff',
       fontFamily: "'Arvo', serif",
       minHeight: '100vh',

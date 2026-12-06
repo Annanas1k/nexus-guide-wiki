@@ -10,16 +10,15 @@ export const ChampionDetailsInfo = ({ champion }) => {
 
   return (
     <section
-      className="champion-hero"
+      className="champion-hero flex min-h-svh items-end"
       style={{
         position: 'relative',
-        height: '90vh',
         background: '#010a13',
         overflow: 'hidden',
       }}
     >
       {/* Background cu Parallax subtil și Overlay */}
-      <div className="hero-video-bg">
+      <div className="hero-video-bg absolute inset-0">
         <img
           src={getChampSplash(champion.id)}
           alt=""
@@ -44,8 +43,8 @@ export const ChampionDetailsInfo = ({ champion }) => {
         ></div>
       </div>
 
-      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] h-full relative z-2">
-        <div className="flex flex-wrap -mx-3 [&>*]:px-3 h-full items-end pb-12">
+      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] relative z-2">
+        <div className="flex flex-wrap -mx-3 [&>*]:px-3 items-end pt-[var(--header-height)] pb-12">
           {/* Partea Stângă: Lore & Main Titles */}
           <div className="w-full min-[992px]:w-7/12 mb-12 min-[992px]:mb-0">
             <div className="champion-header-content">

@@ -9,7 +9,7 @@ export const LanesSection = () => {
   const lane = lanesData.lanes.find((l) => l.id === active)
 
   return (
-    <section className="py-12" style={{ background: '#010a13', color: '#f0e6d2', overflow: 'hidden' }}>
+    <section className="flex min-h-svh items-center py-12" style={{ background: '#010a13', color: '#f0e6d2', overflow: 'hidden' }}>
       <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
         <div className="flex flex-wrap -mx-3 [&>*]:px-3 items-center min-h-[75vh]">
           {/* COLOANA STÂNGA: Control Panel */}

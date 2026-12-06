@@ -39,7 +39,7 @@ export const RunesPage = () => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '60px 24px',
+        padding: 'calc(var(--header-height) + 20px) 24px 60px',
         fontFamily: "'Syne', 'Rajdhani', sans-serif",
       }}
     >

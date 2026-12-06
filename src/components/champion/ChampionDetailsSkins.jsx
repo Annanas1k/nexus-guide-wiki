@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, Mousewheel } from 'swiper/modules'
+import { A11y, Navigation, Mousewheel } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
-import 'swiper/css/pagination'
 import { getChampSkinSplash } from '../../utils/helpers'
 import { useTranslation } from 'react-i18next'
 
@@ -14,13 +13,13 @@ export const ChampionDetailsSkins = ({ champion }) => {
 
   return (
     <section
-      className="skins-lol-section"
-      style={{ background: '#010a13', overflow: 'hidden', paddingTop: '50px' }}
+      className="skins-lol-section flex min-h-svh flex-col px-4 pt-8 sm:px-6 lg:pt-12"
+      style={{ background: '#010a13', overflow: 'hidden' }}
     >
-      <div className="mx-auto w-full px-3 px-0">
+      <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col">
         {/* Titlu Stilizat */}
         <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-          <div className="flex items-center gap-4 mb-12">
+          <div className="mb-6 flex items-center gap-4 text-center sm:mb-8">
             <div
               className="title-line"
               style={{
@@ -58,11 +57,10 @@ export const ChampionDetailsSkins = ({ champion }) => {
 
         {/* Main Display - Splash Art Principal */}
         <div
-          className="main-splash-wrapper"
+          className="main-splash-wrapper min-h-[clamp(12rem,48svh,30rem)] flex-1 rounded-sm bg-[#05070a]"
           style={{
             position: 'relative',
             width: '100%',
-            height: '80vh',
             overflow: 'hidden',
             borderTop: '1px solid rgba(200, 168, 75, 0.3)',
             borderBottom: '1px solid rgba(200, 168, 75, 0.3)',
@@ -71,61 +69,40 @@ export const ChampionDetailsSkins = ({ champion }) => {
           <img
             key={activeSkin.id}
             src={getChampSkinSplash(champion.id, activeSkin.num)}
-            alt={activeSkin.name}
-            className="main-splash-img"
+            alt={activeSkin.name === 'default' ? champion.name : activeSkin.name}
+            className="main-splash-img absolute inset-0"
             style={{
               width: '100%',
               height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center 20%',
+              objectFit: 'contain',
               animation: 'fadeIn 0.8s ease-out',
             }}
           />
-          <div
-            className="splash-overlay"
+        </div>
+        <div className="px-3 pt-4 text-center">
+          <h3
+            className="active-skin-name wrap-break-word text-xl leading-tight sm:text-3xl"
             style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(0deg, #010a13 0%, transparent 50%, rgba(1, 10, 19, 0.4) 100%)',
+              color: '#f0e6d2',
+              fontWeight: '900',
+              textTransform: 'uppercase',
+              fontStyle: 'italic',
+              textShadow: '0 0 20px rgba(0,0,0,0.8)',
+              letterSpacing: '2px',
             }}
           >
-            <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] h-full flex flex-col justify-end pb-12">
-              <h3
-                className="active-skin-name"
-                style={{
-                  color: '#f0e6d2',
-                  fontSize: '3rem',
-                  fontWeight: '900',
-                  textTransform: 'uppercase',
-                  fontStyle: 'italic',
-                  marginBottom: '10px',
-                  textShadow: '0 0 20px rgba(0,0,0,0.8)',
-                  letterSpacing: '2px',
-                }}
-              >
-                {activeSkin.name === 'default' ? champion.name : activeSkin.name}
-              </h3>
-              <div
-                className="gold-accent-bar"
-                style={{
-                  width: '100px',
-                  height: '4px',
-                  background: '#c8a84b',
-                  boxShadow: '0 0 15px #c8a84b',
-                }}
-              ></div>
-            </div>
-          </div>
+            {activeSkin.name === 'default' ? champion.name : activeSkin.name}
+          </h3>
         </div>
 
         {/* Caruselul de miniaturi (Carousel) */}
-        <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] py-12">
+        <div className="w-full py-5 sm:py-8">
           <Swiper
-            modules={[Navigation, Pagination, Mousewheel]}
+            modules={[A11y, Navigation, Mousewheel]}
             spaceBetween={15}
             slidesPerView={2}
             navigation
-            mousewheel
+            mousewheel={{ forceToAxis: true }}
             breakpoints={{
               640: { slidesPerView: 3 },
               1024: { slidesPerView: 6 },
@@ -134,9 +111,11 @@ export const ChampionDetailsSkins = ({ champion }) => {
           >
             {skins.map((skin) => (
               <SwiperSlide key={skin.id}>
-                <div
+                <button
+                  type="button"
+                  aria-pressed={activeSkin.id === skin.id}
                   onClick={() => setActiveSkin(skin)}
-                  className={`skin-card ${activeSkin.id === skin.id ? 'active' : ''}`}
+                  className={`skin-card block w-full rounded-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#f0e6d2] ${activeSkin.id === skin.id ? 'active' : ''}`}
                   style={{ cursor: 'pointer', transition: '0.3s', padding: '5px' }}
                 >
                   <div
@@ -150,7 +129,7 @@ export const ChampionDetailsSkins = ({ champion }) => {
                   >
                     <img
                       src={getChampSkinSplash(champion.id, skin.num)}
-                      alt={skin.name}
+                      alt=""
                       className="skin-thumb-img"
                       style={{
                         width: '100%',
@@ -164,7 +143,7 @@ export const ChampionDetailsSkins = ({ champion }) => {
                     className="skin-thumb-name"
                     style={{
                       marginTop: '10px',
-                      fontSize: '0.65rem',
+                      fontSize: '0.75rem',
                       textTransform: 'uppercase',
                       fontWeight: '800',
                       letterSpacing: '1px',
@@ -174,7 +153,7 @@ export const ChampionDetailsSkins = ({ champion }) => {
                   >
                     {skin.name === 'default' ? 'Classic' : skin.name}
                   </p>
-                </div>
+                </button>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -191,7 +170,7 @@ export const ChampionDetailsSkins = ({ champion }) => {
                 }
 
                 .skin-thumb-img {
-                    filter: grayscale(0.5) brightness(0.6);
+                    filter: brightness(0.85);
                 }
 
                 .skin-card.active .skin-thumb-frame {
@@ -213,13 +192,18 @@ export const ChampionDetailsSkins = ({ champion }) => {
                 }
 
                 @keyframes fadeIn {
-                    from { opacity: 0; transform: scale(1.05); }
-                    to { opacity: 1; transform: scale(1); }
+                    from { opacity: 0; }
+                    to { opacity: 1; }
                 }
 
                 /* Swiper Navigation Customization */
-                .swiper-button-next, .swiper-button-prev {
+                .skin-swiper-lol .swiper-button-next, .skin-swiper-lol .swiper-button-prev {
                     color: #c8a84b !important;
+                    background: rgba(1, 10, 19, 0.9);
+                    width: 2rem;
+                    height: 2rem;
+                    padding: 0.5rem;
+                    border-radius: 50%;
                 }
             `}</style>
     </section>

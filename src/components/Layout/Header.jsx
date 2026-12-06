@@ -39,8 +39,8 @@ export function Header() {
   }
 
   return (
-    <nav className="sticky top-0 z-40 border-b border-[#c8a84b4d] bg-[#010a13]/55 backdrop-blur-md">
-      <div className="mx-auto flex h-[calc(var(--header-height)-1px)] w-full max-w-[1600px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+    <nav className="sticky top-0 z-40 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[#010a13]/55 before:mask-[linear-gradient(to_bottom,black,transparent)] before:backdrop-blur-md">
+      <div className="mx-auto flex h-[var(--header-height)] w-full max-w-[1600px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Link className="flex shrink-0 items-center gap-2 whitespace-nowrap" href="/">
           <GiDervishSwords style={{ color: '#c8a84b', fontSize: '1.8rem' }} />
           <span

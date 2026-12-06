@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
         <I18nextProvider i18n={i18n}>
           <div className="main-wrapper">
             <Header />
-            <main className="page-content">{children}</main>
+            <main className="page-content -mt-[var(--header-height)]">{children}</main>
             <Footer />
           </div>
           <QuickActions />
