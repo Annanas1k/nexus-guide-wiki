@@ -1,12 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion as Motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import { ChampionDetailsInfo } from '@/components/shared/champion/ChampionDetailsInfo'
-import { ChampionDetailsAbility } from '@/components/shared/champion/ChampionDetailAbitily'
+import { ChampionDetailsScene } from '@/components/shared/champion/ChampionDetailsScene'
 import { ChampionDetailsSkins } from '@/components/shared/champion/ChampionDetailsSkins'
 
 const sections = [
@@ -16,10 +15,16 @@ const sections = [
   { id: 'skins', label: 'avaible_skins' },
 ]
 
-const transitionDuration = 0.55
+const transitionDuration = 0.95
+const transitionEase = [0.45, 0, 0.25, 1]
 
 function panelFor(section) {
-  return section.startsWith('champion-') ? 'champion' : section
+  return section === 'skins' ? 'skins' : 'champion'
+}
+
+function updateSectionHash(id, method = 'replaceState') {
+  const hash = `#${id}`
+  if (window.location.hash !== hash) window.history[method](null, '', hash)
 }
 
 function SectionPanel({ active, underneath, children, reduce }) {
@@ -35,7 +40,7 @@ function SectionPanel({ active, underneath, children, reduce }) {
       )}
       initial={false}
       animate={{ opacity: visible ? 1 : 0, y: visible || reduce ? 0 : 10 }}
-      transition={{ duration: reduce ? 0 : transitionDuration, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: reduce ? 0 : transitionDuration, ease: transitionEase }}
     >
       {children}
     </Motion.div>
@@ -47,13 +52,15 @@ export function ChampionSections({ champion, version }) {
   const reduce = useReducedMotion()
   const trackRef = useRef(null)
   const viewportRef = useRef(null)
+  const currentSection = useRef(null)
   const hasSkins = champion.skins.some((skin) => !skin.parentSkin)
-  const available = sections.slice(reduce ? 1 : 0, hasSkins ? undefined : -1)
+  const available = useMemo(() => sections.slice(reduce ? 1 : 0, hasSkins ? undefined : -1), [hasSkins, reduce])
   const lastIndex = available.length - 1
   const [{ index: selectedIndex, previous }, setSelection] = useState({ index: 0, previous: null })
   const active = available[Math.min(selectedIndex, lastIndex)].id
   const activePanel = panelFor(active)
   const previousPanel = previous ? panelFor(previous) : null
+  const sceneSection = activePanel === 'champion' ? active : previousPanel === 'champion' ? previous : available[0].id
 
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start start', 'end end'] })
   const introProgress = useMotionValue(0)
@@ -66,8 +73,10 @@ export function ChampionSections({ champion, version }) {
     return () => window.clearTimeout(timeout)
   }, [activePanel, previous])
 
-  function select(index, progress) {
-    const targetPanel = panelFor(available[index].id)
+  const select = useCallback((index, progress) => {
+    const id = available[index].id
+    const targetPanel = panelFor(id)
+    currentSection.current = id
     if (targetPanel === 'champion' && !reduce) {
       introProgress.set(Math.min(1, Math.max(0, (progress * lastIndex - 0.18) / 0.82)))
     }
@@ -78,38 +87,65 @@ export function ChampionSections({ champion, version }) {
       const outgoing = panelFor(current) === targetPanel ? selection.previous : current
       return { index, previous: reduce ? null : outgoing }
     })
-  }
+  }, [available, introProgress, lastIndex, reduce])
 
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
-    select(Math.round(progress * lastIndex), progress)
+    if (!currentSection.current) return
+
+    const index = Math.round(progress * lastIndex)
+    const id = available[index].id
+    if (id !== currentSection.current) updateSectionHash(id)
+    select(index, progress)
   })
 
-  function goTo(index) {
+  const goTo = useCallback((index, updateHistory = false) => {
     const track = trackRef.current
     const viewport = viewportRef.current
     if (!track || !viewport) return
 
     const distance = track.offsetHeight - viewport.offsetHeight
     select(index, index / lastIndex)
+    if (updateHistory) updateSectionHash(available[index].id, 'pushState')
     window.scrollTo({
       top: track.getBoundingClientRect().top + window.scrollY + (distance * index) / lastIndex,
       behavior: 'instant',
     })
-  }
+  }, [available, lastIndex, select])
+
+  useEffect(() => {
+    function syncFromHash() {
+      const requested = window.location.hash.slice(1)
+      const index = available.findIndex(({ id }) => id === requested)
+
+      if (index !== -1) {
+        goTo(index)
+      } else if (!requested || (reduce && requested === 'champion-overview')) {
+        goTo(0)
+        updateSectionHash(available[0].id)
+      } else if (!currentSection.current) {
+        currentSection.current = available[0].id
+      }
+    }
+
+    syncFromHash()
+    window.addEventListener('hashchange', syncFromHash)
+    return () => window.removeEventListener('hashchange', syncFromHash)
+  }, [available, goTo, reduce])
 
   return (
     <div ref={trackRef} className="champion-details-wrapper relative bg-[#010a13]" style={{ minHeight: `${available.length * 100}svh` }}>
       <div ref={viewportRef} className="sticky top-0 isolate h-svh overflow-hidden">
         <SectionPanel active={activePanel === 'champion'} underneath={previousPanel === 'champion'} reduce={reduce}>
-          <ChampionDetailsInfo
+          <ChampionDetailsScene
             champion={champion}
+            version={version}
+            section={sceneSection}
+            active={activePanel === 'champion'}
             progress={introProgress}
-            showDetails={active === 'champion-details' || (activePanel !== 'champion' && previous === 'champion-details')}
-            onDetails={() => goTo(1)}
+            reduce={reduce}
+            transition={{ duration: reduce ? 0 : transitionDuration, ease: transitionEase }}
+            onDetails={() => goTo(1, true)}
           />
-        </SectionPanel>
-        <SectionPanel active={active === 'abilities'} underneath={previousPanel === 'abilities'} reduce={reduce}>
-          <ChampionDetailsAbility champion={champion} version={version} active={active === 'abilities'} />
         </SectionPanel>
         {hasSkins && (
           <SectionPanel active={active === 'skins'} underneath={previousPanel === 'skins'} reduce={reduce}>
@@ -135,7 +171,7 @@ export function ChampionSections({ champion, version }) {
                       type="button"
                       aria-current={selected ? 'step' : undefined}
                       aria-label={t(label)}
-                      onClick={() => goTo(index)}
+                      onClick={() => goTo(index, true)}
                       className="group relative grid size-10 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f0e6d2] md:size-11"
                     >
                       <span

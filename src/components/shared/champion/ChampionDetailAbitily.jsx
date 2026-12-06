@@ -3,11 +3,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion as Motion } from 'motion/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { getAbilityVideoUrl, getChampSplash } from '@/utils/helpers'
+import { getAbilityVideoUrl } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
 import { ChampionSectionTitle } from './ChampionSectionTitle'
 
 const ease = [0.22, 1, 0.36, 1]
+const splashHoldMs = 1000
 
 // direcția (+1 / -1) decide dacă textul urcă sau coboară la schimbare
 const textVariants = {
@@ -16,28 +17,26 @@ const textVariants = {
   exit: (dir) => ({ opacity: 0, y: dir * -28, transition: { duration: 0.2 } }),
 }
 
-function AbilityVideo({ src, poster, active }) {
+function AbilityVideo({ src, active, canPlay }) {
   const { t } = useTranslation()
   const [status, setStatus] = useState('loading')
   const videoRef = useRef(null)
 
   useEffect(() => {
     const video = videoRef.current
-    if (active) void video.play().catch(() => {})
+    if (canPlay) void video.play().catch(() => {})
     else video.pause()
-  }, [active])
+  }, [canPlay])
 
   return (
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-full bg-cover bg-center opacity-40 lg:w-[72%] lg:opacity-100"
-        style={{ backgroundImage: `url("${poster}")` }}
+        className={`pointer-events-none absolute inset-y-0 right-0 w-full transition-opacity duration-700 motion-reduce:transition-none lg:w-[72%] ${canPlay && status === 'ready' ? 'opacity-40 lg:opacity-100' : 'opacity-0'}`}
       >
         <video
           ref={videoRef}
           src={src}
-          poster={poster}
           preload={active ? 'auto' : 'none'}
           muted
           loop
@@ -45,13 +44,13 @@ function AbilityVideo({ src, poster, active }) {
           tabIndex={-1}
           onLoadedData={() => setStatus('ready')}
           onError={() => setStatus('unavailable')}
-          className={`absolute inset-0 h-full w-full object-cover object-center ${status === 'ready' ? '' : 'opacity-0'}`}
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-[#010a13] via-[#010a13]/50 to-transparent" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#010a13,transparent_24%,transparent_76%,#010a13)]" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#010a13] via-[#010a13]/30 via-40% to-transparent to-75%" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(1,10,19,0.7),transparent_32%,transparent_68%,rgba(1,10,19,0.7))]" />
       </div>
 
-      {status !== 'ready' && (
+      {canPlay && status !== 'ready' && (
         <div role="status" className="absolute right-4 bottom-4 z-20 flex items-center gap-2 border border-[#c8a84b]/40 bg-[#010a13]/90 px-3 py-2 text-sm text-[#f0e6d2] sm:right-8">
           {status === 'loading' && (
             <span aria-hidden="true" className="size-4 rounded-full border-2 border-[#c8a84b]/35 border-t-[#c8a84b] motion-safe:animate-spin" />
@@ -63,10 +62,22 @@ function AbilityVideo({ src, poster, active }) {
   )
 }
 
-export const ChampionDetailsAbility = ({ champion, version, active = true }) => {
+export const ChampionDetailsAbility = ({ champion, version, active, transition }) => {
   const { t } = useTranslation()
   const ringId = useId()
   const [[selectedIndex, direction], setSelection] = useState([0, 0])
+  const [splashHoldEnded, setSplashHoldEnded] = useState(false)
+  const transitionMs = transition.duration * 1000
+
+  useEffect(() => {
+    if (!active) return
+
+    const timeout = window.setTimeout(() => setSplashHoldEnded(true), transitionMs + splashHoldMs)
+    return () => {
+      window.clearTimeout(timeout)
+      setSplashHoldEnded(false)
+    }
+  }, [active, transitionMs])
 
   const allAbilities = [
     { ...champion.passive, type: 'P' },
@@ -86,11 +97,20 @@ export const ChampionDetailsAbility = ({ champion, version, active = true }) => 
     <MotionConfig reducedMotion="user">
       <section
         id="abilities"
-        className="relative flex min-h-svh flex-col overflow-hidden bg-[#010a13] pt-[calc(var(--header-height)+0.75rem)] pb-16"
+        className="relative flex min-h-svh flex-col overflow-hidden pt-[calc(var(--header-height)+0.75rem)] pb-16"
       >
-        <AbilityVideo key={videoUrl} src={videoUrl} poster={getChampSplash(champion.id)} active={active} />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#010a13] from-[70%] to-transparent lg:from-[53%] lg:to-[76%]"
+        />
+        <AbilityVideo key={videoUrl} src={videoUrl} active={active} canPlay={active && splashHoldEnded} />
 
-        <div className="relative z-10 mx-auto flex w-full flex-1 flex-col px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
+        <Motion.div
+          initial={false}
+          animate={{ y: active ? 0 : 64 }}
+          transition={transition}
+          className="relative z-10 mx-auto flex w-full flex-1 flex-col px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]"
+        >
           <ChampionSectionTitle>{t('abilities')}</ChampionSectionTitle>
 
           <div className="my-auto w-full max-w-[520px]">
@@ -169,7 +189,7 @@ export const ChampionDetailsAbility = ({ champion, version, active = true }) => 
               </AnimatePresence>
             </div>
           </div>
-        </div>
+        </Motion.div>
       </section>
     </MotionConfig>
   )

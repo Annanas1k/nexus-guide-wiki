@@ -1,14 +1,7 @@
 'use client'
 
-import {
-  motion as Motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'motion/react'
+import { motion as Motion, useTransform } from 'motion/react'
 import { StatRow } from './StatRow'
-import { getChampSplash } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
 
 function StatBox({ label, value }) {
@@ -24,53 +17,17 @@ function StatBox({ label, value }) {
 
 export const ChampionDetailsInfo = ({ champion, progress, showDetails, onDetails }) => {
   const { t } = useTranslation()
-  const reduce = useReducedMotion()
 
   const difficultyLabel =
     champion.info.difficulty < 4 ? 'low' : champion.info.difficulty < 8 ? 'medium' : 'high'
 
-  const smooth = useSpring(progress, { stiffness: 140, damping: 30, mass: 0.4 })
-  const finished = useMotionValue(1)
-  const p = reduce ? finished : smooth
-
-  const imgScale = useTransform(p, [0, 1], [1, 1.05])
-  const imgOpacity = useTransform(p, [0, 0.3], [1, 0.5])
-  const bottomShade = useTransform(p, [0, 0.3], [1, 0.55])
-  const sideShade = useTransform(p, [0.08, 0.35], [0, 1])
-
-  const introOpacity = useTransform(p, [0.08, 0.32], [1, 0])
-  const introY = useTransform(p, [0.08, 0.32], [0, -36])
-  const detailsOpacity = useTransform(p, [0.24, 0.56], [0, 1])
-  const detailsY = useTransform(p, [0.24, 0.56], [32, 0])
+  const introOpacity = useTransform(progress, [0.08, 0.32], [1, 0])
+  const introY = useTransform(progress, [0.08, 0.32], [0, -36])
+  const detailsOpacity = useTransform(progress, [0.24, 0.56], [0, 1])
+  const detailsY = useTransform(progress, [0.24, 0.56], [32, 0])
 
   return (
-    <section id="champion-overview" className="relative min-h-svh overflow-hidden bg-[#010a13]">
-      {/* ===== Fundal ===== */}
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-        <Motion.img
-          src={getChampSplash(champion.id)}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          style={{ opacity: imgOpacity, scale: reduce ? 1 : imgScale }}
-        />
-        <Motion.div
-          className="absolute inset-0"
-          style={{
-            opacity: bottomShade,
-            background:
-              'linear-gradient(to top, #010a13 0%, rgba(1,10,19,0.6) 30%, transparent 65%)',
-          }}
-        />
-        <Motion.div
-          className="absolute inset-0"
-          style={{
-            opacity: sideShade,
-            background:
-              'radial-gradient(circle at 20% 50%, transparent 0%, rgba(1, 10, 19, 0.8) 70%, #010a13 100%)',
-          }}
-        />
-      </div>
-
+    <section id="champion-overview" className="relative min-h-svh overflow-hidden">
       {/* ===== Ecranul 1: titlu + nume, centrat jos ===== */}
       <Motion.div
         style={{ opacity: introOpacity, y: introY }}
@@ -87,7 +44,7 @@ export const ChampionDetailsInfo = ({ champion, progress, showDetails, onDetails
           <p aria-hidden="true" className="wrap-anywhere text-[clamp(3rem,11vw,8.5rem)] font-black uppercase italic leading-[0.9] tracking-[-2px] text-[#f0e6d2] drop-shadow-[0_4px_30px_rgba(0,0,0,0.8)]">
             {champion.name}
           </p>
-          {!reduce && !showDetails && (
+          {!showDetails && (
             <button
               type="button"
               aria-label={t('section_details')}
@@ -108,6 +65,7 @@ export const ChampionDetailsInfo = ({ champion, progress, showDetails, onDetails
 
       <Motion.div
         className={`z-10 flex min-h-svh flex-col justify-end ${showDetails ? 'relative' : 'absolute inset-0'}`}
+        id="champion-details"
         style={{ opacity: detailsOpacity, y: detailsY }}
       >
         <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">

@@ -12,7 +12,6 @@ import {
 } from '@/components/ui/carousel'
 import { getChampSkinSplash } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
-import { ChampionSectionTitle } from './ChampionSectionTitle'
 
 const AUTOPLAY_MS = 5000
 const ease = [0.22, 1, 0.36, 1]
@@ -97,21 +96,19 @@ export const ChampionDetailsSkins = ({ champion, active = true }) => {
       <section
         id="skins"
         ref={sectionRef}
+        aria-labelledby={`${ringId}-heading`}
         className="relative flex min-h-[max(100svh,34rem)] flex-col overflow-hidden bg-[#010a13]"
       >
+        <h2 id={`${ringId}-heading`} className="sr-only">{t('avaible_skins')}</h2>
         {/* ===== Splash pe tot ecranul ===== */}
         <div className="absolute inset-0">
           <SkinSplash key={splash} src={splash} fallback={getChampSkinSplash(champion.id, 0)} label={skinLabel(activeSkin)} />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-44 bg-gradient-to-b from-[#010a13] to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[var(--header-height)] bg-linear-to-b from-[#010a13]/65 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[62%] bg-gradient-to-t from-[#010a13] via-[#010a13]/80 to-transparent" />
         </div>
 
         {/* ===== Conținut ===== */}
-        <div className="relative z-20 flex flex-1 flex-col justify-between gap-8 pt-[calc(var(--header-height)+0.75rem)] pb-5 sm:pb-8">
-          <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-            <ChampionSectionTitle>{t('avaible_skins')}</ChampionSectionTitle>
-          </div>
-
+        <div className="relative z-20 flex flex-1 flex-col justify-end pt-[calc(var(--header-height)+0.75rem)] pb-5 sm:pb-8">
           <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
             {/* Nume skin + control autoplay */}
             <div className="flex items-end justify-between gap-4">
