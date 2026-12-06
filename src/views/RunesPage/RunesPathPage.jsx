@@ -3,8 +3,8 @@
 import { useParams, useRouter } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { useCatalogStore } from '@/stores/catalogStore'
-import { RuneDetail } from '../../components/rune/RuneDetail'
-import { RuneNode } from '../../components/rune/RuneNode'
+import { RuneDetail } from '@/components/shared/rune/RuneDetail'
+import { RuneNode } from '@/components/shared/rune/RuneNode'
 
 const PATH_COLORS = {
   8000: {

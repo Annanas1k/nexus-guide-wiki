@@ -3,7 +3,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import { A11y, Navigation, Mousewheel } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
-import { getChampSkinSplash } from '../../utils/helpers'
+import { getChampSkinSplash } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
 
 export const ChampionDetailsSkins = ({ champion }) => {

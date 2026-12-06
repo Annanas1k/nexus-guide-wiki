@@ -8,6 +8,10 @@
   "nav_champions": "Чемпионы",
   "nav_items": "Предметы",
   "nav_runes": "Руны",
+  "not_found_home": "На главную",
+  "not_found_champions_description": "Посмотрите всех чемпионов.",
+  "not_found_items_description": "Изучите характеристики и сборки.",
+  "not_found_runes_description": "Подберите руны под свой стиль.",
 
   "footer_copyright_notice": "League of Legends и все связанные логотипы являются товарными знаками, знаками обслуживания и/или зарегистрированными товарными знаками Riot Games, Inc.",
   "footer_privacy": "Политика конфиденциальности",

@@ -1,1 +1,1 @@
-export { NotFound as default } from '../views/NotFound/NotFound'
+export { default } from '../views/NotFound/NotFound'

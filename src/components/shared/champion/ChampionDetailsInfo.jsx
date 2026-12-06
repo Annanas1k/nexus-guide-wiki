@@ -1,5 +1,5 @@
 import { StatRow } from './StatRow'
-import { getChampSplash } from '../../utils/helpers'
+import { getChampSplash } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
 
 export const ChampionDetailsInfo = ({ champion }) => {

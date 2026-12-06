@@ -8,6 +8,10 @@
   "nav_champions": "Champions",
   "nav_items": "Items",
   "nav_runes": "Runes",
+  "not_found_home": "Back to home",
+  "not_found_champions_description": "Browse all champions.",
+  "not_found_items_description": "Explore item stats and builds.",
+  "not_found_runes_description": "Find runes for your playstyle.",
 
 
   "footer_copyright_notice": "League of Legends and all related logos are trademarks, service marks and/or registered trademarks of Riot Games, Inc.",

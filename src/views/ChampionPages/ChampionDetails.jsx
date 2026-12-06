@@ -4,9 +4,9 @@ import { useParams } from "next/navigation"
 import { useCatalogStore } from '@/stores/catalogStore'
 import { useEffect, useState } from "react"
 import { fetchChampionDetails, toRiotLocale } from "../../services/api"
-import { ChampionDetailsInfo } from "../../components/champion/ChampionDetailsInfo"
-import { ChampionDetailsAbility } from "../../components/champion/ChampionDetailAbitily"
-import { ChampionDetailsSkins } from "../../components/champion/ChampionDetailsSkins"
+import { ChampionDetailsInfo } from "@/components/shared/champion/ChampionDetailsInfo"
+import { ChampionDetailsAbility } from "@/components/shared/champion/ChampionDetailAbitily"
+import { ChampionDetailsSkins } from "@/components/shared/champion/ChampionDetailsSkins"
 import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from "../NotFound/LoadingSpinner"
 

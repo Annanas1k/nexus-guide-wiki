@@ -1,6 +1,6 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
-import mapData from '../../data/mapData.json'
+import mapData from '@/data/mapData.json'
 import { useTranslation } from 'react-i18next'
 
 export const MapSection = () => {

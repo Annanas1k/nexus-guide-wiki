@@ -9,7 +9,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useLanguageStore } from '@/stores/languageStore'
-import { supportedLocales } from '../../i18n'
+import { supportedLocales } from '@/i18n'
 
 const languageNames = {
   en: 'English',

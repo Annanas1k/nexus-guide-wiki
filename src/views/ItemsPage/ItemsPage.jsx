@@ -13,8 +13,8 @@ import {
 import { useMemo, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useCatalogStore } from '@/stores/catalogStore'
-import { ItemSidebar } from '../../components/items/ItemSidebar'
-import { ItemSectionAccordion } from '../../components/items/ItemSectionAccordion'
+import { ItemSidebar } from '@/components/shared/items/ItemSidebar'
+import { ItemSectionAccordion } from '@/components/shared/items/ItemSectionAccordion'
 import { useTranslation } from 'react-i18next'
 
 import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'

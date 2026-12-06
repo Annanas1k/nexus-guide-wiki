@@ -2,8 +2,8 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState, useEffect } from 'react'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { useTranslation } from 'react-i18next'
-import { fetchSummonerSpells } from '../../services/api'
-import itemsData from '../../data/itemsData.json'
+import { fetchSummonerSpells } from '@/services/api'
+import itemsData from '@/data/itemsData.json'
 
 export const AbilitiesSection = () => {
   const version = useCatalogStore(state => state.version)

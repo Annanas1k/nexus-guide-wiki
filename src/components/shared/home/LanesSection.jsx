@@ -1,6 +1,6 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
-import lanesData from '../../data/lanesData.json'
+import lanesData from '@/data/lanesData.json'
 import { useTranslation } from 'react-i18next'
 
 export const LanesSection = () => {

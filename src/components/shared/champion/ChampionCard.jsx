@@ -1,5 +1,5 @@
 import { useRouter } from 'next/navigation'
-import { getChampLoading } from '../../utils/helpers'
+import { getChampLoading } from '@/utils/helpers'
 
 export const ChampionCard = ({ champion }) => {
   const router = useRouter()

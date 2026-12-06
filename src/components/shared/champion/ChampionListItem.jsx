@@ -1,7 +1,7 @@
 import { Badge } from '@/components/ui/badge'
 import React from 'react'
 import { useRouter } from 'next/navigation'
-import { getChampImage } from '../../utils/helpers'
+import { getChampImage } from '@/utils/helpers'
 
 export const ChampionListItem = React.memo(({ champion, version }) => {
   const router = useRouter()

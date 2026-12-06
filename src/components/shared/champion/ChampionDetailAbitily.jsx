@@ -1,6 +1,6 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
-import { getAbilityVideoUrl } from '../../utils/helpers'
+import { getAbilityVideoUrl } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
 
 export const ChampionDetailsAbility = ({ champion, version }) => {
