@@ -33,6 +33,8 @@
   "champ_404": "чемпион не найден",
   "section_intro": "Обзор",
   "section_details": "О чемпионе",
+  "ability_video_loading": "Видео загружается…",
+  "ability_video_unavailable": "Видео недоступно",
 
   "runes_title": "League of Legends",
   "runes_path_start": "Выбери свой",

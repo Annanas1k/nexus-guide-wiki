@@ -1,12 +1,64 @@
+'use client'
+
+import { useId, useState } from 'react'
+import { AnimatePresence, MotionConfig, motion as Motion } from 'motion/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { useState } from 'react'
-import { getAbilityVideoUrl } from '@/utils/helpers'
+import { getAbilityVideoUrl, getChampSplash } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
 import { ChampionSectionTitle } from './ChampionSectionTitle'
 
+const ease = [0.22, 1, 0.36, 1]
+
+// direcția (+1 / -1) decide dacă textul urcă sau coboară la schimbare
+const textVariants = {
+  enter: (dir) => ({ opacity: 0, y: dir * 28 }),
+  center: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
+  exit: (dir) => ({ opacity: 0, y: dir * -28, transition: { duration: 0.2 } }),
+}
+
+function AbilityVideo({ src, poster }) {
+  const { t } = useTranslation()
+  const [status, setStatus] = useState('loading')
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-full bg-cover bg-center opacity-40 lg:w-[72%] lg:opacity-100"
+        style={{ backgroundImage: `url("${poster}")` }}
+      >
+        <video
+          src={src}
+          poster={poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          tabIndex={-1}
+          onLoadedData={() => setStatus('ready')}
+          onError={() => setStatus('unavailable')}
+          className={`absolute inset-0 h-full w-full object-cover object-center ${status === 'ready' ? '' : 'opacity-0'}`}
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-[#010a13] via-[#010a13]/50 to-transparent" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#010a13,transparent_24%,transparent_76%,#010a13)]" />
+      </div>
+
+      {status !== 'ready' && (
+        <div role="status" className="absolute right-4 bottom-4 z-20 flex items-center gap-2 border border-[#c8a84b]/40 bg-[#010a13]/90 px-3 py-2 text-sm text-[#f0e6d2] sm:right-8">
+          {status === 'loading' && (
+            <span aria-hidden="true" className="size-4 rounded-full border-2 border-[#c8a84b]/35 border-t-[#c8a84b] motion-safe:animate-spin" />
+          )}
+          {t(status === 'loading' ? 'ability_video_loading' : 'ability_video_unavailable')}
+        </div>
+      )}
+    </>
+  )
+}
+
 export const ChampionDetailsAbility = ({ champion, version }) => {
   const { t } = useTranslation()
-  const [selectedIndex, setSelectedIndex] = useState(0)
+  const ringId = useId()
+  const [[selectedIndex, direction], setSelection] = useState([0, 0])
 
   const allAbilities = [
     { ...champion.passive, type: 'P' },
@@ -14,201 +66,103 @@ export const ChampionDetailsAbility = ({ champion, version }) => {
   ]
 
   const currentAbility = allAbilities[selectedIndex]
+  const videoUrl = getAbilityVideoUrl(champion.key, selectedIndex)
+
+  const handleChange = (value) => {
+    if (!value) return
+    const next = Number(value)
+    setSelection([next, next >= selectedIndex ? 1 : -1])
+  }
 
   return (
-    <section className="abilities-lol-container flex min-h-svh items-center py-12" style={{ background: '#010a13' }}>
-      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-        <ChampionSectionTitle>{t('abilities')}</ChampionSectionTitle>
+    <MotionConfig reducedMotion="user">
+      <section
+        id="abilities"
+        className="relative flex min-h-svh flex-col overflow-hidden bg-[#010a13] pt-[calc(var(--header-height)+0.75rem)] pb-16"
+      >
+        <AbilityVideo key={videoUrl} src={videoUrl} poster={getChampSplash(champion.id)} />
 
-        <div
-          className="flex flex-wrap items-stretch bg-hextech-dark"
-          style={{
-            background: '#0a1428',
-            border: '1px solid #1e2328',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
-          }}
-        >
-          {/* Selector Vertical de Abilități */}
-          <ToggleGroup
-            type="single"
-            value={String(selectedIndex)}
-            onValueChange={(value) => {
-              if (value) setSelectedIndex(Number(value))
-            }}
-            aria-label={t('abilities')}
-            className="w-full min-[992px]:w-1/12 min-[992px]:flex-col justify-center gap-4 p-4"
-            style={{
-              background: 'linear-gradient(180deg, #010a13 0%, #0a1428 100%)',
-              borderRight: '1px solid #1e2328',
-            }}
-          >
-            {allAbilities.map((ability, index) => (
-              <ToggleGroupItem
-                key={ability.name}
-                value={String(index)}
-                aria-label={ability.name}
-                className="ability-selector-item h-auto rounded-none p-0 data-[state=on]:bg-transparent"
-                style={{
-                  position: 'relative',
-                  cursor: 'pointer',
-                  transition: '0.3s',
-                  textAlign: 'center',
-                }}
-              >
-                <div
-                  className="ability-hex-border"
-                  style={{
-                    width: '60px',
-                    height: '60px',
-                    padding: '2px',
-                    transition: '0.3s',
-                  }}
-                >
-                  <img
-                    src={`https://ddragon.leagueoflegends.com/cdn/${version}/img/${index === 0 ? 'passive' : 'spell'}/${ability.image.full}`}
-                    alt={ability.name}
-                    className="ability-icon-img"
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      transition: '0.3s',
-                    }}
-                  />
-                </div>
-                <span
-                  className="ability-key-label"
-                  style={{
-                    display: 'block',
-                    marginTop: '5px',
-                    fontSize: '0.7rem',
-                    fontWeight: '800',
-                  }}
-                >
-                  {ability.type}
-                </span>
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+        <div className="relative z-10 mx-auto flex w-full flex-1 flex-col px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
+          <ChampionSectionTitle>{t('abilities')}</ChampionSectionTitle>
 
-          {/* Detalii Abilitate */}
-          <div className="w-full min-[992px]:w-4/12 p-6 min-[992px]:p-12 flex flex-col justify-center">
-            <div className="ability-content-box">
-              <span
-                className="ability-type-tag"
-                style={{
-                  color: '#c8a84b',
-                  textTransform: 'uppercase',
-                  fontWeight: '800',
-                  fontSize: '0.8rem',
-                  letterSpacing: '2px',
-                }}
-              >
-                {currentAbility.type === 'P' ? 'Passive' : `Ability ${currentAbility.type}`}
-              </span>
-              <h3
-                className="ability-display-name"
-                style={{
-                  color: '#f0e6d2',
-                  fontSize: '2rem',
-                  fontWeight: '800',
-                  fontStyle: 'italic',
-                  margin: '10px 0 25px 0',
-                }}
-              >
-                {currentAbility.name}
-              </h3>
-              <div
-                className="ability-description-scroll"
-                style={{ maxHeight: '300px', overflowY: 'auto', paddingRight: '15px' }}
-              >
-                <p
-                  className="ability-text"
-                  style={{ lineHeight: '1.6', fontSize: '1rem' }}
-                  dangerouslySetInnerHTML={{ __html: currentAbility.description }}
-                />
-              </div>
+          <div className="my-auto w-full max-w-[520px]">
+            {/* Selector: inelul auriu alunecă de la o abilitate la alta */}
+            <ToggleGroup
+              type="single"
+              value={String(selectedIndex)}
+              onValueChange={handleChange}
+              aria-label={t('abilities')}
+              className="flex w-full flex-wrap justify-start gap-2 sm:gap-5"
+            >
+              {allAbilities.map((ability, index) => {
+                const active = index === selectedIndex
+                return (
+                  <ToggleGroupItem
+                    key={ability.type}
+                    value={String(index)}
+                    aria-label={ability.name}
+                    className="group h-auto min-w-0 flex-col rounded-none bg-transparent p-0 hover:bg-transparent data-[state=on]:bg-transparent"
+                  >
+                    <Motion.span
+                      className="relative block size-11 border-2 border-[#3c3c41] p-[3px] sm:size-16"
+                      whileHover={{ y: -4 }}
+                      whileTap={{ scale: 0.92 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+                    >
+                      {active && (
+                        <Motion.span
+                          layoutId={`${ringId}-ring`}
+                          className="absolute -inset-0.5 border-2 border-[#c8a84b] shadow-[0_0_18px_rgba(200,168,75,0.45)]"
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                      <img
+                        src={`https://ddragon.leagueoflegends.com/cdn/${version}/img/${index === 0 ? 'passive' : 'spell'}/${ability.image.full}`}
+                        alt=""
+                        className="relative h-full w-full object-cover grayscale transition duration-300 group-hover:grayscale-0 group-data-[state=on]:grayscale-0"
+                      />
+                    </Motion.span>
+                    <span className="mt-1.5 block text-[0.7rem] font-extrabold text-[#a09b8c] transition-colors group-data-[state=on]:text-[#c8a84b]">
+                      {ability.type}
+                    </span>
+                  </ToggleGroupItem>
+                )
+              })}
+            </ToggleGroup>
+
+            {/* Text: înălțime minimă fixă, ca să nu sară pagina la schimbare */}
+            <div className="relative mt-8 min-h-64 sm:mt-10">
+              <AnimatePresence mode="wait" custom={direction} initial={false}>
+                <Motion.div
+                  key={currentAbility.type}
+                  custom={direction}
+                  variants={textVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                >
+                  <span className="relative text-[0.8rem] font-extrabold uppercase tracking-[2px] text-[#c8a84b]">
+                    {currentAbility.type === 'P'
+                      ? t('passive', { defaultValue: 'Passive' })
+                      : `${t('ability', { defaultValue: 'Ability' })} ${currentAbility.type}`}
+                  </span>
+
+                  <h3 className="relative my-2.5 mb-6 text-[2rem] font-extrabold italic text-[#f0e6d2]">
+                    {currentAbility.name}
+                  </h3>
+
+                  <div className="relative max-h-[300px] overflow-y-auto pr-4 [scrollbar-color:#c8a84b_#010a13] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:bg-[#c8a84b] [&::-webkit-scrollbar-track]:bg-[#010a13] [&::-webkit-scrollbar]:w-1">
+                    <div
+                      className="text-base leading-[1.6] text-[#a09b8c] [&_font]:!text-[#f0e6d2] [&_span]:!text-[#f0e6d2]"
+                      dangerouslySetInnerHTML={{ __html: currentAbility.description }}
+                    />
+                  </div>
+                </Motion.div>
+              </AnimatePresence>
             </div>
           </div>
-
-          {/* Video Display */}
-          <div className="w-full min-[992px]:w-7/12 relative overflow-hidden">
-            <div
-              className="video-glow-effect"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                boxShadow: 'inset 0 0 100px rgba(0,0,0,0.8)',
-                pointerEvents: 'none',
-                zIndex: '2',
-              }}
-            ></div>
-            <video
-              key={currentAbility.name}
-              autoPlay
-              muted
-              loop
-              className="ability-video-player"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                display: 'block',
-              }}
-            >
-              <source src={getAbilityVideoUrl(champion.key, selectedIndex)} type="video/mp4" />
-            </video>
-          </div>
         </div>
-      </div>
-
-      <style>{`
-                /* Selector Styling */
-
-                .ability-hex-border {
-                    border: 2px solid #3c3c41;
-                }
-
-                .ability-selector-item[data-state="on"] .ability-hex-border,
-                .ability-selector-item:hover .ability-hex-border {
-                    border-color: #c8a84b;
-                    box-shadow: 0 0 15px rgba(200, 168, 75, 0.4);
-                }
-
-                .ability-icon-img {
-                    filter: grayscale(1);
-                }
-
-                .ability-selector-item[data-state="on"] .ability-icon-img,
-                .ability-selector-item:hover .ability-icon-img {
-                    filter: grayscale(0);
-                }
-
-                .ability-key-label {
-                    color: #a09b8c;
-                }
-
-                .ability-selector-item[data-state="on"] .ability-key-label {
-                    color: #c8a84b;
-                }
-
-                /* Info Styling */
-
-                .ability-text {
-                    color: #a09b8c;
-                }
-
-                .ability-text span, .ability-text font {
-                    color: #f0e6d2 !important;
-                }
-
-                /* Video Player Styling */
-
-                /* Scrollbar Custom */
-                .ability-description-scroll::-webkit-scrollbar { width: 4px; }
-                .ability-description-scroll::-webkit-scrollbar-track { background: #010a13; }
-                .ability-description-scroll::-webkit-scrollbar-thumb { background: #c8a84b; }
-            `}</style>
-    </section>
+      </section>
+    </MotionConfig>
   )
 }

@@ -30,6 +30,8 @@
   "champ_404": "No se encontró el campeón.",
   "section_intro": "Presentación",
   "section_details": "Detalles del campeón",
+  "ability_video_loading": "Cargando vídeo…",
+  "ability_video_unavailable": "Vídeo no disponible",
   "runes_title": "League of Legends",
   "runes_path_start": "Elige tu",
   "runes_path_accent": "senda",
