@@ -32,6 +32,8 @@
   "section_details": "Detalles del campeón",
   "ability_video_loading": "Cargando vídeo…",
   "ability_video_unavailable": "Vídeo no disponible",
+  "skin_image_loading": "Cargando imagen del aspecto…",
+  "skin_image_unavailable": "Imagen del aspecto no disponible",
   "runes_title": "League of Legends",
   "runes_path_start": "Elige tu",
   "runes_path_accent": "senda",

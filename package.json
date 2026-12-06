@@ -12,6 +12,7 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "embla-carousel-react": "^8.6.0",
     "i18next": "^27.2.11",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.87.0",

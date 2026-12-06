@@ -35,6 +35,8 @@
   "section_details": "О чемпионе",
   "ability_video_loading": "Видео загружается…",
   "ability_video_unavailable": "Видео недоступно",
+  "skin_image_loading": "Изображение облика загружается…",
+  "skin_image_unavailable": "Изображение облика недоступно",
 
   "runes_title": "League of Legends",
   "runes_path_start": "Выбери свой",
