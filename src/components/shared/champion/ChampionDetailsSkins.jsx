@@ -5,6 +5,7 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import { getChampSkinSplash } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
+import { ChampionSectionTitle } from './ChampionSectionTitle'
 
 export const ChampionDetailsSkins = ({ champion }) => {
   const { t } = useTranslation()
@@ -17,42 +18,8 @@ export const ChampionDetailsSkins = ({ champion }) => {
       style={{ background: '#010a13', overflow: 'hidden' }}
     >
       <div className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col">
-        {/* Titlu Stilizat */}
         <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-          <div className="mb-6 flex items-center gap-4 text-center sm:mb-8">
-            <div
-              className="title-line"
-              style={{
-                height: '1px',
-                flexGrow: '1',
-                background: 'linear-gradient(90deg, transparent, #c8a84b, transparent)',
-                opacity: '0.5',
-              }}
-            ></div>
-            <h2
-              className="skin-section-title"
-              style={{
-                color: '#c8a84b',
-                textTransform: 'uppercase',
-                fontWeight: '800',
-                letterSpacing: '5px',
-                fontStyle: 'italic',
-                margin: 0,
-                fontSize: '1.5rem',
-              }}
-            >
-              {t('avaible_skins')}
-            </h2>
-            <div
-              className="title-line"
-              style={{
-                height: '1px',
-                flexGrow: '1',
-                background: 'linear-gradient(90deg, transparent, #c8a84b, transparent)',
-                opacity: '0.5',
-              }}
-            ></div>
-          </div>
+          <ChampionSectionTitle>{t('avaible_skins')}</ChampionSectionTitle>
         </div>
 
         {/* Main Display - Splash Art Principal */}

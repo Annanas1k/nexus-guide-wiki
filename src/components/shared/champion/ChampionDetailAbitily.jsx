@@ -2,6 +2,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
 import { getAbilityVideoUrl } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
+import { ChampionSectionTitle } from './ChampionSectionTitle'
 
 export const ChampionDetailsAbility = ({ champion, version }) => {
   const { t } = useTranslation()
@@ -17,29 +18,7 @@ export const ChampionDetailsAbility = ({ champion, version }) => {
   return (
     <section className="abilities-lol-container flex min-h-svh items-center py-12" style={{ background: '#010a13' }}>
       <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-        <div className="text-center mb-12">
-          <h2
-            className="abilities-main-title"
-            style={{
-              color: '#f0e6d2',
-              textTransform: 'uppercase',
-              fontWeight: '800',
-              fontStyle: 'italic',
-              letterSpacing: '4px',
-            }}
-          >
-            {t('abilities')}
-          </h2>
-          <div
-            className="gold-hr"
-            style={{
-              width: '60px',
-              height: '2px',
-              background: '#c8a84b',
-              margin: '20px auto',
-            }}
-          ></div>
-        </div>
+        <ChampionSectionTitle>{t('abilities')}</ChampionSectionTitle>
 
         <div
           className="flex flex-wrap items-stretch bg-hextech-dark"
