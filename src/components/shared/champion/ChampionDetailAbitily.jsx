@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion as Motion } from 'motion/react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { getAbilityVideoUrl, getChampSplash } from '@/utils/helpers'
@@ -16,9 +16,16 @@ const textVariants = {
   exit: (dir) => ({ opacity: 0, y: dir * -28, transition: { duration: 0.2 } }),
 }
 
-function AbilityVideo({ src, poster }) {
+function AbilityVideo({ src, poster, active }) {
   const { t } = useTranslation()
   const [status, setStatus] = useState('loading')
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (active) void video.play().catch(() => {})
+    else video.pause()
+  }, [active])
 
   return (
     <>
@@ -28,9 +35,10 @@ function AbilityVideo({ src, poster }) {
         style={{ backgroundImage: `url("${poster}")` }}
       >
         <video
+          ref={videoRef}
           src={src}
           poster={poster}
-          autoPlay
+          preload={active ? 'auto' : 'none'}
           muted
           loop
           playsInline
@@ -55,7 +63,7 @@ function AbilityVideo({ src, poster }) {
   )
 }
 
-export const ChampionDetailsAbility = ({ champion, version }) => {
+export const ChampionDetailsAbility = ({ champion, version, active = true }) => {
   const { t } = useTranslation()
   const ringId = useId()
   const [[selectedIndex, direction], setSelection] = useState([0, 0])
@@ -80,7 +88,7 @@ export const ChampionDetailsAbility = ({ champion, version }) => {
         id="abilities"
         className="relative flex min-h-svh flex-col overflow-hidden bg-[#010a13] pt-[calc(var(--header-height)+0.75rem)] pb-16"
       >
-        <AbilityVideo key={videoUrl} src={videoUrl} poster={getChampSplash(champion.id)} />
+        <AbilityVideo key={videoUrl} src={videoUrl} poster={getChampSplash(champion.id)} active={active} />
 
         <div className="relative z-10 mx-auto flex w-full flex-1 flex-col px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
           <ChampionSectionTitle>{t('abilities')}</ChampionSectionTitle>

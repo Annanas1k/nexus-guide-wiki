@@ -47,7 +47,7 @@ function SkinSplash({ src, fallback, label }) {
   )
 }
 
-export const ChampionDetailsSkins = ({ champion }) => {
+export const ChampionDetailsSkins = ({ champion, active = true }) => {
   const { t } = useTranslation()
   const reduce = useReducedMotion()
   const ringId = useId()
@@ -67,7 +67,7 @@ export const ChampionDetailsSkins = ({ champion }) => {
   const nextSplash = total > 1 ? getChampSkinSplash(champion.id, skins[(activeIndex + 1) % total].num) : undefined
   const skinLabel = (skin) => (skin.name === 'default' ? champion.name : skin.name)
   const playing = autoplay ?? !reduce
-  const running = playing && !paused && inView && total > 1
+  const running = active && playing && !paused && inView && total > 1
 
   /* autoplay: trece la skin-ul următor; repornește la fiecare schimbare */
   useEffect(() => {

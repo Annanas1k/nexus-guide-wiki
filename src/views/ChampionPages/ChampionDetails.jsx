@@ -4,9 +4,7 @@ import { useParams } from "next/navigation"
 import { useCatalogStore } from '@/stores/catalogStore'
 import { useEffect, useState } from "react"
 import { fetchChampionDetails, toRiotLocale } from "../../services/api"
-import { ChampionDetailsInfo } from "@/components/shared/champion/ChampionDetailsInfo"
-import { ChampionDetailsAbility } from "@/components/shared/champion/ChampionDetailAbitily"
-import { ChampionDetailsSkins } from "@/components/shared/champion/ChampionDetailsSkins"
+import { ChampionSections } from './ChampionSections'
 import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from "../NotFound/LoadingSpinner"
 
@@ -43,13 +41,5 @@ export const ChampionDetails =() =>{
     const champion = result?.champion
     if (!champion) return <p className="pt-[var(--header-height)]">{t('champ_404')}</p>
 
-    return(
-        <>
-        <div className="champion-details-wrapper">
-             <ChampionDetailsInfo champion={champion} />
-             <ChampionDetailsAbility champion={champion} version={version} />
-             <ChampionDetailsSkins champion={champion} />
-        </div>
-        </>
-    )
+    return <ChampionSections key={champion.id} champion={champion} version={version} />
 }
