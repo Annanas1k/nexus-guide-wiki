@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { ChampionSectionTitle } from './ChampionSectionTitle'
 
 const ease = [0.22, 1, 0.36, 1]
-const splashHoldMs = 1000
+const splashHoldMs = 350
 
 // direcția (+1 / -1) decide dacă textul urcă sau coboară la schimbare
 const textVariants = {
