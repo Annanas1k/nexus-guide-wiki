@@ -154,3 +154,68 @@ html {
     @apply font-sans;
   }
 }
+
+[data-legal-dialog] {
+  --legal-gold: #c8a84b;
+  --popover: #010a13;
+  --popover-foreground: #d7dce1;
+  --foreground: #f0e6d2;
+  --muted-foreground: #a5acb6;
+  --secondary: #131d27;
+  --accent: #302716;
+  --accent-foreground: #f0e6d2;
+  --ring: var(--legal-gold);
+
+  border: 1px solid color-mix(in srgb, var(--legal-gold) 55%, transparent);
+  border-radius: 0.25rem;
+  background-image: radial-gradient(ellipse at top, #17232d, transparent 60%);
+  box-shadow: 0 18px 64px #000b, inset 0 0 0 3px #010a13;
+}
+
+[data-legal-dialog] [data-slot="dialog-header"]::before,
+[data-legal-dialog] [data-slot="dialog-header"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+[data-legal-dialog] [data-slot="dialog-header"]::before {
+  inset-inline: 1.25rem;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--legal-gold), transparent);
+}
+
+[data-legal-dialog] [data-slot="dialog-header"]::after {
+  bottom: -3px;
+  left: calc(50% - 3px);
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border: 1px solid var(--legal-gold);
+  background: var(--popover);
+}
+
+[data-legal-dialog] [data-slot="dialog-title"] {
+  color: var(--foreground);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-legal-dialog] [data-slot="dialog-close"] {
+  border: 1px solid color-mix(in srgb, var(--legal-gold) 40%, transparent);
+  border-radius: 0.25rem;
+  color: var(--foreground);
+}
+
+[data-legal-dialog] .legal-dialog-body {
+  scrollbar-color: #806936 var(--popover);
+  scrollbar-width: thin;
+}
+
+[data-legal-dialog] .legal-dialog-body h3 {
+  color: #e2c478;
+}

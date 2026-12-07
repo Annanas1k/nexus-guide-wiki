@@ -1,6 +1,15 @@
 'use client'
 
 import { useTranslation } from 'react-i18next'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog'
+import { legalDocuments } from './legalDocuments'
 
 export const Footer = () => {
   const { t } = useTranslation()
@@ -52,22 +61,44 @@ export const Footer = () => {
 
           {/* Legal Links */}
           <div className="flex justify-center flex-wrap gap-6 pt-4 border-t border-gold-transparent">
-            {['privacy', 'terms'].map((key) => (
-              <a
-                key={key}
-                href="#"
-                className="legal-link"
-                style={{
-                  textDecoration: 'none',
-                  fontSize: '0.7rem',
-                  fontWeight: '800',
-                  textTransform: 'uppercase',
-                  letterSpacing: '2px',
-                  transition: 'color 0.3s ease',
-                }}
-              >
-                {t(`footer_${key}`)}
-              </a>
+            {legalDocuments.map(({ key, title, sections }) => (
+              <Dialog key={key}>
+                <DialogTrigger asChild>
+                  <button
+                    type="button"
+                    className="legal-link cursor-pointer rounded-sm text-[0.7rem] font-extrabold tracking-[2px] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c8a84b]"
+                  >
+                    {t(`footer_${key}`)}
+                  </button>
+                </DialogTrigger>
+
+                <DialogContent
+                  lang="en"
+                  data-legal-dialog=""
+                  className="max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)] gap-5 p-0 sm:max-w-2xl"
+                >
+                  <DialogHeader className="relative px-5 pt-6 pr-14 pb-5 sm:px-8 sm:pr-16">
+                    <DialogTitle>{title}</DialogTitle>
+                    <DialogDescription>Last updated: December 7, 2026</DialogDescription>
+                  </DialogHeader>
+
+                  <div
+                    role="region"
+                    aria-label={title}
+                    tabIndex={0}
+                    className="legal-dialog-body flex flex-col gap-6 overflow-y-auto overscroll-contain px-5 pb-6 leading-relaxed break-words focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:px-8"
+                  >
+                    {sections.map(([heading, ...paragraphs], index) => (
+                      <section key={heading} className="flex flex-col gap-2">
+                        <h3 className="font-semibold text-foreground">{index + 1}. {heading}</h3>
+                        {paragraphs.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </section>
+                    ))}
+                  </div>
+                </DialogContent>
+              </Dialog>
             ))}
           </div>
         </div>
