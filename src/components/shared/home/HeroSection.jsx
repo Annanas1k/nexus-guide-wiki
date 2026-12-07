@@ -1,111 +1,277 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import {
+  AnimatePresence,
+  MotionConfig,
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import React from 'react'
+import { getChampSplash } from '@/utils/helpers'
 import { useTranslation } from 'react-i18next'
+
+/* Campionii din felii (id = id-ul din Data Dragon). Poți schimba lista oricând. */
+const CHAMPIONS = [
+  { id: 'Ahri', name: 'Ahri', title: 'The Nine-Tailed Fox' },
+  { id: 'Garen', name: 'Garen', title: 'The Might of Demacia' },
+  { id: 'Yasuo', name: 'Yasuo', title: 'The Unforgiven' },
+  { id: 'Jinx', name: 'Jinx', title: 'The Loose Cannon' },
+  { id: 'Thresh', name: 'Thresh', title: 'The Chain Warden' },
+  { id: 'Zed', name: 'Zed', title: 'The Master of Shadows' },
+  { id: 'Viego', name: 'Viego', title: 'The Ruined King' },
+]
+
+const ease = [0.22, 1, 0.36, 1]
+const CONTAINER =
+  'mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]'
+
+/* număr care urcă de la 0 când ajunge pe ecran */
+function CountUp({ to, suffix = '' }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true })
+  const value = useMotionValue(0)
+  const rounded = useTransform(value, (v) => Math.round(v))
+
+  useEffect(() => {
+    if (!inView) return
+    const controls = animate(value, to, { duration: 1.8, ease })
+    return () => controls.stop()
+  }, [inView, to, value])
+
+  return (
+    <span ref={ref}>
+      <motion.span>{rounded}</motion.span>
+      {suffix}
+    </span>
+  )
+}
 
 export const HeroSection = () => {
   const { t } = useTranslation()
+  const reduce = useReducedMotion()
+  const hoverTimer = useRef(null)
+  const [active, setActive] = useState(0)
+  const champ = CHAMPIONS[active]
 
-  // Link-ul pentru background-ul de tip Nexus
-  const bgUrl =
-    'https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d79ab89872173d65758e134c07ef0645f7a0e504-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=736'
+  /* paralaxă ușoară după mouse */
+  const mx = useMotionValue(0)
+  const smx = useSpring(mx, { stiffness: 60, damping: 20 })
+  const imgX = useTransform(smx, [-0.5, 0.5], ['-2.5%', '2.5%'])
+  const handlePointerMove = (e) => {
+    if (reduce) return
+    const r = e.currentTarget.getBoundingClientRect()
+    mx.set((e.clientX - r.left) / r.width - 0.5)
+  }
+
+  useEffect(() => () => clearTimeout(hoverTimer.current), [])
+
+  // hover cu mică întârziere, ca feliile să nu sară când treci mouse-ul peste ele
+  const selectSoon = (i) => {
+    clearTimeout(hoverTimer.current)
+    hoverTimer.current = setTimeout(() => setActive(i), 150)
+  }
+  const cancelSoon = () => clearTimeout(hoverTimer.current)
+
+  const titleWords = [
+    ...t('hero_title_part1').split(' ').map((w) => ({ w, accent: false })),
+    ...t('hero_title_accent').split(' ').map((w) => ({ w, accent: true })),
+  ]
+
+  const stats = [
+    { key: 'stat_champions', node: <CountUp to={160} suffix="+" /> },
+    { key: 'stat_team', node: '5v5' },
+    { key: 'stat_lanes', node: <CountUp to={3} /> },
+    { key: 'stat_strategies', node: '∞' },
+  ]
 
   return (
-    <section
-      className="relative flex min-h-svh items-center overflow-hidden pt-[calc(var(--header-height)+1.5rem)] pb-28 text-[#f8f9fa] lg:pt-28"
-      style={{
-        background: `linear-gradient(rgba(1, 10, 19, 0.7), rgba(1, 10, 19, 0.7)), url(${bgUrl})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
-    >
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 opacity-25"
-        style={{
-          backgroundImage: 'radial-gradient(#c8a84b 0.5px, transparent 0.5px)',
-          backgroundSize: '30px 30px',
-        }}
-      />
-
-      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] relative">
-        <div className="flex flex-wrap -mx-3 [&>*]:px-3">
-          <div className="w-full min-[992px]:w-7/12 min-[768px]:w-10/12">
-            {/* Eyebrow */}
-            <div
-              className="uppercase mb-4 font-bold tracking-widest"
-              style={{ color: '#c8a84b', letterSpacing: '3px', fontSize: '0.8rem' }}
-            >
-              {t('hero_eyebrow')}
-            </div>
-
-            {/* Title */}
-            <h1 className="text-[calc(1.625rem+4.5vw)] min-[1200px]:text-[5rem] leading-[1.2] font-bold uppercase mb-6">
-              {t('hero_title_part1')} <span style={{ color: '#c8a84b' }}>{t('hero_title_accent')}</span>
-            </h1>
-
-            {/* Description */}
-            <p className="text-xl font-light mb-12 opacity-75" style={{ maxWidth: '600px' }}>
-              {t('hero_description')}
-            </p>
-
-            {/* CTA */}
-            <Button
-              asChild
-              variant="outline"
-              className="h-auto rounded-none border-2 border-[#ffc107] px-6 py-4 mb-12 uppercase font-bold text-[#ffc107] hover:bg-[#ffc107] hover:text-black"
-            >
-              <a href="#map-section">
-                {t('hero_cta')}
-                <svg data-icon="inline-end" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path
-                    d="M3 7h8M7 3l4 4-4 4"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+    <MotionConfig reducedMotion="user">
+      <section
+        onPointerMove={handlePointerMove}
+        className="relative min-h-svh overflow-hidden bg-[#010a13] text-[#f8f9fa]"
+      >
+        {/* ===== Felii cu campioni: luminoase, se extind la hover / click ===== */}
+        <div
+          role="group"
+          aria-label={t('hero_slices', { defaultValue: 'Featured champions' })}
+          className="absolute inset-y-0 -left-[4vw] -right-[4vw] flex"
+        >
+          {CHAMPIONS.map((c, i) => {
+            const isActive = i === active
+            return (
+              <motion.button
+                key={c.id}
+                type="button"
+                aria-label={c.name}
+                aria-pressed={isActive}
+                onClick={() => setActive(i)}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && selectSoon(i)}
+                onPointerLeave={cancelSoon}
+                className="relative block h-full min-w-0 basis-0 cursor-pointer overflow-hidden border-r border-[#c8a84b]/20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f0e6d2]"
+                style={{ skewX: -6 }}
+                initial={{ y: '100%', opacity: 0, flexGrow: isActive ? 6 : 1 }}
+                animate={{ y: 0, opacity: 1, flexGrow: isActive ? 6 : 1 }}
+                transition={{
+                  flexGrow: { type: 'spring', stiffness: 110, damping: 20 },
+                  y: { duration: 0.9, ease, delay: 0.1 + i * 0.07 },
+                  opacity: { duration: 0.6, delay: 0.1 + i * 0.07 },
+                }}
+              >
+                {/* imagine cu lățime fixă, contra-înclinată: felia o dezvăluie, nu o întinde */}
+                <motion.span
+                  className="absolute inset-y-0 left-1/2 -ml-[34vw] block w-[68vw]"
+                  style={{ skewX: 6, x: imgX }}
+                >
+                  <motion.img
+                    src={getChampSplash(c.id)}
+                    alt=""
+                    className="h-full w-full object-cover saturate-[1.1]"
+                    animate={{ scale: isActive ? 1.08 : 1.2 }}
+                    transition={{ duration: 1.2, ease }}
                   />
-                </svg>
-              </a>
-            </Button>
+                </motion.span>
+                {/* doar o umbră foarte ușoară pe feliile inactive, ca cea activă să iasă în față */}
+                <motion.span
+                  className="absolute inset-0 bg-[#010a13]"
+                  animate={{ opacity: isActive ? 0 : 0.25 }}
+                  transition={{ duration: 0.6 }}
+                />
+              </motion.button>
+            )
+          })}
+        </div>
 
-            {/* Stats */}
-            <div className="flex flex-wrap -mx-3 [&>*]:px-3 gap-y-6 mt-2">
-              <div className="w-3/12">
-                <div className="text-[calc(1.275rem+0.3vw)] min-[1200px]:text-[1.5rem] leading-[1.2] mb-0 font-bold">
-                  160+
-                </div>
-                <div className="text-[0.875em] uppercase opacity-50">{t('stat_champions')}</div>
-              </div>
-              <div className="w-3/12 border-l border-[#6c757d]">
-                <div className="text-[calc(1.275rem+0.3vw)] min-[1200px]:text-[1.5rem] leading-[1.2] mb-0 font-bold">
-                  5v5
-                </div>
-                <div className="text-[0.875em] uppercase opacity-50">{t('stat_team')}</div>
-              </div>
-              <div className="w-3/12 border-l border-[#6c757d]">
-                <div className="text-[calc(1.275rem+0.3vw)] min-[1200px]:text-[1.5rem] leading-[1.2] mb-0 font-bold">
-                  3
-                </div>
-                <div className="text-[0.875em] uppercase opacity-50">{t('stat_lanes')}</div>
-              </div>
-              <div className="w-3/12 border-l border-[#6c757d]">
-                <div className="text-[calc(1.275rem+0.3vw)] min-[1200px]:text-[1.5rem] leading-[1.2] mb-0 font-bold">
-                  ∞
-                </div>
-                <div className="text-[0.875em] uppercase opacity-50">{t('stat_strategies')}</div>
-              </div>
+        {/* Gradient doar jos (pentru text) și foarte discret sus (pentru header) */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[62%] bg-gradient-to-t from-[#010a13] via-[#010a13]/65 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#010a13]/60 to-transparent" />
+
+        {/* ===== Conținut: simplu, ancorat jos-stânga ===== */}
+        <div className="pointer-events-none relative z-20 flex min-h-svh flex-col justify-end pb-6 pt-[calc(var(--header-height)+1.5rem)] sm:pb-8">
+          <div className={CONTAINER}>
+            <div className="max-w-[620px]">
+              <motion.div
+                className="mb-4 text-[0.75rem] font-bold uppercase tracking-[3px] text-[#c8a84b]"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease, delay: 0.3 }}
+              >
+                {t('hero_eyebrow')}
+              </motion.div>
+
+              <h1 className="mb-4 text-[clamp(2.25rem,6vw,4.5rem)] font-bold uppercase leading-[1.05] [text-shadow:0_2px_24px_rgba(1,10,19,0.85)]">
+                {titleWords.map(({ w, accent }, i) => (
+                  <span
+                    key={`${w}-${i}`}
+                    className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-bottom"
+                  >
+                    <motion.span
+                      className={`inline-block ${accent ? 'text-[#c8a84b]' : ''}`}
+                      initial={{ y: '110%' }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.8, ease, delay: 0.4 + i * 0.08 }}
+                    >
+                      {w}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
+
+              <motion.p
+                className="mb-7 max-w-[520px] text-base font-light text-[#f0e6d2]/85 [text-shadow:0_1px_16px_rgba(1,10,19,0.9)] sm:text-lg"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease, delay: 0.8 }}
+              >
+                {t('hero_description')}
+              </motion.p>
+
+              <motion.div
+                className="pointer-events-auto inline-block"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease, delay: 0.95 }}
+              >
+                <Button
+                  asChild
+                  variant="outline"
+                  className="group h-auto rounded-none border-2 border-[#ffc107] bg-[#010a13]/40 px-6 py-3.5 font-bold uppercase text-[#ffc107] hover:bg-[#ffc107] hover:text-black"
+                >
+                  <a href="#map-section">
+                    {t('hero_cta')}
+                    <svg
+                      data-icon="inline-end"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      aria-hidden="true"
+                      className="transition-transform group-hover:translate-x-1"
+                    >
+                      <path
+                        d="M3 7h8M7 3l4 4-4 4"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </Button>
+              </motion.div>
             </div>
+
+            {/* Bară subțire jos: statistici (stânga) + campionul curent (dreapta) */}
+            <motion.div
+              className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#f0e6d2]/15 pt-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1.1 }}
+            >
+              <dl className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {stats.map(({ key, node }, i) => (
+                  <div
+                    key={key}
+                    className={`flex items-baseline gap-2 ${i > 0 ? 'sm:border-l sm:border-[#f0e6d2]/20 sm:pl-6' : ''}`}
+                  >
+                    <dt className="order-2 text-[0.7rem] uppercase tracking-[2px] text-[#f0e6d2]/60">
+                      {t(key)}
+                    </dt>
+                    <dd className="order-1 text-xl font-bold">{node}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="pointer-events-auto min-h-6">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={champ.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease } }}
+                    exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
+                  >
+                    <Link
+                      href={`/champions/${champ.id}`}
+                      className="group inline-flex items-center gap-2 text-sm text-[#f0e6d2]/80 transition-colors hover:text-[#c8a84b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f0e6d2]"
+                    >
+                      <span className="font-extrabold uppercase italic text-[#f0e6d2] group-hover:text-[#c8a84b]">
+                        {champ.name}
+                      </span>
+                      <span className="hidden text-[#a09b8c] sm:inline">{champ.title}</span>
+                      <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </Link>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </motion.div>
           </div>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 mb-6 text-center">
-        <div className="text-[0.875em] uppercase opacity-50 mb-2" style={{ letterSpacing: '2px' }}>
-          {t('hero_scroll')}
-        </div>
-        <div style={{ width: '1px', height: '40px', background: '#c8a84b', margin: '0 auto' }} />
-      </div>
-    </section>
+      </section>
+    </MotionConfig>
   )
 }

@@ -1,163 +1,160 @@
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { useState, useEffect } from 'react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useCatalogStore } from '@/stores/catalogStore'
-import { useTranslation } from 'react-i18next'
 import { fetchSummonerSpells } from '@/services/api'
-import itemsData from '@/data/itemsData.json'
+import { motion as Motion, useReducedMotion } from 'motion/react'
+import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import { MagneticCard } from './MagneticCard'
+
+const panels = ['summoners', 'items']
+const itemStages = [
+  { key: 'starter', examples: ['1055', '1056'] },
+  { key: 'recall', examples: ['1036', '1001'] },
+  { key: 'adapt', examples: ['1029', '1033'] },
+]
+
+const cleanDescription = (text = '') => text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 
 export const AbilitiesSection = () => {
-  const version = useCatalogStore(state => state.version)
+  const version = useCatalogStore((state) => state.version)
+  const items = useCatalogStore((state) => state.items)
+  const loading = useCatalogStore((state) => state.loading)
   const { i18n, t } = useTranslation()
   const locale = i18n.language
+  const reduceMotion = useReducedMotion()
   const [activeTab, setActiveTab] = useState('summoners')
-  const [summoners, setSummoners] = useState([])
-
-  const cleanDescription = (text) => text.replace(/<[^>]*>?/gm, '')
+  const [spellResult, setSpellResult] = useState(null)
 
   useEffect(() => {
     if (!version) return
     let active = true
 
-    const getSummoners = async () => {
-      try {
-        const data = await fetchSummonerSpells(version, locale)
+    fetchSummonerSpells(version, locale)
+      .then((data) => {
+        const spells = Object.values(data).filter((spell) => spell.modes?.includes('CLASSIC'))
+        if (active) setSpellResult({ version, locale, spells })
+      })
+      .catch(() => {
+        if (active) setSpellResult({ version, locale, spells: [] })
+      })
 
-        const relevantIds = [
-          'SummonerFlash',
-          'SummonerDot',
-          'SummonerTeleport',
-          'SummonerSmite',
-          'SummonerHeal',
-          'SummonerExhaust',
-        ]
-        const filtered = Object.values(data).filter((s) => relevantIds.includes(s.id))
-        if (active) setSummoners(filtered)
-      } catch (err) {
-        if (active) console.error('Failed to fetch summoners:', err)
-      }
-    }
-
-    getSummoners()
     return () => { active = false }
   }, [version, locale])
 
+  const currentResult = spellResult?.version === version && spellResult?.locale === locale
+    ? spellResult
+    : null
+  const summoners = currentResult?.spells ?? []
+  const pending = version ? !currentResult : loading
+  const imageBase = `https://ddragon.leagueoflegends.com/cdn/${version}/img`
+
   return (
-    <section className="abilities-section flex min-h-svh items-center py-12" style={{ background: '#010a13', color: '#f0e6d2' }}>
-      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-        {/* Header Tradus */}
-        <div className="text-center mb-12">
-          <h2
-            className="text-[calc(1.475rem+2.7vw)] min-[1200px]:text-[3.5rem] leading-[1.2] font-bold uppercase italic"
-            style={{ color: '#c8a84b', fontStyle: 'italic' }}
-          >
-            {t('abilities_title')} <span className="text-[#f8f9fa]">{t('abilities_accent')}</span>
-          </h2>
-        </div>
+    <section className="abilities-section flex min-h-svh items-center bg-[#010a13] py-16 text-[#f0e6d2] lg:py-24">
+      <div className="mx-auto w-full min-w-0 max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <h2 id="abilities-heading" className="mb-8 text-center text-4xl leading-tight font-bold text-[#c8a84b] uppercase italic sm:text-5xl">
+          {t('abilities_title')} <span className="text-[#f8f9fa]">{t('abilities_accent')}</span>
+        </h2>
 
-        {/* Tab Navigation Tradus */}
-        <ToggleGroup
-          type="single"
-          value={activeTab}
-          onValueChange={(value) => {
-            if (value) setActiveTab(value)
-          }}
-          aria-label={t('abilities_title')}
-          className="mx-auto mb-12 justify-center gap-4"
-        >
-          <ToggleGroupItem
-            value="summoners"
-            className="h-auto rounded-[0.375rem] border border-[#6c757d] px-6 py-2 uppercase font-bold data-[state=on]:border-[#ffc107] data-[state=on]:bg-[#ffc107] data-[state=on]:text-black"
-          >
-            {t('tab_summoners')}
-          </ToggleGroupItem>
-          <ToggleGroupItem
-            value="items"
-            className="h-auto rounded-[0.375rem] border border-[#6c757d] px-6 py-2 uppercase font-bold data-[state=on]:border-[#ffc107] data-[state=on]:bg-[#ffc107] data-[state=on]:text-black"
-          >
-            {t('tab_items')}
-          </ToggleGroupItem>
-        </ToggleGroup>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-10">
+          <TabsList variant="line" aria-labelledby="abilities-heading" className="mx-auto h-auto! max-w-full flex-wrap gap-x-4">
+            {panels.map((tab) => (
+              <TabsTrigger
+                key={tab}
+                value={tab}
+                className="h-auto flex-none px-4 py-2.5 text-[#f0e6d2]/70! after:bg-[#c8a84b] hover:text-[#f0e6d2]! data-active:text-[#c8a84b]!"
+              >
+                {t(`tab_${tab}`)}
+              </TabsTrigger>
+            ))}
+          </TabsList>
 
-        <div className="flex flex-wrap -mx-3 [&>*]:px-3 justify-center">
-          <div className="w-full min-[992px]:w-10/12">
-            {activeTab === 'summoners' && (
-              <div className="flex flex-wrap -mx-3 [&>*]:px-3 gap-y-6">
-                {summoners.map((s) => (
-                  <div key={s.id} className="w-full min-[768px]:w-6/12">
-                    <div
-                      className="flex items-start gap-4 p-4 h-full rounded-[0.375rem]"
-                      style={{
-                        background: 'rgba(255,255,255,0.05)',
-                        border: '1px solid rgba(200, 168, 75, 0.2)',
-                      }}
-                    >
-                      <img
-                        src={`https://ddragon.leagueoflegends.com/cdn/${version || '14.9.1'}/img/spell/${s.image.full}`}
-                        alt={s.name}
-                        className="rounded-[0.375rem] border border-[#ffc107]"
-                        width="54"
-                        height="54"
-                      />
+          <div className="relative overflow-clip">
+            {panels.map((tab, index) => {
+              const selected = tab === activeTab
+              return (
+                <TabsContent
+                  key={tab}
+                  value={tab}
+                  forceMount
+                  inert={!selected}
+                  aria-hidden={!selected}
+                  tabIndex={selected ? 0 : -1}
+                  className="w-full data-[state=inactive]:absolute data-[state=inactive]:inset-x-0 data-[state=inactive]:top-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c8a84b]"
+                >
+                  <Motion.div
+                    initial={false}
+                    animate={{ opacity: selected ? 1 : 0, x: selected || reduceMotion ? 0 : index === 0 ? -24 : 24 }}
+                    transition={{ duration: reduceMotion ? 0 : 0.33, ease: 'easeOut' }}
+                    className="p-2 pointer-fine:p-7"
+                  >
+                    {tab === 'summoners' ? (
+                      summoners.length ? (
+                        <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
+                          {summoners.map((spell) => (
+                            <MagneticCard key={spell.id} className="flex h-full items-start gap-3 rounded-xl border border-[#c8a84b]/25 bg-[#0a1520] p-3 shadow-lg sm:p-4">
+                              <img
+                                src={`${imageBase}/spell/${spell.image.full}`}
+                                alt=""
+                                width="40"
+                                height="40"
+                                className="shrink-0 rounded-md border border-[#c8a84b]/60"
+                              />
+                              <div className="min-w-0">
+                                <h3 className="mb-1 text-base font-bold text-[#e3c77d]">{spell.name}</h3>
+                                <p className="text-sm leading-normal text-[#f0e6d2]/75">{cleanDescription(spell.description)}</p>
+                              </div>
+                            </MagneticCard>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p role="status" className="py-8 text-center text-[#f0e6d2]/75">
+                          {t(pending ? 'abilities_spells_loading' : 'abilities_spells_unavailable')}
+                        </p>
+                      )
+                    ) : (
                       <div>
-                        <div
-                          className="font-bold text-[#ffc107] uppercase mb-1"
-                          style={{ fontSize: '0.9rem' }}
-                        >
-                          {s.name}
-                        </div>
-                        <div
-                          className="text-[0.875em] opacity-75"
-                          style={{ fontSize: '0.8rem', lineHeight: '1.4' }}
-                        >
-                          {cleanDescription(s.description)}
-                        </div>
+                        <header className="mb-8 max-w-2xl">
+                          <h3 className="mb-3 text-2xl font-bold text-[#e3c77d] sm:text-3xl">{t('abilities_items_title')}</h3>
+                          <p className="text-base leading-relaxed text-[#f0e6d2]/80">{t('abilities_items_desc')}</p>
+                        </header>
+                        <ol className="grid gap-7 lg:grid-cols-3">
+                          {itemStages.map(({ key, examples }, index) => (
+                            <MagneticCard key={key} className="flex h-full flex-col rounded-xl border border-[#c8a84b]/25 border-t-[#c8a84b]/70 bg-[#0a1520] p-3 shadow-lg sm:p-4">
+                              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex items-baseline gap-2">
+                                  <span aria-hidden="true" className="text-lg font-light text-[#e3c77d]">{index + 1}</span>
+                                  <h4 className="text-base font-bold text-[#e3c77d]">{t(`abilities_items_${key}_title`)}</h4>
+                                </div>
+                                <div className="flex gap-1.5">
+                                  {version && examples.map((id) => {
+                                    const item = items[id]
+                                    if (!item?.image?.full) return null
+
+                                    return (
+                                      <img
+                                        key={id}
+                                        src={`${imageBase}/item/${item.image.full}`}
+                                        alt={item.name}
+                                        width="28"
+                                        height="28"
+                                        className="rounded-md"
+                                      />
+                                    )
+                                  })}
+                                </div>
+                              </div>
+                              <p className="text-sm leading-normal text-[#f0e6d2]/80">{t(`abilities_items_${key}_desc`)}</p>
+                            </MagneticCard>
+                          ))}
+                        </ol>
                       </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {activeTab === 'items' && (
-              <div className="items-view animate-fade-in">
-                <div className="flex flex-wrap -mx-3 [&>*]:px-3 gap-y-6">
-                  {itemsData.phases.map((phase) => {
-                    // Generăm slug-ul pentru cheia de traducere (ex: "Starter Items" -> "starter_items")
-                    const phaseKey = phase.name.toLowerCase().replace(/ /g, '_')
-
-                    return (
-                      <div key={phase.name} className="w-full min-[768px]:w-4/12">
-                        <div
-                          className="p-6 rounded-[0.375rem] h-full text-center"
-                          style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid #333' }}
-                        >
-                          <div className="text-[calc(1.375rem+1.5vw)] min-[1200px]:text-[2.5rem] font-light leading-[1.2] mb-4">
-                            {phase.icon}
-                          </div>
-
-                          <h5 className="uppercase font-bold" style={{ color: phase.color }}>
-                            {t(`phase_${phaseKey}_name`)}
-                          </h5>
-
-                          <p className="text-[0.875em] opacity-50 mt-2">{t(`phase_${phaseKey}_desc`)}</p>
-                        </div>
-                      </div>
-                    )
-                  })}
-                </div>
-
-                <div className="mt-12 flex flex-wrap -mx-3 [&>*]:px-3 justify-center">
-                  {itemsData.goldSources.map((source, index) => (
-                    <div key={index} className="w-auto px-6 border-r border-[#6c757d] last:border-r-0">
-                      <span className="text-[#ffc107] font-bold">{source.val}</span>
-                      <span className="ms-2 opacity-75 text-[0.875em]">{source.src}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+                    )}
+                  </Motion.div>
+                </TabsContent>
+              )
+            })}
           </div>
-        </div>
+        </Tabs>
       </div>
     </section>
   )

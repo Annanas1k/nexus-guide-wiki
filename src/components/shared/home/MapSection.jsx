@@ -1,138 +1,95 @@
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { useState } from 'react'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import mapData from '@/data/mapData.json'
+import { motion as Motion, useReducedMotion } from 'motion/react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
+const { zones } = mapData
+const slideTransition = { duration: 0.48, ease: [0.22, 1, 0.36, 1] }
 
 export const MapSection = () => {
   const { t } = useTranslation()
-  const [activeZone, setActiveZone] = useState('nexus-blue')
-  const zone = mapData.zones.find((z) => z.id === activeZone)
+  const [activeZone, setActiveZone] = useState(zones[0].id)
+  const reduceMotion = useReducedMotion()
+  const activeIndex = zones.findIndex((zone) => zone.id === activeZone)
 
   return (
-    <section className="flex min-h-svh items-center py-12" id="map-section" style={{ background: '#010a13', color: '#f0e6d2' }}>
-      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-        {/* Header cu design minimalist */}
-        <div className="mb-12 text-center">
-          <div
-            className="uppercase text-[0.875em] font-bold mb-2"
-            style={{ color: '#c8a84b', letterSpacing: '4px' }}
-          >
+    <section
+      id="map-section"
+      aria-labelledby="map-heading"
+      className="flex min-h-svh items-center bg-[#010a13] py-16 text-[#f0e6d2] lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-[1600px] min-w-0 px-5 sm:px-8 lg:px-12">
+        <header className="mb-8 text-center">
+          <p className="mb-2 text-xs font-bold tracking-[0.3em] text-[#c8a84b] uppercase">
             {t('map_eyebrow')}
-          </div>
-          <h2 className="text-[calc(1.575rem+3.3vw)] min-[1200px]:text-[4rem] leading-[1.2] font-bold uppercase">
-            {t('map_title')} <span style={{ color: '#c8a84b' }}>{t('map_accent')}</span>
+          </p>
+          <h2 id="map-heading" className="text-4xl leading-tight font-bold uppercase sm:text-5xl lg:text-6xl">
+            {t('map_title')} <span className="text-[#c8a84b]">{t('map_accent')}</span>
           </h2>
-          <div style={{ width: '60px', height: '3px', background: '#c8a84b', margin: '20px auto' }} />
-        </div>
+        </header>
 
-        {/* Navigație tip "Tabs/Chips" Orizontală */}
-        <ToggleGroup
-          type="single"
-          value={activeZone}
-          onValueChange={(value) => {
-            if (value) setActiveZone(value)
-          }}
-          aria-label={t('map_title')}
-          className="mx-auto flex-wrap justify-center gap-2 mb-12"
-        >
-          {mapData.zones.map((z) => (
-            <ToggleGroupItem
-              key={z.id}
-              value={z.id}
-              className="h-auto gap-2 px-4 py-2"
-              style={{
-                background: activeZone === z.id ? '#c8a84b' : 'rgba(255,255,255,0.05)',
-                color: activeZone === z.id ? '#010a13' : '#f0e6d2',
-                border: `1px solid ${activeZone === z.id ? '#c8a84b' : 'rgba(200, 168, 75, 0.2)'}`,
-                borderRadius: '0',
-                fontSize: '0.75rem',
-                fontWeight: 'bold',
-                letterSpacing: '1px',
-              }}
-            >
-              <img
-                src={z.icon}
-                alt=""
-                width="20"
-                height="20"
-                style={{ filter: activeZone === z.id ? 'brightness(0)' : 'none' }}
-              />
-              {t(`map_zone_${z.id}_label`, { defaultValue: z.label }).toUpperCase()}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-
-        {/* Tactical Display Card */}
-        <div className="flex flex-wrap -mx-3 [&>*]:px-3 justify-center">
-          <div className="w-full min-[1200px]:w-10/12">
-            {zone && (
-              <div
-                className="overflow-hidden shadow-lg"
-                style={{ background: 'rgba(5, 10, 15, 0.8)', border: '1px solid rgba(200, 168, 75, 0.3)' }}
+        <Tabs value={activeZone} onValueChange={setActiveZone} className="gap-8 lg:gap-12">
+          <TabsList
+            variant="line"
+            aria-labelledby="map-heading"
+            className="mx-auto h-auto! max-w-full flex-wrap gap-x-3 gap-y-2"
+          >
+            {zones.map((zone) => (
+              <TabsTrigger
+                key={zone.id}
+                value={zone.id}
+                className="h-auto flex-none gap-2 px-3 py-2.5 text-[#f0e6d2]/70! after:bg-[#c8a84b] hover:text-[#f0e6d2]! data-active:text-[#c8a84b]!"
               >
-                <div className="flex flex-wrap">
-                  {/* Zona Vizuală (Stânga) */}
-                  <div className="w-full min-[768px]:w-6/12 relative">
+                <img src={zone.icon} alt="" width="24" height="24" />
+                {t(`map_zone_${zone.id}_label`, { defaultValue: zone.label })}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+
+          <div className="overflow-clip">
+            <Motion.div
+              className="flex"
+              initial={false}
+              animate={{ x: `${-activeIndex * 100}%` }}
+              transition={reduceMotion ? { duration: 0 } : slideTransition}
+            >
+              {zones.map((zone) => {
+                const selected = activeZone === zone.id
+                const label = t(`map_zone_${zone.id}_label`, { defaultValue: zone.label })
+
+                return (
+                  <TabsContent
+                    key={zone.id}
+                    value={zone.id}
+                    forceMount
+                    inert={!selected}
+                    aria-hidden={!selected}
+                    tabIndex={selected ? 0 : -1}
+                    className="grid w-full min-w-0 flex-none items-center gap-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c8a84b] lg:grid-cols-[3fr_2fr] lg:gap-14"
+                  >
                     <img
                       src={zone.photo}
-                      alt={t(`map_zone_${zone.id}_label`, { defaultValue: zone.title })}
-                      className="w-full h-full"
-                      style={{ objectFit: 'cover', minHeight: '400px' }}
+                      alt=""
+                      width="736"
+                      height="470"
+                      className="aspect-[3288/2100] w-full object-cover [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_76%)]"
                     />
-                    <div
-                      className="absolute top-0 left-0 w-full h-full"
-                      style={{ background: 'linear-gradient(to right, rgba(1,10,19,0.4), transparent)' }}
-                    />
-                  </div>
-
-                  {/* Zona de Date (Dreapta) */}
-                  <div className="w-full min-[768px]:w-6/12 p-12 flex flex-col justify-center">
-                    <div className="mb-2 flex items-center gap-2">
-                      <div
-                        style={{
-                          width: '10px',
-                          height: '10px',
-                          borderRadius: '50%',
-                          background: '#c8a84b',
-                          boxShadow: '0 0 10px #c8a84b',
-                        }}
-                      />
-                      <span
-                        className="uppercase font-bold"
-                        style={{ color: '#c8a84b', fontSize: '0.7rem', letterSpacing: '2px' }}
-                      >
-                        {t('map_obj_label')}
-                      </span>
+                    <div className="max-w-lg pb-4 sm:px-4 lg:px-0">
+                      <h3 className="mb-4 text-3xl leading-tight font-bold uppercase sm:text-5xl">{label}</h3>
+                      <p className="text-base leading-relaxed text-[#f0e6d2]/80 sm:text-lg">
+                        {t(`map_zone_${zone.id}_desc`, { defaultValue: zone.desc })}
+                      </p>
+                      <p className="mt-5 text-base leading-relaxed text-[#e3c77d]">
+                        {t(`map_zone_${zone.id}_tip`, { defaultValue: zone.tip })}
+                      </p>
                     </div>
-
-                    <h3
-                      className="text-[calc(1.425rem+2.1vw)] min-[1200px]:text-[3rem] leading-[1.2] font-bold uppercase mb-6"
-                      style={{ fontFamily: 'Cinzel, serif' }}
-                    >
-                      {t(`map_zone_${zone.id}_label`, { defaultValue: zone.title })}
-                    </h3>
-                    <p className="text-base font-light mb-6 opacity-75" style={{ lineHeight: '1.8' }}>
-                      {t(`map_zone_${zone.id}_desc`, { defaultValue: zone.desc })}
-                    </p>
-
-                    <div
-                      className="mt-auto p-6"
-                      style={{ background: 'rgba(200, 168, 75, 0.05)', borderLeft: '2px solid #c8a84b' }}
-                    >
-                      <span
-                        className="font-bold uppercase block mb-2"
-                        style={{ color: '#c8a84b', fontSize: '0.8rem' }}
-                      >
-                        // {t('map_pro_tip')}
-                      </span>
-                      <p className="text-[0.875em] m-0 italic opacity-90">{t(`map_zone_${zone.id}_tip`, { defaultValue: zone.tip })}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+                  </TabsContent>
+                )
+              })}
+            </Motion.div>
           </div>
-        </div>
+        </Tabs>
       </div>
     </section>
   )

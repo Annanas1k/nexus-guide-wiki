@@ -2,15 +2,17 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useState } from 'react'
 import lanesData from '@/data/lanesData.json'
 import { useTranslation } from 'react-i18next'
+import { motion as Motion, useReducedMotion } from 'motion/react'
 
 export const LanesSection = () => {
   const { t } = useTranslation()
+  const reduceMotion = useReducedMotion()
   const [active, setActive] = useState('top')
   const lane = lanesData.lanes.find((l) => l.id === active)
 
   return (
     <section className="flex min-h-svh items-center py-12" style={{ background: '#010a13', color: '#f0e6d2', overflow: 'hidden' }}>
-      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
+      <div className="mx-auto w-full max-w-[1500px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-wrap -mx-3 [&>*]:px-3 items-center min-h-[75vh]">
           {/* COLOANA STÂNGA: Control Panel */}
           <div className="w-full min-[992px]:w-5/12 text-center min-[992px]:text-start">
@@ -20,7 +22,7 @@ export const LanesSection = () => {
             >
               {t('lanes_header')}
             </h2>
-            <p className="mb-12 opacity-75 font-light" style={{ maxWidth: '450px', fontSize: '0.95rem' }}>
+            <p className="mx-auto mb-12 max-w-lg text-base leading-relaxed font-light opacity-75 min-[992px]:mx-0">
               {t('lane_info')}
             </p>
 
@@ -66,26 +68,35 @@ export const LanesSection = () => {
           </div>
 
           <div className="w-full min-[992px]:w-7/12 relative text-center mt-12 min-[992px]:mt-0">
-            <div className="relative inline-block">
-              {/* Imaginea hărții preluată din JSON (photo) */}
-              <img
-                src={lane?.photo}
-                alt="Map View"
-                className="h-auto max-w-full animate-fade-in"
-                style={{
-                  maxHeight: '500px',
-                  maskImage: 'radial-gradient(circle, black 70%, transparent 100%)',
-                  WebkitMaskImage: 'radial-gradient(circle, black 70%, transparent 100%)',
-                }}
-              />
-            </div>
+            <Motion.div
+              className="relative mx-auto aspect-[3288/2100] w-full max-w-[832px] motion-reduce:[clip-path:none]!"
+              style={{ maskImage: 'radial-gradient(circle, black 70%, transparent 100%)' }}
+              initial={reduceMotion ? false : { clipPath: 'inset(0 100% 0 0)' }}
+              whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {lanesData.lanes.map((mapLane) => (
+                <Motion.img
+                  key={mapLane.id}
+                  src={mapLane.photo}
+                  alt={active === mapLane.id ? t(`lane_${mapLane.id}_name`) : ''}
+                  aria-hidden={active !== mapLane.id}
+                  width={736}
+                  height={470}
+                  className="pointer-events-none absolute inset-0 size-full object-contain"
+                  initial={false}
+                  animate={{ opacity: active === mapLane.id ? 1 : 0 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.45, ease: 'easeInOut' }}
+                />
+              ))}
+            </Motion.div>
 
-            {/* Info Lane sub hartă */}
-            <div className="mt-6 animate-fade-in">
+            <div className="mt-6">
               <h3 className="text-[calc(1.275rem+0.3vw)] min-[1200px]:text-[1.5rem] leading-[1.2] font-bold uppercase italic-style mb-2">
                 {t(`lane_${lane.id}_name`)}
               </h3>
-              <p className="text-[0.875em] opacity-75 mx-auto" style={{ maxWidth: '500px' }}>
+              <p className="mx-auto max-w-xl text-base leading-relaxed opacity-75">
                 {t(`lane_${lane.id}_desc`)}
               </p>
             </div>
