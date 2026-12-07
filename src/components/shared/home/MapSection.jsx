@@ -16,6 +16,7 @@ export const MapSection = () => {
   return (
     <section
       id="map-section"
+      tabIndex={-1}
       aria-labelledby="map-heading"
       className="flex min-h-svh items-center bg-[#010a13] py-16 text-[#f0e6d2] lg:py-24"
     >

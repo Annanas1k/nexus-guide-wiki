@@ -6,7 +6,7 @@ import {
   AnimatePresence,
   MotionConfig,
   animate,
-  motion,
+  motion as Motion,
   useInView,
   useMotionValue,
   useReducedMotion,
@@ -20,13 +20,13 @@ import { useTranslation } from 'react-i18next'
 
 /* Campionii din felii (id = id-ul din Data Dragon). Poți schimba lista oricând. */
 const CHAMPIONS = [
-  { id: 'Ahri', name: 'Ahri', title: 'The Nine-Tailed Fox' },
-  { id: 'Garen', name: 'Garen', title: 'The Might of Demacia' },
-  { id: 'Yasuo', name: 'Yasuo', title: 'The Unforgiven' },
-  { id: 'Jinx', name: 'Jinx', title: 'The Loose Cannon' },
-  { id: 'Thresh', name: 'Thresh', title: 'The Chain Warden' },
-  { id: 'Zed', name: 'Zed', title: 'The Master of Shadows' },
-  { id: 'Viego', name: 'Viego', title: 'The Ruined King' },
+  { id: 'Ahri', name: 'Ahri', title: 'The Nine-Tailed Fox', focusX: 58 },
+  { id: 'Garen', name: 'Garen', title: 'The Might of Demacia', focusX: 77 },
+  { id: 'Yasuo', name: 'Yasuo', title: 'The Unforgiven', focusX: 76 },
+  { id: 'Jinx', name: 'Jinx', title: 'The Loose Cannon', focusX: 62 },
+  { id: 'Thresh', name: 'Thresh', title: 'The Chain Warden', focusX: 61 },
+  { id: 'Zed', name: 'Zed', title: 'The Master of Shadows', focusX: 62 },
+  { id: 'Viego', name: 'Viego', title: 'The Ruined King', focusX: 73 },
 ]
 
 const ease = [0.22, 1, 0.36, 1]
@@ -48,7 +48,7 @@ function CountUp({ to, suffix = '' }) {
 
   return (
     <span ref={ref}>
-      <motion.span>{rounded}</motion.span>
+      <Motion.span>{rounded}</Motion.span>
       {suffix}
     </span>
   )
@@ -80,6 +80,19 @@ export const HeroSection = () => {
   }
   const cancelSoon = () => clearTimeout(hoverTimer.current)
 
+  const scrollToMap = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    const hash = event.currentTarget.hash
+    const target = document.getElementById(hash.slice(1))
+    if (!target) return
+
+    event.preventDefault()
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash)
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' })
+  }
+
   const titleWords = [
     ...t('hero_title_part1').split(' ').map((w) => ({ w, accent: false })),
     ...t('hero_title_accent').split(' ').map((w) => ({ w, accent: true })),
@@ -106,8 +119,9 @@ export const HeroSection = () => {
         >
           {CHAMPIONS.map((c, i) => {
             const isActive = i === active
+            const cropShift = ((50 - c.focusX) * 68) / 100
             return (
-              <motion.button
+              <Motion.button
                 key={c.id}
                 type="button"
                 aria-label={c.name}
@@ -115,7 +129,7 @@ export const HeroSection = () => {
                 onClick={() => setActive(i)}
                 onPointerEnter={(e) => e.pointerType === 'mouse' && selectSoon(i)}
                 onPointerLeave={cancelSoon}
-                className="relative block h-full min-w-0 basis-0 cursor-pointer overflow-hidden border-r border-[#c8a84b]/20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f0e6d2]"
+                className="relative block h-full min-w-0 basis-0 cursor-pointer overflow-hidden [container-type:inline-size] border-r border-[#c8a84b]/20 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#f0e6d2]"
                 style={{ skewX: -6 }}
                 initial={{ y: '100%', opacity: 0, flexGrow: isActive ? 6 : 1 }}
                 animate={{ y: 0, opacity: 1, flexGrow: isActive ? 6 : 1 }}
@@ -126,25 +140,31 @@ export const HeroSection = () => {
                 }}
               >
                 {/* imagine cu lățime fixă, contra-înclinată: felia o dezvăluie, nu o întinde */}
-                <motion.span
-                  className="absolute inset-y-0 left-1/2 -ml-[34vw] block w-[68vw]"
-                  style={{ skewX: 6, x: imgX }}
+                <Motion.span
+                  className="absolute inset-y-0 -ml-[34vw] block w-[68vw]"
+                  style={{
+                    // Keep enough artwork on the right when the slice expands or the parallax moves left.
+                    left: `calc(50% + max(${cropShift}vw, 50cqw - 32vw))`,
+                    skewX: 6,
+                    x: imgX,
+                  }}
                 >
-                  <motion.img
+                  <Motion.img
                     src={getChampSplash(c.id)}
                     alt=""
                     className="h-full w-full object-cover saturate-[1.1]"
+                    style={{ objectPosition: `${c.focusX}% center` }}
                     animate={{ scale: isActive ? 1.08 : 1.2 }}
                     transition={{ duration: 1.2, ease }}
                   />
-                </motion.span>
+                </Motion.span>
                 {/* doar o umbră foarte ușoară pe feliile inactive, ca cea activă să iasă în față */}
-                <motion.span
+                <Motion.span
                   className="absolute inset-0 bg-[#010a13]"
                   animate={{ opacity: isActive ? 0 : 0.25 }}
                   transition={{ duration: 0.6 }}
                 />
-              </motion.button>
+              </Motion.button>
             )
           })}
         </div>
@@ -157,14 +177,14 @@ export const HeroSection = () => {
         <div className="pointer-events-none relative z-20 flex min-h-svh flex-col justify-end pb-6 pt-[calc(var(--header-height)+1.5rem)] sm:pb-8">
           <div className={CONTAINER}>
             <div className="max-w-[620px]">
-              <motion.div
+              <Motion.div
                 className="mb-4 text-[0.75rem] font-bold uppercase tracking-[3px] text-[#c8a84b]"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease, delay: 0.3 }}
               >
                 {t('hero_eyebrow')}
-              </motion.div>
+              </Motion.div>
 
               <h1 className="mb-4 text-[clamp(2.25rem,6vw,4.5rem)] font-bold uppercase leading-[1.05] [text-shadow:0_2px_24px_rgba(1,10,19,0.85)]">
                 {titleWords.map(({ w, accent }, i) => (
@@ -172,28 +192,28 @@ export const HeroSection = () => {
                     key={`${w}-${i}`}
                     className="mr-[0.25em] inline-block overflow-hidden pb-[0.08em] align-bottom"
                   >
-                    <motion.span
+                    <Motion.span
                       className={`inline-block ${accent ? 'text-[#c8a84b]' : ''}`}
                       initial={{ y: '110%' }}
                       animate={{ y: 0 }}
                       transition={{ duration: 0.8, ease, delay: 0.4 + i * 0.08 }}
                     >
                       {w}
-                    </motion.span>
+                    </Motion.span>
                   </span>
                 ))}
               </h1>
 
-              <motion.p
+              <Motion.p
                 className="mb-7 max-w-[520px] text-base font-light text-[#f0e6d2]/85 [text-shadow:0_1px_16px_rgba(1,10,19,0.9)] sm:text-lg"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease, delay: 0.8 }}
               >
                 {t('hero_description')}
-              </motion.p>
+              </Motion.p>
 
-              <motion.div
+              <Motion.div
                 className="pointer-events-auto inline-block"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -204,7 +224,7 @@ export const HeroSection = () => {
                   variant="outline"
                   className="group h-auto rounded-none border-2 border-[#ffc107] bg-[#010a13]/40 px-6 py-3.5 font-bold uppercase text-[#ffc107] hover:bg-[#ffc107] hover:text-black"
                 >
-                  <a href="#map-section">
+                  <a href="#map-section" onClick={scrollToMap}>
                     {t('hero_cta')}
                     <svg
                       data-icon="inline-end"
@@ -223,11 +243,11 @@ export const HeroSection = () => {
                     </svg>
                   </a>
                 </Button>
-              </motion.div>
+              </Motion.div>
             </div>
 
             {/* Bară subțire jos: statistici (stânga) + campionul curent (dreapta) */}
-            <motion.div
+            <Motion.div
               className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#f0e6d2]/15 pt-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -249,7 +269,7 @@ export const HeroSection = () => {
 
               <div className="pointer-events-auto min-h-6">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
+                  <Motion.div
                     key={champ.id}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0, transition: { duration: 0.4, ease } }}
@@ -265,10 +285,10 @@ export const HeroSection = () => {
                       <span className="hidden text-[#a09b8c] sm:inline">{champ.title}</span>
                       <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </Link>
-                  </motion.div>
+                  </Motion.div>
                 </AnimatePresence>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         </div>
       </section>

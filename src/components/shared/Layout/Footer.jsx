@@ -1,61 +1,36 @@
 'use client'
 
-import { FaDiscord, FaReddit, FaYoutube } from 'react-icons/fa'
 import { useTranslation } from 'react-i18next'
 
 export const Footer = () => {
   const { t } = useTranslation()
 
   return (
-    <footer
-      className="footer-lol mt-auto"
-      style={{
-        background: '#010a13',
-        color: '#555',
-        padding: '60px 0 40px',
-        borderTop: '1px solid rgba(200, 168, 75, 0.1)',
-      }}
-    >
-      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
-        {/* Linia decorativă de sus cu diamant central */}
-        <div
-          className="footer-divider mb-12"
-          style={{
-            position: 'relative',
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(200, 168, 75, 0.4), transparent)',
-            width: '100%',
-          }}
-        >
-          <div
-            className="divider-diamond"
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%) rotate(45deg)',
-              width: '8px',
-              height: '8px',
-              background: '#010a13',
-              border: '1px solid #c8a84b',
-            }}
-          ></div>
-        </div>
+    <footer className="footer-lol relative mt-auto bg-[#010a13] pt-12 pb-10 text-[#555] sm:pt-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 flex -translate-y-1/2 items-center justify-center"
+      >
+        <span className="absolute inset-x-0 h-[2px] bg-linear-to-r from-[#c8a84b]/10 via-[#c8a84b] to-[#c8a84b]/10" />
+        <span className="absolute inset-x-[8%] -translate-y-1.5 border-t border-[#c8a84b]/25 [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
+        <span className="absolute inset-x-[8%] translate-y-1.5 border-t border-[#c8a84b]/25 [mask-image:linear-gradient(90deg,transparent,black,transparent)]" />
 
-        <div className="text-center">
-          {/* Social Icons cu Glow effect la hover */}
-          <div className="mb-6 flex justify-center gap-6">
-            <a href="#" className="social-link" style={{ transition: 'all 0.3s ease' }}>
-              <FaYoutube size={24} />
-            </a>
-            <a href="#" className="social-link" style={{ transition: 'all 0.3s ease' }}>
-              <FaDiscord size={24} />
-            </a>
-            <a href="#" className="social-link" style={{ transition: 'all 0.3s ease' }}>
-              <FaReddit size={24} />
-            </a>
+        <div className="relative flex items-center justify-center gap-3 sm:gap-5">
+          <span className="size-2 rotate-45 border border-[#c8a84b] bg-[#010a13]" />
+
+          <div className="relative grid h-10 w-20 place-items-center sm:h-12 sm:w-24">
+            <span className="absolute inset-x-0 top-1/2 h-5 -translate-y-1/2 bg-linear-to-b from-[#f0d488] to-[#8d682d] [clip-path:polygon(0_0,25%_18%,50%_52%,75%_18%,100%_0,89%_45%,79%_48%,77%_68%,50%_100%,23%_68%,21%_48%,11%_45%)]" />
+            <span className="relative grid size-6 rotate-45 place-items-center border border-[#f0d488] bg-[#010a13] shadow-[0_0_12px_#c8a84b55] sm:size-7">
+              <span className="size-3 bg-linear-to-br from-[#f8e4a5] via-[#d7b85c] to-[#8d682d] sm:size-3.5" />
+            </span>
           </div>
 
+          <span className="size-2 rotate-45 border border-[#c8a84b] bg-[#010a13]" />
+        </div>
+      </div>
+
+      <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
+        <div className="text-center">
           {/* Copyright & Disclaimer */}
           <div className="footer-disclaimer mb-6">
             <p className="mb-1 uppercase font-bold" style={{ letterSpacing: '1.5px', fontSize: '0.75rem' }}>
@@ -77,7 +52,7 @@ export const Footer = () => {
 
           {/* Legal Links */}
           <div className="flex justify-center flex-wrap gap-6 pt-4 border-t border-gold-transparent">
-            {['privacy', 'terms', 'cookies'].map((key) => (
+            {['privacy', 'terms'].map((key) => (
               <a
                 key={key}
                 href="#"
@@ -99,13 +74,6 @@ export const Footer = () => {
       </div>
 
       <style>{`
-                .social-link {
-                    color: #555;
-                }
-                .social-link:hover {
-                    color: #f0e6d2;
-                    filter: drop-shadow(0 0 8px rgba(240, 230, 210, 0.5));
-                }
                 .legal-link {
                     color: #a0a0a0;
                 }
