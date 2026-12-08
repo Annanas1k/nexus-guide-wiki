@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
       <body>
         <title>Nexus Guide</title>
         <meta name="description" content="Explore League of Legends champions, items and runes." />
-        <link rel="icon" href="/favicon.svg" />
+        <link rel="icon" href="/icon.png" />
 
         <I18nextProvider i18n={i18n}>
           <div className="main-wrapper">
