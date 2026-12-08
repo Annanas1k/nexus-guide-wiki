@@ -4,16 +4,6 @@ An advanced web platform developed for exploring the League of Legends ecosystem
 
 ---
 
-## Run locally
-
-```sh
-npm ci
-npm run dev
-```
-
-Open `http://localhost:3000`. The application uses the Next.js App Router in `src/app`. For a local production check, run `npm run build` and then `npm start`.
-
----
 
 ## 📸 Visual Presentation (Screenshots)
 
@@ -43,34 +33,6 @@ Open `http://localhost:3000`. The application uses the Next.js App Router in `sr
 | :---: | :---: |
 | ![Runes](./screenshots/image-8.png) | ![Runes Detailing](./screenshots/image-9.png)|
 | *Runes Maping.* | *Dynamic Section Rendering: Runes tree.* |
-
----
-
-## 🛠️ Tech Stack & React Concepts
-
-### ⚛️ Frontend Architecture
-* **Functional Components & Hooks**: Modern implementation based solely on Hooks (`useState`, `useEffect`, `useRef`).
-* **Advanced Memoization**: Using `useMemo` and `useCallback` to stabilize function references and prevent costly re-renders in lists of 160+ champions.
-* **Language preferences** use a Zustand store. i18next and react-i18next supply the bundled English, Romanian, Russian, Latin American Spanish, and Brazilian Portuguese translations.
-* **Catalog state** uses a Zustand store to fetch and cache champions, items, and runes by language.
-
-### 🎨 Design and UI (Hextech aesthetic)
-* **Component styles** use Tailwind CSS, inline styles, and local rules for interactive states and animations.
-* **League UI System**: Implementation of brand colors: **Hextech Gold (#c8aa55)** and **Deep Navy (#010a13)**.
-* **Responsive Grid**: Flexible Tailwind grid that maintains LoL card proportions regardless of resolution.
-
-### ⚙️ Detailed Business Logic
-* **Stateful URL Filtering**: Search filters (tags, sorting, query) are synchronized directly in the URL via `useSearchParams`, allowing page state to be saved.
-* **Build Tree Algorithm**: Recursive algorithm for building the object hierarchy in `ItemPopover`, using a lookup map for $O(1)$ performance.
-* **Accordion Logic**: Radix Collapsible keeps the open item category synchronized with the URL.
-
----
-
-## 🧠 Project Details & Development Environment
-
-* **Data Source**: Integration with the Dragon Data (Riot Games) JSON format for version agnostic data.
-* **Workflow**: Developed on **Fedora Linux** using **VSCODE** for maximum productivity in the JavaScript system.
-* **Standards**: The code follows the principles of **DRY (Don't Repeat Yourself)** and **KISS (Keep It Simple, Stupid)**.
 
 ---
 
