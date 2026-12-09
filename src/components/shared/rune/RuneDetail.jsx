@@ -27,7 +27,7 @@ export const RuneDetail = ({ rune, path }) => {
   const paragraphs = desc.split('\n').filter(Boolean)
 
   return (
-    <div className="max-w-[480px] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 motion-safe:duration-250" key={rune.id}>
+    <div className="max-w-[480px]">
       <div className="mb-6 flex items-center gap-5">
         <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-(--rune-accent) bg-black/50 shadow-[0_0_28px_var(--rune-glow)]">
           <img
