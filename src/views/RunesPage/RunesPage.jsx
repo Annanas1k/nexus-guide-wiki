@@ -1,6 +1,8 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { motion as Motion, useReducedMotion } from 'motion/react'
+import { cn } from '@/lib/utils'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from '../NotFound/LoadingSpinner'
@@ -15,315 +17,141 @@ const PATH_SUBTITLES = {
 }
 
 const PATH_COLORS = {
-  8000: { accent: '#c8a84b', glow: 'rgba(200,168,75,0.25)', bg: 'rgba(200,168,75,0.06)' },
-  8100: { accent: '#c0374a', glow: 'rgba(192,55,74,0.25)', bg: 'rgba(192,55,74,0.06)' },
-  8200: { accent: '#7b57cc', glow: 'rgba(123,87,204,0.25)', bg: 'rgba(123,87,204,0.06)' },
-  8400: { accent: '#4caa6e', glow: 'rgba(76,170,110,0.25)', bg: 'rgba(76,170,110,0.06)' },
-  8300: { accent: '#4abfcf', glow: 'rgba(74,191,207,0.25)', bg: 'rgba(74,191,207,0.06)' },
+  8000: '[--rune-accent:#c8a84b]',
+  8100: '[--rune-accent:#c0374a]',
+  8200: '[--rune-accent:#7b57cc]',
+  8400: '[--rune-accent:#4caa6e]',
+  8300: '[--rune-accent:#4abfcf]',
 }
+
+const PATH_ART = {
+  8000: '/runes/Precision_Loading.jpg',
+  8100: '/runes/Domination_Loading.jpg',
+  8200: '/runes/Sorcery_Loading.jpg',
+  8400: '/runes/Resolve_Loading.jpg',
+  8300: '/runes/Inspiration_Loading.jpg',
+}
+
+const ENTRANCE_EASE = [0.22, 1, 0.36, 1]
+const DDRAGON = 'https://ddragon.leagueoflegends.com/cdn/img/'
 
 export const RunesPage = () => {
   const paths = useCatalogStore(state => state.runes)
   const loading = useCatalogStore(state => state.loading)
   const router = useRouter()
   const { t } = useTranslation()
+  const reduceMotion = useReducedMotion()
 
   if (loading) return <LoadingSpinner />
 
   return (
-    <div
-      className="runes-overview"
-      style={{
-        minHeight: '100vh',
-        background: '#05070a',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 'calc(var(--header-height) + 20px) 24px 60px',
-        fontFamily: "'Syne', 'Rajdhani', sans-serif",
-      }}
-    >
-      <style>{`
-
-        .runes-heading {
-          color: #e8e0cc;
-        }
-
-        .runes-heading span {
-          color: #c8a84b;
-        }
-
-        .path-card {
-          width: 190px;
-          background: rgba(255,255,255,0.02);
-          border: 1px solid rgba(255,255,255,0.06);
-          border-radius: 10px;
-          padding: 32px 20px 24px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          cursor: pointer;
-          transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
-                      border-color 0.25s, background 0.25s, box-shadow 0.25s;
-          position: relative;
-          overflow: hidden;
-        }
-
-        .path-card::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          opacity: 0;
-          transition: opacity 0.25s;
-        }
-
-        .path-card:hover {
-          transform: translateY(-6px);
-        }
-
-        .path-icon-ring {
-          border-radius: 50%;
-          border: 2px solid rgba(255,255,255,0.1);
-        }
-
-        .path-card:hover .path-icon-ring {
-          border-color: var(--accent);
-          box-shadow: 0 0 24px var(--glow), inset 0 0 12px rgba(0,0,0,0.5);
-        }
-
-        .path-icon {
-          filter: brightness(0.75) saturate(0.8);
-        }
-
-        .path-card:hover .path-icon {
-          filter: brightness(1.1) saturate(1.1);
-        }
-
-        .path-name {
-          color: #c8bfa0;
-        }
-
-        .path-card:hover .path-name {
-          color: var(--accent);
-        }
-
-        .path-keystone-img {
-          border-radius: 50%;
-          border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .path-card:hover .path-keystone-img {
-          border-color: var(--accent);
-          box-shadow: 0 0 8px var(--glow);
-        }
-
-        .path-divider {
-          opacity: 0;
-        }
-
-        .path-card:hover .path-divider {
-          opacity: 1;
-        }
-
-        .runes-loading {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          height: 100vh;
-          background: #05070a;
-          color: rgba(200,168,75,0.5);
-          font-size: 12px;
-          letter-spacing: 0.2em;
-          gap: 16px;
-          font-family: 'Syne', sans-serif;
-        }
-
-        .runes-loading-bar {
-          width: 180px;
-          height: 1px;
-          background: rgba(200,168,75,0.1);
-          position: relative;
-          overflow: hidden;
-        }
-
-        .runes-loading-bar::after {
-          content: '';
-          position: absolute;
-          left: -60%;
-          top: 0;
-          width: 60%;
-          height: 100%;
-          background: linear-gradient(90deg, transparent, #c8a84b, transparent);
-          animation: shimmer 1.2s ease-in-out infinite;
-        }
-
-        @keyframes shimmer { to { left: 100%; } }
-      `}</style>
-
+    <div className="flex h-dvh flex-col bg-[#05070a] font-[Syne,Rajdhani,sans-serif]">
       <div
-        className="runes-title"
-        style={{
-          fontSize: '11px',
-          letterSpacing: '0.35em',
-          color: 'rgba(200,168,75,0.5)',
-          textTransform: 'uppercase',
-          marginBottom: '8px',
-          textAlign: 'center',
-        }}
+        className={cn(
+          'flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#010a13] md:flex-row',
+          // cand treci peste un panou, ceilalti se estompeaza usor
+          '[&:hover>button:not(:hover)]:brightness-80 [&:hover>button:not(:hover)]:saturate-75',
+        )}
       >
-        {t('runes_title')}
-      </div>
-      <div
-        className="runes-heading"
-        style={{
-          fontSize: '32px',
-          fontWeight: '700',
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
-          textAlign: 'center',
-          marginBottom: '64px',
-        }}
-      >
-        {t('runes_path_start')} <span>{t('runes_path_accent')}</span>
-      </div>
-
-      <div
-        className="runes-paths"
-        style={{
-          display: 'flex',
-          gap: '20px',
-          justifyContent: 'center',
-          flexWrap: 'wrap',
-          maxWidth: '1100px',
-        }}
-      >
-        {paths.map((path) => {
-          const color = PATH_COLORS[path.id] || PATH_COLORS[8000]
+        {paths.map((path, index) => {
           const keystones = path.slots[0]?.runes || []
+          const art = PATH_ART[path.id]
+
           return (
-            <div
+            <Motion.button
               key={path.id}
-              className="path-card"
-              style={{
-                '--accent': color.accent,
-                '--glow': color.glow,
-              }}
+              type="button"
+              aria-label={path.name}
+              className={cn(
+                'group relative isolate min-h-0 min-w-0 flex-1 cursor-pointer overflow-hidden max-md:first:basis-[var(--header-height)]',
+                'border border-[#c8a84b]/15 bg-[#06090e] text-left',
+                // hover: panoul se largeste (accordion) si primeste un chenar auriu/colorat
+                'transition-[flex-grow,filter,border-color,box-shadow] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                'motion-safe:md:hover:grow-[1.1] motion-safe:md:focus-visible:grow-[1.1]',
+                'hover:border-(--rune-accent)/70 hover:shadow-[inset_0_0_40px_var(--rune-glow)]',
+                'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--rune-accent)',
+                '[--rune-glow:color-mix(in_srgb,var(--rune-accent)_30%,transparent)]',
+                PATH_COLORS[path.id] || PATH_COLORS[8000],
+              )}
+              // O singura intrare orchestrata: panourile se "dezvaluie" de jos in sus, pe rand
+              initial={reduceMotion ? false : { clipPath: 'inset(22% 0% 0% 0%)', opacity: 0 }}
+              animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
+              transition={{ delay: index * 0.12, duration: 1.35, ease: ENTRANCE_EASE }}
               onClick={() => router.push(`/runes/${getRunePathSlug(path)}`)}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = color.bg
-                e.currentTarget.style.borderColor = color.accent + '40'
-                e.currentTarget.style.boxShadow = `0 16px 48px ${color.glow}`
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(255,255,255,0.02)'
-                e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
             >
-              <div
-                className="path-icon-ring"
-                style={{
-                  width: '88px',
-                  height: '88px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: '20px',
-                  background: 'rgba(0,0,0,0.4)',
-                  transition: 'border-color 0.25s, box-shadow 0.25s',
-                  position: 'relative',
-                  zIndex: '1',
-                }}
-              >
+              {/* Fundal: artwork daca exista, altfel gradient in culoarea path-ului */}
+              {art ? (
                 <img
-                  className="path-icon"
-                  style={{
-                    width: '52px',
-                    height: '52px',
-                    objectFit: 'contain',
-                    transition: 'filter 0.25s',
-                  }}
-                  src={`https://ddragon.leagueoflegends.com/cdn/img/${path.icon}`}
-                  alt={path.name}
+                  src={art}
+                  alt=""
+                  className="absolute inset-0 -z-30 size-full object-cover object-[center_35%] transition-transform duration-1000 ease-out motion-safe:group-hover:scale-[1.025] md:object-top"
                 />
-              </div>
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-30 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--rune-accent)_18%,#0b1017)_0%,#070a10_70%,#04060a_100%)]"
+                />
+              )}
 
-              <div
-                className="path-name"
-                style={{
-                  fontSize: '13px',
-                  fontWeight: '700',
-                  letterSpacing: '0.2em',
-                  textTransform: 'uppercase',
-                  marginBottom: '6px',
-                  textAlign: 'center',
-                  position: 'relative',
-                  zIndex: '1',
-                  transition: 'color 0.25s',
-                }}
-              >
-                {path.name}
-              </div>
-              <div
-                className="path-subtitle"
-                style={{
-                  fontSize: '10px',
-                  letterSpacing: '0.08em',
-                  color: 'rgba(200,190,165,0.35)',
-                  textAlign: 'center',
-                  textTransform: 'uppercase',
-                  position: 'relative',
-                  zIndex: '1',
-                  marginBottom: '24px',
-                }}
-              >
-                {t(`rune_subtitle_${path.id}`, { defaultValue: PATH_SUBTITLES[path.id] || '' })}
-              </div>
-
-              <div
-                className="path-divider"
-                style={{
-                  width: '40px',
-                  height: '1px',
-                  background: 'linear-gradient(90deg, transparent, var(--accent), transparent)',
-                  margin: '0 auto 20px',
-                  transition: 'opacity 0.25s',
-                  position: 'relative',
-                  zIndex: '1',
-                }}
+              {/* Lumina din spatele simbolului */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_38%,color-mix(in_srgb,var(--rune-accent)_42%,transparent)_0%,transparent_62%)] opacity-50 transition-opacity duration-500 group-hover:opacity-100"
               />
 
-              <div
-                className="path-keystones"
-                style={{
-                  display: 'flex',
-                  gap: '8px',
-                  justifyContent: 'center',
-                  flexWrap: 'wrap',
-                  position: 'relative',
-                  zIndex: '1',
-                }}
+              {/* Linie de lumina care urca la hover */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-(--rune-accent)/25 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              />
+
+              {/* Degrade jos, pentru lizibilitatea textului */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-[5] bg-linear-to-l from-[#010a13]/50 to-transparent md:inset-y-auto md:bottom-0 md:h-1/2 md:bg-linear-to-t"
+              />
+
+              {/* Text + iconite keystone */}
+              <span
+                className={cn(
+                  'absolute right-2 bottom-1.5 left-1/3 flex flex-col items-center border border-[#c8a84b]/40 px-2 py-1.5 text-center md:inset-x-2 md:bottom-3 md:px-3 md:py-4 lg:inset-x-4 lg:bottom-5',
+                  'bg-linear-to-t from-[#010a13]/65 to-[#162330]/20 shadow-[0_4px_16px_#0005] backdrop-blur-[2px]',
+                  'before:absolute before:inset-x-1/4 before:-top-px before:h-px before:bg-linear-to-r before:from-transparent before:via-[#e2c47b] before:to-transparent',
+                  '[text-shadow:0_1px_4px_#010a13,0_0_8px_#010a13]',
+                )}
               >
-                {keystones.map((rune) => (
-                  <img
-                    key={rune.id}
-                    className="path-keystone-img"
-                    style={{
-                      width: '34px',
-                      height: '34px',
-                      objectFit: 'cover',
-                      background: 'rgba(0,0,0,0.3)',
-                      transition: 'border-color 0.2s, box-shadow 0.2s',
-                    }}
-                    src={`https://ddragon.leagueoflegends.com/cdn/img/${rune.icon}`}
-                    alt={rune.name}
-                    title={rune.name}
-                  />
-                ))}
-              </div>
-            </div>
+                <span className="text-sm leading-tight font-bold tracking-[0.13em] text-[#fcf2d9] uppercase transition-colors duration-300 group-hover:text-[#e2c47b] md:text-base lg:text-xl">
+                  {path.name}
+                </span>
+
+                <span className="mt-0.5 text-[10px] leading-tight tracking-[0.06em] text-[#dfd3b9] md:mt-1 md:text-xs">
+                  {t(`rune_subtitle_${path.id}`, { defaultValue: PATH_SUBTITLES[path.id] || '' })}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="my-3 h-px w-10 bg-linear-to-r from-transparent via-(--rune-accent) to-transparent opacity-75 transition-[opacity,width] duration-500 group-hover:w-24 group-hover:opacity-100 max-md:hidden"
+                />
+
+                <span className="mt-1 flex flex-wrap justify-center gap-1 md:mt-0 md:gap-2">
+                  {keystones.map((rune, i) => (
+                    <img
+                      key={rune.id}
+                      className={cn(
+                        'size-[22px] rounded-full border border-(--rune-accent)/45 bg-black/65 object-cover md:size-[30px] lg:size-9',
+                        'transition-[transform,opacity,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]',
+                        'group-hover:border-(--rune-accent) group-hover:shadow-[0_0_10px_var(--rune-glow)]',
+                        'motion-safe:group-hover:-translate-y-1',
+                      )}
+                      style={{ transitionDelay: `${i * 40}ms` }}
+                      src={`${DDRAGON}${rune.icon}`}
+                      alt={rune.name}
+                      title={rune.name}
+                    />
+                  ))}
+                </span>
+              </span>
+            </Motion.button>
           )
         })}
       </div>
