@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { useTranslation } from 'react-i18next'
 import { LoadingSpinner } from '../NotFound/LoadingSpinner'
+import { getRunePathSlug } from './runeRoutes'
 
 const PATH_SUBTITLES = {
   8000: 'Become a legend',
@@ -209,7 +210,7 @@ export const RunesPage = () => {
                 '--accent': color.accent,
                 '--glow': color.glow,
               }}
-              onClick={() => router.push(`/runes/${path.id}/${encodeURIComponent(path.name.toLowerCase())}`)}
+              onClick={() => router.push(`/runes/${getRunePathSlug(path)}`)}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = color.bg
                 e.currentTarget.style.borderColor = color.accent + '40'

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { RuneDetail } from '@/components/shared/rune/RuneDetail'
 import { RuneNode } from '@/components/shared/rune/RuneNode'
+import { getRunePathSlug, getRuneSlug, readRuneSlug, toRuneSlug } from './runeRoutes'
 
 const PATH_COLORS = {
   8000: {
@@ -40,14 +41,18 @@ export const RunePathPage = () => {
   const { t } = useTranslation()
   const allPaths = useCatalogStore(state => state.runes)
   const loading = useCatalogStore(state => state.loading)
-  const path = allPaths.find((p) => String(p.id) === String(pathId))
+  const pathSlug = readRuneSlug(pathId)
+  const runeSlug = readRuneSlug(runeName)
+  const path = allPaths.find((p) =>
+    getRunePathSlug(p) === pathSlug || String(p.id) === pathSlug || toRuneSlug(p.name) === pathSlug,
+  )
   const selectedRune =
     path?.slots
       .flatMap((slot) => slot.runes)
-      .find((rune) => rune.name.toLowerCase() === runeName?.toLowerCase()) ?? null
+      .find((rune) => getRuneSlug(rune) === runeSlug) ?? null
 
   const handleSelectRune = (rune) => {
-    router.replace(`/runes/${pathId}/${encodeURIComponent(rune.name.toLowerCase())}`, { scroll: false })
+    router.replace(`/runes/${getRunePathSlug(path)}/${getRuneSlug(rune)}`, { scroll: false })
   }
 
   const color = path ? PATH_COLORS[path.id] || PATH_COLORS[8000] : PATH_COLORS[8000]
@@ -417,14 +422,14 @@ export const RunePathPage = () => {
             return (
               <button
                 key={p.id}
-                className={`path-tab${String(p.id) === String(pathId) ? ' active' : ''}`}
+                className={`path-tab${p.id === path.id ? ' active' : ''}`}
                 style={
-                  String(p.id) === String(pathId)
+                  p.id === path.id
                     ? { '--accent': c.accent, '--glow': c.glow, '--dim': c.dim }
                     : {}
                 }
                 onClick={() => {
-                  router.push(`/runes/${p.id}/${encodeURIComponent(p.name.toLowerCase())}`)
+                  router.push(`/runes/${getRunePathSlug(p)}`)
                 }}
               >
                 <img src={`https://ddragon.leagueoflegends.com/cdn/img/${p.icon}`} alt={p.name} />
