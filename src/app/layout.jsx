@@ -10,6 +10,7 @@ import { QuickActions } from '@/components/shared/Layout/QuickActions'
 import { createCatalogI18n } from '../i18n'
 import { languagePreferenceKey, useLanguageStore } from '../stores/languageStore'
 import { useCatalogStore } from '../stores/catalogStore'
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/icon.png" />
 
         <I18nextProvider i18n={i18n}>
+          <Analytics/>
           <div className="main-wrapper">
             <Header />
             <main className="page-content -mt-[var(--header-height)]">{children}</main>
