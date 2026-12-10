@@ -1,8 +1,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { useCatalogStore } from '@/stores/catalogStore'
-import { fetchSummonerSpells } from '@/services/api'
+import { useCatalogResource } from '@/hooks/useCatalogResource'
 import { motion as Motion, useReducedMotion } from 'motion/react'
-import { useState, useEffect } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MagneticCard } from './MagneticCard'
 
@@ -16,37 +15,17 @@ const itemStages = [
 const cleanDescription = (text = '') => text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 
 export const AbilitiesSection = () => {
-  const version = useCatalogStore((state) => state.version)
-  const items = useCatalogStore((state) => state.items)
-  const loading = useCatalogStore((state) => state.loading)
-  const { i18n, t } = useTranslation()
-  const locale = i18n.language
+  const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
   const [activeTab, setActiveTab] = useState('summoners')
-  const [spellResult, setSpellResult] = useState(null)
-
-  useEffect(() => {
-    if (!version) return
-    let active = true
-
-    fetchSummonerSpells(version, locale)
-      .then((data) => {
-        const spells = Object.values(data).filter((spell) => spell.modes?.includes('CLASSIC'))
-        if (active) setSpellResult({ version, locale, spells })
-      })
-      .catch(() => {
-        if (active) setSpellResult({ version, locale, spells: [] })
-      })
-
-    return () => { active = false }
-  }, [version, locale])
-
-  const currentResult = spellResult?.version === version && spellResult?.locale === locale
-    ? spellResult
-    : null
-  const summoners = currentResult?.spells ?? []
-  const pending = version ? !currentResult : loading
-  const imageBase = `https://ddragon.leagueoflegends.com/cdn/${version}/img`
+  const { data: spells, version: spellVersion, loading: pending } = useCatalogResource('spells')
+  const { data: itemCatalog, version: itemVersion } = useCatalogResource('items', {
+    enabled: activeTab === 'items',
+  })
+  const summoners = useMemo(() =>
+    Object.values(spells ?? {}).filter((spell) => spell.modes?.includes('CLASSIC')), [spells],
+  )
+  const imageBase = 'https://ddragon.leagueoflegends.com/cdn'
 
   return (
     <section className="abilities-section flex min-h-svh items-center bg-[#010a13] py-16 text-[#f0e6d2] lg:py-24">
@@ -93,8 +72,10 @@ export const AbilitiesSection = () => {
                           {summoners.map((spell) => (
                             <MagneticCard key={spell.id} className="flex h-full items-start gap-3 rounded-xl border border-[#c8a84b]/25 bg-[#0a1520] p-3 shadow-lg sm:p-4">
                               <img
-                                src={`${imageBase}/spell/${spell.image.full}`}
+                                src={`${imageBase}/${spellVersion}/img/spell/${spell.image.full}`}
                                 alt=""
+                                loading="lazy"
+                                decoding="async"
                                 width="40"
                                 height="40"
                                 className="shrink-0 rounded-md border border-[#c8a84b]/60"
@@ -126,14 +107,14 @@ export const AbilitiesSection = () => {
                                   <h4 className="text-base font-bold text-[#e3c77d]">{t(`abilities_items_${key}_title`)}</h4>
                                 </div>
                                 <div className="flex gap-1.5">
-                                  {version && examples.map((id) => {
-                                    const item = items[id]
+                                  {itemCatalog && examples.map((id) => {
+                                    const item = itemCatalog.items[id]
                                     if (!item?.image?.full) return null
 
                                     return (
                                       <img
                                         key={id}
-                                        src={`${imageBase}/item/${item.image.full}`}
+                                        src={`${imageBase}/${itemVersion}/img/item/${item.image.full}`}
                                         alt={item.name}
                                         width="28"
                                         height="28"

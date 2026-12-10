@@ -33,6 +33,8 @@ export const ChampionListItem = React.memo(({ champion, version }) => {
         <img
           src={iconUrl}
           alt={champion.name}
+          loading="lazy"
+          decoding="async"
           className="champion-icon"
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         />
@@ -87,29 +89,6 @@ export const ChampionListItem = React.memo(({ champion, version }) => {
           </Badge>
         ))}
       </div>
-
-      <style>{`
-        .lol-list-item {
-          background: rgba(30, 35, 40, 0.5);
-          border: 1px solid transparent;
-          border-left: 3px solid transparent;
-        }
-
-        .lol-list-item:hover {
-          background: rgba(200, 168, 75, 0.05);
-          border-color: rgba(200, 168, 75, 0.2);
-          border-left: 3px solid #c8a84b;
-          transform: translateX(5px);
-        }
-
-        .champion-icon {
-          filter: brightness(0.8);
-        }
-
-        .lol-list-item:hover .champion-icon {
-          filter: brightness(1.1);
-        }
-      `}</style>
     </Link>
   )
 })

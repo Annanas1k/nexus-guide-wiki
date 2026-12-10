@@ -36,18 +36,14 @@ export const fetchChampionDetails = async (version, id, locale, options) =>{
 }
 
 
-export const fetchItems = async (version, locale) => {
-  const res = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/item.json`)
-  const data = await res.json()
-  return data.data
-}
+export async function fetchItemCatalog(version, locale, options) {
+  const res = await fetch(`${BASE_URL}/${version}/data/${locale}/item.json`, options)
+  if (!res.ok) throw new Error(`Data Dragon items request failed (${res.status})`)
 
-export const fetchItemsTree = async (version, locale) => {
-  const res = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/item.json`)
-  const data = await res.json()
-  return data.tree
+  const { data: items, tree: itemTree } = await res.json()
+  if (!items || !Array.isArray(itemTree)) throw new Error('Data Dragon returned an invalid item catalog')
+  return { items, itemTree }
 }
-
 
 export const fetchRunes = async (version, locale, options) => {
   const res = await fetch(`${BASE_URL}/${version}/data/${locale}/runesReforged.json`, options)
@@ -56,9 +52,9 @@ export const fetchRunes = async (version, locale, options) => {
   return data
 }
 
-export const fetchSummonerSpells = async (version, locale) => {
-    const riotLocale = toRiotLocale(locale);
-    const res = await fetch(`${BASE_URL}/${version}/data/${riotLocale}/summoner.json`);
-    const data = await res.json();
-    return data.data;
-};
+export async function fetchSummonerSpells(version, riotLocale, options) {
+  const res = await fetch(`${BASE_URL}/${version}/data/${riotLocale}/summoner.json`, options)
+  if (!res.ok) throw new Error(`Data Dragon spells request failed (${res.status})`)
+  const { data } = await res.json()
+  return data
+}

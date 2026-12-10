@@ -1,4 +1,6 @@
 {
+  "catalog_unavailable": "No se pudo cargar el catálogo.",
+  "catalog_retry": "Volver a intentar",
   "quick_actions_label": "Acciones rápidas",
   "quick_actions_language": "Elegir idioma",
   "quick_actions_theme": "Cambiar tema",

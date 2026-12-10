@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { motion as Motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
-import { useCatalogStore } from '@/stores/catalogStore'
+import { useCatalogResource } from '@/hooks/useCatalogResource'
 import { useTranslation } from 'react-i18next'
 import { getRunePathSlug } from './runeRoutes'
 
@@ -37,8 +37,8 @@ const DDRAGON = 'https://ddragon.leagueoflegends.com/cdn/img/'
 const MotionLink = Motion.create(Link)
 
 export const RunesPage = ({ initialPaths }) => {
-  const localizedPaths = useCatalogStore(state => state.runes)
-  const paths = localizedPaths.length ? localizedPaths : initialPaths
+  const { data: localizedPaths } = useCatalogResource('runes', { localizedOnly: true })
+  const paths = localizedPaths ?? initialPaths
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
 

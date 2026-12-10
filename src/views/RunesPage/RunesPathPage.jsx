@@ -1,12 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { motion as Motion, useReducedMotion } from 'motion/react'
+import { usePathname } from 'next/navigation'
+import { AnimatePresence, motion as Motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { useCatalogStore } from '@/stores/catalogStore'
+import { useCatalogResource } from '@/hooks/useCatalogResource'
 import { cn } from '@/lib/utils'
 import { RuneNode } from '@/components/shared/rune/RuneNode'
-import { getRunePathSlug, getRuneSlug } from './runeRoutes'
+import { getRunePathSlug, getRuneSlug, readRuneSlug } from './runeRoutes'
 
 const DDRAGON = 'https://ddragon.leagueoflegends.com/cdn/img/'
 const ENTRANCE_EASE = [0.22, 1, 0.36, 1]
@@ -20,11 +21,11 @@ const PATH_COLORS = {
 }
 
 const PATH_ART = {
-  8000: '/runes/Precision_splash_art.png',
-  8100: '/runes/Domination_splash_art.png',
-  8200: '/runes/Sorcery_splash_art.png',
-  8400: '/runes/Resolve_splash_art.png',
-  8300: '/runes/Inspiration_splash_art.png',
+  8000: '/runes/Precision_splash_art.webp',
+  8100: '/runes/Domination_splash_art.webp',
+  8200: '/runes/Sorcery_splash_art.webp',
+  8400: '/runes/Resolve_splash_art.webp',
+  8300: '/runes/Inspiration_splash_art.webp',
 }
 
 /* ------------------------------------------------------------------ */
@@ -100,55 +101,57 @@ const RuneInfo = ({ rune, path, slotLabel, reduceMotion }) => {
         className="pointer-events-none absolute -top-24 -left-24 size-64 rounded-full bg-(--rune-accent)/15 blur-3xl"
       />
 
-      <Motion.div
-        key={rune.id}
-        initial={reduceMotion ? false : { opacity: 0.65, y: 4 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.32, ease: ENTRANCE_EASE }}
-      >
-        <header className="relative mb-6 flex items-center gap-5">
-          <div className="relative flex size-[92px] shrink-0 items-center justify-center">
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 rounded-full border border-dashed border-(--rune-accent)/45 motion-safe:animate-[spin_28s_linear_infinite]"
-            />
-            <span className="flex size-[74px] items-center justify-center rounded-full border border-(--rune-accent)/70 bg-black/60 shadow-[0_0_26px_var(--rune-glow),inset_0_0_14px_#000000a0]">
-              <img
-                className="size-[56px] rounded-full object-cover"
-                src={`${DDRAGON}${rune.icon}`}
-                alt=""
+      <AnimatePresence initial={false}>
+        <Motion.div
+          key={rune.id}
+          initial={reduceMotion ? false : { opacity: 0.65, y: 3 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.22, ease: ENTRANCE_EASE }}
+        >
+          <header className="relative mb-6 flex items-center gap-5">
+            <div className="relative flex size-[92px] shrink-0 items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full border border-dashed border-(--rune-accent)/45"
               />
-            </span>
-          </div>
-
-          <div className="min-w-0">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[#c8bea5]/60">
-              <span className="rounded-full border border-(--rune-accent)/40 bg-(--rune-accent)/10 px-2.5 py-0.5 text-(--rune-accent)">
-                {slotLabel}
+              <span className="flex size-[74px] items-center justify-center rounded-full border border-(--rune-accent)/70 bg-black/60 shadow-[0_0_26px_var(--rune-glow),inset_0_0_14px_#000000a0]">
+                <img
+                  className="size-[56px] rounded-full object-cover"
+                  src={`${DDRAGON}${rune.icon}`}
+                  alt=""
+                />
               </span>
-              <span>{path.name}</span>
             </div>
-            <h2 className="text-[28px] leading-[1.1] font-bold text-[#f1ead6] sm:text-[32px]">{rune.name}</h2>
-          </div>
-        </header>
 
-        {shortText && (
-          <p className="relative mb-5 text-[16px] leading-relaxed text-[#ddd6c1]">{shortText}</p>
-        )}
-
-        {showLong && (
-          <section className="relative border-l-2 border-(--rune-accent)/50 pl-4">
-            <h3 className="mb-2.5 text-[11px] tracking-[0.18em] text-(--rune-accent)/80 uppercase">
-              {t('rune_details', { defaultValue: 'Details' })}
-            </h3>
-            <div className="space-y-3 text-[14px] leading-[1.65] text-[#c8bea5]/85">
-              {longParagraphs.map((p, i) => (
-                <p key={i}>{renderInline(p)}</p>
-              ))}
+            <div className="min-w-0">
+              <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[#c8bea5]/60">
+                <span className="rounded-full border border-(--rune-accent)/40 bg-(--rune-accent)/10 px-2.5 py-0.5 text-(--rune-accent)">
+                  {slotLabel}
+                </span>
+                <span>{path.name}</span>
+              </div>
+              <h2 className="text-[28px] leading-[1.1] font-bold text-[#f1ead6] sm:text-[32px]">{rune.name}</h2>
             </div>
-          </section>
-        )}
-      </Motion.div>
+          </header>
+
+          {shortText && (
+            <p className="relative mb-5 text-[16px] leading-relaxed text-[#ddd6c1]">{shortText}</p>
+          )}
+
+          {showLong && (
+            <section className="relative border-l-2 border-(--rune-accent)/50 pl-4">
+              <h3 className="mb-2.5 text-[11px] tracking-[0.18em] text-(--rune-accent)/80 uppercase">
+                {t('rune_details', { defaultValue: 'Details' })}
+              </h3>
+              <div className="space-y-3 text-[14px] leading-[1.65] text-[#c8bea5]/85">
+                {longParagraphs.map((p, i) => (
+                  <p key={i}>{renderInline(p)}</p>
+                ))}
+              </div>
+            </section>
+          )}
+        </Motion.div>
+      </AnimatePresence>
     </article>
   )
 }
@@ -156,21 +159,33 @@ const RuneInfo = ({ rune, path, slotLabel, reduceMotion }) => {
 /* ------------------------------------------------------------------ */
 /*  Pagina                                                             */
 /* ------------------------------------------------------------------ */
-export const RunePathPage = ({ initialPaths, pathId, runeId }) => {
+export const RunePathPage = ({ path: initialPath, pathLinks, runeId }) => {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
-  const localizedPaths = useCatalogStore(state => state.runes)
-  const localizedById = new Map(localizedPaths.map((entry) => [entry.id, entry]))
-  const allPaths = initialPaths.map((entry) => localizedById.get(entry.id) ?? entry)
-  const initialPath = initialPaths.find((entry) => entry.id === pathId)
-  const path = allPaths.find((entry) => entry.id === pathId)
-  const initialRunes = new Map(
-    initialPath.slots.flatMap((slot) => slot.runes).map((rune) => [rune.id, rune]),
+  const pathname = usePathname()
+  const { data: localizedPaths } = useCatalogResource('runes', { localizedOnly: true })
+  const localizedById = new Map(localizedPaths?.map((entry) => [entry.id, entry]))
+  const localizedPath = localizedById.get(initialPath.id)
+  const localizedRunes = new Map(
+    localizedPath?.slots.flatMap((slot) => slot.runes).map((rune) => [rune.id, rune]),
+  )
+  const path = localizedPath ? {
+    ...initialPath,
+    name: localizedPath.name,
+    slots: initialPath.slots.map((slot) => ({
+      ...slot,
+      runes: slot.runes.map((rune) => localizedRunes.get(rune.id) ?? rune),
+    })),
+  } : initialPath
+  const runeSlugs = new Map(
+    initialPath.slots.flatMap((slot) => slot.runes).map((rune) => [rune.id, getRuneSlug(rune)]),
   )
   const runePathUrl = `/runes/${getRunePathSlug(initialPath)}`
-  const activeRune = path.slots.flatMap((slot) => slot.runes).find((rune) => rune.id === runeId)
-    ?? initialRunes.get(runeId)
-    ?? path.slots[0]?.runes?.[0]
+  const selectedSlug = readRuneSlug(pathname?.split('/')[3])
+  const runes = path.slots.flatMap((slot) => slot.runes)
+  const activeRune = runes.find((rune) => runeSlugs.get(rune.id) === selectedSlug)
+    ?? runes.find((rune) => rune.id === runeId)
+    ?? runes[0]
 
   const activeSlotIdx = path.slots.findIndex((slot) => slot.runes.some((rune) => rune.id === activeRune?.id))
   const slotLabel = activeSlotIdx <= 0 ? 'Keystone' : `Slot ${activeSlotIdx}`
@@ -203,7 +218,7 @@ export const RunePathPage = ({ initialPaths, pathId, runeId }) => {
       />
 
       {/* ---------- CONTINUT ---------- */}
-      <div className="mx-auto grid w-full flex-1 grid-cols-1 content-center justify-items-center gap-8 px-4 pb-8 pt-[calc(var(--header-height)+16px)] sm:px-6 lg:grid-cols-[minmax(0,450px)_minmax(0,450px)] lg:justify-start lg:justify-items-start lg:gap-8 lg:pl-[200px]">
+      <div className="mx-auto grid w-full flex-1 grid-cols-1 content-start justify-items-center gap-8 px-4 pb-8 pt-[calc(var(--header-height)+16px)] sm:px-6 lg:grid-cols-[minmax(0,450px)_minmax(0,450px)] lg:justify-start lg:justify-items-start lg:gap-8 lg:pl-[200px] lg:pt-[max(calc(var(--header-height)+16px),12dvh)]">
         {/* ===== Antet + sina ===== */}
         <div className="flex w-full max-w-[490px] lg:max-w-none flex-col">
           <Link
@@ -223,15 +238,16 @@ export const RunePathPage = ({ initialPaths, pathId, runeId }) => {
             <div className="min-w-0">
               <h1 className="mb-1.5 text-[18px] font-bold text-(--rune-accent)">{path.name}</h1>
               <nav aria-label={t('rune_paths', { defaultValue: 'Rune Paths' })} className="flex items-center gap-1.5">
-                {allPaths.map((entry) => {
+                {pathLinks.map((entry) => {
                   const active = entry.id === path.id
+                  const name = localizedById.get(entry.id)?.name ?? entry.name
 
                   return (
                     <Link
                       key={entry.id}
                       href={`/runes/${getRunePathSlug(entry)}`}
-                      title={entry.name}
-                      aria-label={entry.name}
+                      title={name}
+                      aria-label={name}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
                         'group flex size-8 cursor-pointer items-center justify-center rounded-full border transition-[border-color,box-shadow,transform] duration-300',
@@ -305,25 +321,20 @@ export const RunePathPage = ({ initialPaths, pathId, runeId }) => {
                     />
 
                     {slot.runes.map((rune) => {
-                      const selected = activeRune?.id === rune.id
+                      const href = `${runePathUrl}/${runeSlugs.get(rune.id)}`
 
                       return (
-                        <div
+                        <RuneNode
                           key={rune.id}
-                          className={cn(
-                            'transition-[filter,opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]',
-                            selected
-                              ? 'motion-safe:scale-110'
-                              : 'opacity-65 grayscale brightness-90 hover:opacity-100 hover:grayscale-0 hover:brightness-110 motion-safe:hover:-translate-y-0.5',
-                          )}
-                        >
-                          <RuneNode
-                            rune={rune}
-                            isKeystone={isFirst}
-                            isSelected={selected}
-                            href={`${runePathUrl}/${getRuneSlug(initialRunes.get(rune.id) ?? rune)}`}
-                          />
-                        </div>
+                          rune={rune}
+                          isKeystone={isFirst}
+                          isSelected={activeRune?.id === rune.id}
+                          href={href}
+                          onNavigate={(event) => {
+                            event.preventDefault()
+                            window.history.replaceState(null, '', href)
+                          }}
+                        />
                       )
                     })}
                   </div>

@@ -1,4 +1,6 @@
 {
+  "catalog_unavailable": "The catalog could not be loaded.",
+  "catalog_retry": "Try again",
   "quick_actions_label": "Quick actions",
   "quick_actions_language": "Choose language",
   "quick_actions_theme": "Change theme",

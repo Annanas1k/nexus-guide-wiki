@@ -1,4 +1,6 @@
 {
+  "catalog_unavailable": "Не удалось загрузить каталог.",
+  "catalog_retry": "Повторить",
   "quick_actions_label": "Быстрые действия",
   "quick_actions_language": "Выбрать язык",
   "quick_actions_theme": "Изменить тему",

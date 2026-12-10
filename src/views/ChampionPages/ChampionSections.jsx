@@ -1,12 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion as Motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { ChampionDetailsScene } from '@/components/shared/champion/ChampionDetailsScene'
-import { ChampionDetailsSkins } from '@/components/shared/champion/ChampionDetailsSkins'
+const ChampionDetailsSkins = lazy(() =>
+  import('@/components/shared/champion/ChampionDetailsSkins').then((module) => ({ default: module.ChampionDetailsSkins })),
+)
 
 const sections = [
   { id: 'champion-overview', label: 'section_intro' },
@@ -56,7 +58,7 @@ export function ChampionSections({ champion, version }) {
   const hasSkins = champion.skins.some((skin) => !skin.parentSkin)
   const available = useMemo(() => sections.slice(reduce ? 1 : 0, hasSkins ? undefined : -1), [hasSkins, reduce])
   const lastIndex = available.length - 1
-  const [{ index: selectedIndex, previous }, setSelection] = useState({ index: 0, previous: null })
+  const [{ index: selectedIndex, previous, skinsVisited }, setSelection] = useState({ index: 0, previous: null, skinsVisited: false })
   const active = available[Math.min(selectedIndex, lastIndex)].id
   const activePanel = panelFor(active)
   const previousPanel = previous ? panelFor(previous) : null
@@ -85,7 +87,7 @@ export function ChampionSections({ champion, version }) {
       if (selection.index === index) return selection
       const current = available[Math.min(selection.index, lastIndex)].id
       const outgoing = panelFor(current) === targetPanel ? selection.previous : current
-      return { index, previous: reduce ? null : outgoing }
+      return { index, previous: reduce ? null : outgoing, skinsVisited: selection.skinsVisited || targetPanel === 'skins' }
     })
   }, [available, introProgress, lastIndex, reduce])
 
@@ -147,9 +149,15 @@ export function ChampionSections({ champion, version }) {
             onDetails={() => goTo(1, true)}
           />
         </SectionPanel>
-        {hasSkins && (
+        {hasSkins && skinsVisited && (
           <SectionPanel active={active === 'skins'} underneath={previousPanel === 'skins'} reduce={reduce}>
-            <ChampionDetailsSkins champion={champion} active={active === 'skins'} />
+            <Suspense fallback={
+              <p role="status" className="grid h-full place-items-center text-[#f0e6d2]">
+                {t('skin_image_loading')}
+              </p>
+            }>
+              <ChampionDetailsSkins champion={champion} active={active === 'skins'} />
+            </Suspense>
           </SectionPanel>
         )}
 

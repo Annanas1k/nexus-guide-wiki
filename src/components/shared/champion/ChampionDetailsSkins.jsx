@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion as Motion, useInView, useReducedMotion } from 'motion/react'
 import { Pause, Play } from 'lucide-react'
 import {
@@ -19,6 +19,9 @@ const ease = [0.22, 1, 0.36, 1]
 function SkinSplash({ src, fallback, label }) {
   const { t } = useTranslation()
   const [status, setStatus] = useState('loading')
+  const checkCachedImage = useCallback((image) => {
+    if (image?.complete) setStatus(image.naturalWidth ? 'ready' : 'unavailable')
+  }, [])
 
   return (
     <>
@@ -28,6 +31,7 @@ function SkinSplash({ src, fallback, label }) {
         aria-hidden="true"
       />
       <img
+        ref={checkCachedImage}
         src={src}
         alt={label}
         onLoad={() => setStatus('ready')}
@@ -82,10 +86,10 @@ export const ChampionDetailsSkins = ({ champion, active = true }) => {
 
   /* încarcă din timp imaginea următoare, ca schimbarea să fie curată */
   useEffect(() => {
-    if (!nextSplash) return
+    if (!active || !nextSplash) return
     const img = new Image()
     img.src = nextSplash
-  }, [nextSplash])
+  }, [active, nextSplash])
 
   if (!activeSkin) return null
 

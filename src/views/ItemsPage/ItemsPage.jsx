@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/select'
 import { useMemo, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
-import { useCatalogStore } from '@/stores/catalogStore'
+import { useCatalogResource } from '@/hooks/useCatalogResource'
 import { ItemSidebar } from '@/components/shared/items/ItemSidebar'
 import { ItemSectionAccordion } from '@/components/shared/items/ItemSectionAccordion'
 import { useTranslation } from 'react-i18next'
@@ -21,10 +21,8 @@ import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'
 
 export const ItemsPage = () => {
   const { t } = useTranslation()
-  const items = useCatalogStore(state => state.items)
-  const loading = useCatalogStore(state => state.loading)
-  const version = useCatalogStore(state => state.version)
-  const itemTree = useCatalogStore(state => state.itemTree)
+  const { data, loading, version, error, reload } = useCatalogResource('items')
+  const { items, itemTree } = data ?? {}
   const { section } = useParams()
   const router = useRouter()
   const [searchParams, setSearchParams] = useCatalogSearchParams()
@@ -153,7 +151,7 @@ export const ItemsPage = () => {
     }
   }
 
-  if (loading)
+  if (loading && !data)
     return (
       <div
         role="status"
@@ -163,6 +161,17 @@ export const ItemsPage = () => {
         <span>{t('catalog_loading', { defaultValue: 'LOADING DATA...' })}</span>
       </div>
     )
+
+  if (error && !data) {
+    return (
+      <div className="flex min-h-svh flex-col items-center justify-center gap-4 bg-[#040404] text-[#f0e6d2]">
+        <p role="alert">{t('catalog_unavailable')}</p>
+        <button type="button" onClick={reload} className="underline focus-visible:outline">
+          {t('catalog_retry')}
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div

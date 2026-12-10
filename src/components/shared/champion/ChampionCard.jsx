@@ -27,6 +27,8 @@ export const ChampionCard = ({ champion }) => {
         <img
           src={cardImageUrl}
           alt={champion.name}
+          loading="lazy"
+          decoding="async"
           className="champion-img"
           style={{
             width: '100%',
@@ -75,22 +77,6 @@ export const ChampionCard = ({ champion }) => {
         </div>
       </div>
 
-      {/* Stiluri injectate pentru design-ul LoL */}
-      <style>{`
-                    .champion-card-wrapper { /* Dimensiune optimizată pentru grid */
-                        border: 1px solid #1e2328;
-                    }
-
-                    .champion-card-wrapper:hover {
-                        transform: translateY(-10px);
-                        border-color: #c8a84b;
-                        box-shadow: 0 10px 30px rgba(200, 168, 75, 0.2);
-                    }
-
-                    .champion-card-wrapper:hover .champion-img {
-                        transform: scale(1.05);
-                    }
-                `}</style>
     </Link>
   )
 }

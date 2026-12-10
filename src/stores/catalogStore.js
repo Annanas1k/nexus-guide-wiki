@@ -1,78 +1,89 @@
 'use client'
 
 import { create } from 'zustand'
-import { fetchChampions, fetchItems, fetchItemsTree, fetchRunes, getLatestVersion, toRiotLocale } from '../services/api'
+import { fetchChampions, fetchItemCatalog, fetchRunes, fetchSummonerSpells, getLatestVersion } from '../services/api'
 
-const emptyCatalog = { champions: [], items: {}, itemTree: [], runes: [], version: null }
+const maxAge = 60 * 60 * 1000
+const loaders = {
+  champions: async (version, locale, options) => Object.values(await fetchChampions(version, locale, options)),
+  items: fetchItemCatalog,
+  runes: fetchRunes,
+  spells: fetchSummonerSpells,
+}
 
-function readCache(locale, version) {
+function requestOptions() {
+  return { signal: AbortSignal.timeout(6000) }
+}
+
+let versionRequest
+let versionExpiresAt = 0
+
+function getCatalogVersion() {
+  if (versionRequest && Date.now() < versionExpiresAt) return versionRequest
+
+  versionExpiresAt = Date.now() + maxAge
+  versionRequest = getLatestVersion(requestOptions()).then((version) => {
+    if (!version) throw new Error('Data Dragon did not return a catalog version')
+    return version
+  }).catch((error) => {
+    versionRequest = undefined
+    throw error
+  })
+  return versionRequest
+}
+
+function readCache(key, resource, locale) {
   try {
-    const cached = JSON.parse(localStorage.getItem(`riot_catalog_${locale}`))
-    if (cached?.version === version) return cached
+    const cached = JSON.parse(localStorage.getItem(key))
+    if (cached?.version && cached.data) return cached
 
-    if (localStorage.getItem('riot_version') !== version) return null
-    const champions = JSON.parse(localStorage.getItem(`champions_data_${locale}`))
-    const items = JSON.parse(localStorage.getItem(`items_data_${locale}`))
-    const itemTree = JSON.parse(localStorage.getItem(`items_tree_data_${locale}`))
-    const runes = JSON.parse(localStorage.getItem(`runes_data_${locale}`))
-
-    return Array.isArray(champions) && items && Array.isArray(itemTree) && Array.isArray(runes)
-      ? { champions, items, itemTree, runes, version }
-      : null
+    const previous = JSON.parse(localStorage.getItem(`riot_catalog_${locale}`))
+    const data = resource === 'items' && previous?.items && Array.isArray(previous.itemTree)
+      ? { items: previous.items, itemTree: previous.itemTree }
+      : previous?.[resource]
+    return previous?.version && data ? { version: previous.version, data } : undefined
   } catch {
-    return null
+    return undefined
   }
 }
 
-function writeCache(locale, catalog) {
+function writeCache(key, catalog) {
   try {
-    localStorage.setItem(`riot_catalog_${locale}`, JSON.stringify(catalog))
+    localStorage.setItem(key, JSON.stringify(catalog))
   } catch {
-    // The fetched catalog remains available when browser storage is full or disabled.
+    // The in-memory catalog remains usable when browser storage is unavailable.
   }
 }
 
-export const useCatalogStore = create((set) => {
-  let activeRequest = null
+export const useCatalogStore = create((set, get) => {
+  function update(key, entry) {
+    set((state) => ({ entries: { ...state.entries, [key]: entry } }))
+  }
 
   return {
-    ...emptyCatalog,
-    loading: true,
+    entries: {},
 
-    async loadCatalog(locale) {
-      const riotLocale = toRiotLocale(locale)
-      if (activeRequest?.locale === riotLocale) return
+    async load(resource, locale) {
+      const key = `riot_catalog_${locale}_${resource}`
+      const existing = get().entries[key]
+      if (existing?.loading || existing?.expiresAt > Date.now()) return
 
-      const request = { locale: riotLocale }
-      activeRequest = request
-      set({ loading: true })
+      const cached = existing?.data ? existing : readCache(key, resource, locale)
+      if (cached?.expiresAt > Date.now()) {
+        update(key, cached)
+        return
+      }
 
+      update(key, { ...cached, loading: true, error: false })
       try {
-        const version = await getLatestVersion()
-        if (activeRequest !== request) return
-        if (!version) throw new Error('Data Dragon did not return a catalog version')
-
-        let catalog = readCache(riotLocale, version)
-        if (!catalog) {
-          const [champions, items, itemTree, runes] = await Promise.all([
-            fetchChampions(version, riotLocale),
-            fetchItems(version, riotLocale),
-            fetchItemsTree(version, riotLocale),
-            fetchRunes(version, riotLocale),
-          ])
-
-          if (activeRequest !== request) return
-          catalog = { champions: Object.values(champions), items, itemTree, runes, version }
-        }
-
-        writeCache(riotLocale, catalog)
-        set({ ...catalog, loading: false })
+        const version = await getCatalogVersion()
+        const data = cached?.version === version ? cached.data : await loaders[resource](version, locale, requestOptions())
+        const entry = { version, data, expiresAt: Date.now() + maxAge }
+        update(key, entry)
+        writeCache(key, entry)
       } catch (error) {
-        if (activeRequest !== request) return
-        console.error('Failed to load the catalog:', error)
-        set({ ...emptyCatalog, loading: false })
-      } finally {
-        if (activeRequest === request) activeRequest = null
+        console.error(`Failed to load the ${resource} catalog:`, error)
+        update(key, { ...cached, loading: false, error: true })
       }
     },
   }

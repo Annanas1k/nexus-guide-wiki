@@ -17,5 +17,6 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { paths, path, rune } = await resolveRoute(params)
-  return <RunePathPage initialPaths={paths} pathId={path.id} runeId={rune?.id} />
+  const pathLinks = paths.map(({ id, key, name, icon }) => ({ id, key, name, icon }))
+  return <RunePathPage path={path} pathLinks={pathLinks} runeId={rune?.id} />
 }

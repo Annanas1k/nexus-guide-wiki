@@ -219,3 +219,39 @@ html {
 [data-legal-dialog] .legal-dialog-body h3 {
   color: #e2c478;
 }
+
+
+.champion-card-wrapper { /* Dimensiune optimizată pentru grid */
+    border: 1px solid #1e2328;
+}
+
+.champion-card-wrapper:hover {
+    transform: translateY(-10px);
+    border-color: #c8a84b;
+    box-shadow: 0 10px 30px rgba(200, 168, 75, 0.2);
+}
+
+.champion-card-wrapper:hover .champion-img {
+    transform: scale(1.05);
+}
+
+.lol-list-item {
+  background: rgba(30, 35, 40, 0.5);
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+}
+
+.lol-list-item:hover {
+  background: rgba(200, 168, 75, 0.05);
+  border-color: rgba(200, 168, 75, 0.2);
+  border-left: 3px solid #c8a84b;
+  transform: translateX(5px);
+}
+
+.champion-icon {
+  filter: brightness(0.8);
+}
+
+.lol-list-item:hover .champion-icon {
+  filter: brightness(1.1);
+}

@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 export const metadata = {
   metadataBase: siteOrigin ? new URL(siteOrigin) : undefined,
   title: { default: siteName, template: `%s | ${siteName}` },
-  icons: { icon: '/icon.png' },
+  icons: { icon: { url: '/site-icon.png', sizes: '64x64', type: 'image/png' } },
   verification: { google: env.GOOGLE_SITE_VERIFICATION },
 }
 

@@ -7,7 +7,6 @@ import { Header } from '@/components/shared/Layout/Header'
 import { QuickActions } from '@/components/shared/Layout/QuickActions'
 import { createCatalogI18n } from '../i18n'
 import { languagePreferenceKey, useLanguageStore } from '../stores/languageStore'
-import { useCatalogStore } from '../stores/catalogStore'
 import { Analytics } from "@vercel/analytics/next"
 
 export default function CatalogShell({ children }) {
@@ -33,7 +32,6 @@ export default function CatalogShell({ children }) {
     if (!hydrated) return
     document.documentElement.lang = locale
     if (i18n.language !== locale) void i18n.changeLanguage(locale)
-    void useCatalogStore.getState().loadCatalog(locale)
   }, [hydrated, i18n, locale])
 
   return (

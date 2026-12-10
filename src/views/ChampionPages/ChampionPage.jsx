@@ -3,7 +3,7 @@
 import { Input } from '@/components/ui/input'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useMemo } from 'react'
-import { useCatalogStore } from '@/stores/catalogStore'
+import { useCatalogResource } from '@/hooks/useCatalogResource'
 import { ChampionCard } from '@/components/shared/champion/ChampionCard'
 import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'
 import { useStoredPreference } from '../../hooks/useStoredPreference'
@@ -14,10 +14,9 @@ import { FaThLarge, FaList } from 'react-icons/fa'
 
 export const ChampionPage = ({ initialChampions, initialVersion }) => {
   const { t } = useTranslation()
-  const localizedChampions = useCatalogStore(state => state.champions)
-  const localizedVersion = useCatalogStore(state => state.version)
-  const champions = localizedChampions.length ? localizedChampions : initialChampions
-  const version = localizedChampions.length ? localizedVersion : initialVersion
+  const { data: localizedChampions, version: localizedVersion } = useCatalogResource('champions', { localizedOnly: true })
+  const champions = localizedChampions ?? initialChampions
+  const version = localizedVersion ?? initialVersion
   const [searchParams, setSearchParams] = useCatalogSearchParams()
 
   const [viewMode, setViewMode] = useStoredPreference('viewMode', 'grid')

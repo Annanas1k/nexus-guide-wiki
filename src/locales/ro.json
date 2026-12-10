@@ -1,4 +1,6 @@
 {
+  "catalog_unavailable": "Catalogul nu a putut fi încărcat.",
+  "catalog_retry": "Încearcă din nou",
   "quick_actions_label": "Acțiuni rapide",
   "quick_actions_language": "Alege limba",
   "quick_actions_theme": "Schimbă tema",
