@@ -1,45 +1,40 @@
 'use client'
 
-import { useParams } from "next/navigation"
-import { useCatalogStore } from '@/stores/catalogStore'
-import { useEffect, useState } from "react"
-import { fetchChampionDetails, toRiotLocale } from "../../services/api"
-import { ChampionSections } from './ChampionSections'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LoadingSpinner } from "../NotFound/LoadingSpinner"
+import { useCatalogStore } from '@/stores/catalogStore'
+import { defaultLocale } from '@/i18n'
+import { fetchChampionDetails, toRiotLocale } from '@/services/api'
+import { ChampionSections } from './ChampionSections'
 
-export const ChampionDetails =() =>{
+export function ChampionDetails({ initialChampion, initialVersion }) {
+  const { i18n } = useTranslation()
+  const version = useCatalogStore(state => state.version) ?? initialVersion
+  const riotLocale = toRiotLocale(i18n.language)
+  const championId = initialChampion.id
+  const [result, setResult] = useState(null)
 
-    const  {championId} = useParams()
-    const version = useCatalogStore(state => state.version)
-    const loading = useCatalogStore(state => state.loading)
-    const { i18n, t } = useTranslation()
-    const riotLocale = toRiotLocale(i18n.language)
-    const [result, setResult] = useState(null)
+  useEffect(() => {
+    if (version === initialVersion && riotLocale === toRiotLocale(defaultLocale)) return
 
+    const controller = new AbortController()
+    fetchChampionDetails(version, championId, riotLocale, { signal: controller.signal })
+      .then((champion) => {
+        if (champion && !controller.signal.aborted) setResult({ champion, version, riotLocale })
+      })
+      .catch(() => {
+        // Keep the server-rendered details when the translation cannot be loaded.
+      })
 
-    useEffect(() => {
-        if (loading || !version) return
-        let active = true
+    return () => controller.abort()
+  }, [championId, initialVersion, version, riotLocale])
 
-        fetchChampionDetails(version, championId, riotLocale).then(
-            (details) => {
-                if (active) setResult({ champion: details, championId, version, riotLocale })
-            },
-            () => {
-                if (active) setResult({ champion: null, championId, version, riotLocale })
-            }
-        )
+  const localized = result?.version === version && result.riotLocale === riotLocale ? result : null
 
-        return () => { active = false }
-    }, [championId, version, riotLocale, loading])
-
-    if (loading || (version && (result?.championId !== championId ||
-        result.version !== version || result.riotLocale !== riotLocale))) {
-        return <LoadingSpinner />
-    }
-    const champion = result?.champion
-    if (!champion) return <p className="pt-[var(--header-height)]">{t('champ_404')}</p>
-
-    return <ChampionSections key={champion.id} champion={champion} version={version} />
+  return (
+    <ChampionSections
+      champion={localized?.champion ?? initialChampion}
+      version={localized?.version ?? initialVersion}
+    />
+  )
 }

@@ -1,13 +1,12 @@
 'use client'
 
-import { useState } from 'react'
-import { useParams, usePathname, useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { motion as Motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { cn } from '@/lib/utils'
 import { RuneNode } from '@/components/shared/rune/RuneNode'
-import { getRunePathSlug, getRuneSlug, readRuneSlug, toRuneSlug } from './runeRoutes'
+import { getRunePathSlug, getRuneSlug } from './runeRoutes'
 
 const DDRAGON = 'https://ddragon.leagueoflegends.com/cdn/img/'
 const ENTRANCE_EASE = [0.22, 1, 0.36, 1]
@@ -157,50 +156,24 @@ const RuneInfo = ({ rune, path, slotLabel, reduceMotion }) => {
 /* ------------------------------------------------------------------ */
 /*  Pagina                                                             */
 /* ------------------------------------------------------------------ */
-export const RunePathPage = () => {
-  const { pathId } = useParams()
-  const [, , runeName] = usePathname().split('/').filter(Boolean)
-  const router = useRouter()
+export const RunePathPage = ({ initialPaths, pathId, runeId }) => {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
-  const allPaths = useCatalogStore(state => state.runes)
-  const loading = useCatalogStore(state => state.loading)
-  const [picked, setPicked] = useState(null)
-
-  const pathSlug = readRuneSlug(pathId)
-  const runeSlug = readRuneSlug(runeName)
-  const path = allPaths.find((p) =>
-    getRunePathSlug(p) === pathSlug || String(p.id) === pathSlug || toRuneSlug(p.name) === pathSlug,
+  const localizedPaths = useCatalogStore(state => state.runes)
+  const localizedById = new Map(localizedPaths.map((entry) => [entry.id, entry]))
+  const allPaths = initialPaths.map((entry) => localizedById.get(entry.id) ?? entry)
+  const initialPath = initialPaths.find((entry) => entry.id === pathId)
+  const path = allPaths.find((entry) => entry.id === pathId)
+  const initialRunes = new Map(
+    initialPath.slots.flatMap((slot) => slot.runes).map((rune) => [rune.id, rune]),
   )
+  const runePathUrl = `/runes/${getRunePathSlug(initialPath)}`
+  const activeRune = path.slots.flatMap((slot) => slot.runes).find((rune) => rune.id === runeId)
+    ?? initialRunes.get(runeId)
+    ?? path.slots[0]?.runes?.[0]
 
-  if (loading || !path) {
-    return (
-      <div className="flex h-screen flex-col items-center justify-center gap-3.5 bg-[#05070a] font-[Syne,sans-serif] text-[11px] tracking-[0.2em] text-[#c8a84b]/50">
-        {loading && (
-          <div className="h-px w-40 bg-[#c8a84b] motion-safe:animate-pulse" aria-hidden="true" />
-        )}
-        <span>
-          {loading
-            ? t('catalog_loading', { defaultValue: 'LOADING...' })
-            : t('rune_path_not_found', { defaultValue: 'Path not found' })}
-        </span>
-      </div>
-    )
-  }
-
-  const allRunes = path.slots.flatMap((slot) => slot.runes)
-  const fromUrl = allRunes.find((rune) => getRuneSlug(rune) === runeSlug) ?? null
-  const fromClick = picked?.pathId === path.id ? allRunes.find((r) => r.id === picked.runeId) ?? null : null
-  // daca nu e aleasa nimic, aratam prima keystone ca sa nu fie panoul gol
-  const activeRune = fromClick ?? fromUrl ?? path.slots[0]?.runes?.[0] ?? null
-
-  const activeSlotIdx = path.slots.findIndex((slot) => slot.runes.some((r) => r.id === activeRune?.id))
+  const activeSlotIdx = path.slots.findIndex((slot) => slot.runes.some((rune) => rune.id === activeRune?.id))
   const slotLabel = activeSlotIdx <= 0 ? 'Keystone' : `Slot ${activeSlotIdx}`
-
-  const handleSelectRune = (rune) => {
-    setPicked({ pathId: path.id, runeId: rune.id })
-    window.history.replaceState(null, '', `/runes/${getRunePathSlug(path)}/${getRuneSlug(rune)}`)
-  }
 
   const art = PATH_ART[path.id]
   const lastSlot = path.slots.length - 1
@@ -233,13 +206,12 @@ export const RunePathPage = () => {
       <div className="mx-auto grid w-full flex-1 grid-cols-1 content-center justify-items-center gap-8 px-4 pb-8 pt-[calc(var(--header-height)+16px)] sm:px-6 lg:grid-cols-[minmax(0,450px)_minmax(0,450px)] lg:justify-start lg:justify-items-start lg:gap-8 lg:pl-[200px]">
         {/* ===== Antet + sina ===== */}
         <div className="flex w-full max-w-[490px] lg:max-w-none flex-col">
-          <button
-            type="button"
+          <Link
+            href="/runes"
             className="mb-5 w-fit cursor-pointer text-[12px] text-[#c8bea5]/55 transition-colors hover:text-(--rune-accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--rune-accent)"
-            onClick={() => router.push('/runes')}
           >
             ← {t('rune_paths', { defaultValue: 'Rune Paths' })}
-          </button>
+          </Link>
 
           {/* Cercul caii + selector de cai */}
           <div className="flex items-center gap-5">
@@ -249,15 +221,15 @@ export const RunePathPage = () => {
             </div>
 
             <div className="min-w-0">
-              <div className="mb-1.5 text-[18px] font-bold text-(--rune-accent)">{path.name}</div>
+              <h1 className="mb-1.5 text-[18px] font-bold text-(--rune-accent)">{path.name}</h1>
               <nav aria-label={t('rune_paths', { defaultValue: 'Rune Paths' })} className="flex items-center gap-1.5">
                 {allPaths.map((entry) => {
                   const active = entry.id === path.id
 
                   return (
-                    <button
+                    <Link
                       key={entry.id}
-                      type="button"
+                      href={`/runes/${getRunePathSlug(entry)}`}
                       title={entry.name}
                       aria-label={entry.name}
                       aria-current={active ? 'page' : undefined}
@@ -268,7 +240,6 @@ export const RunePathPage = () => {
                           ? 'border-(--rune-accent)/80 shadow-[0_0_12px_var(--rune-glow)]'
                           : 'border-transparent hover:border-white/20 motion-safe:hover:-translate-y-0.5',
                       )}
-                      onClick={() => router.push(`/runes/${getRunePathSlug(entry)}`)}
                     >
                       <img
                         className={cn(
@@ -278,7 +249,7 @@ export const RunePathPage = () => {
                         src={`${DDRAGON}${entry.icon}`}
                         alt=""
                       />
-                    </button>
+                    </Link>
                   )
                 })}
               </nav>
@@ -350,7 +321,7 @@ export const RunePathPage = () => {
                             rune={rune}
                             isKeystone={isFirst}
                             isSelected={selected}
-                            onClick={handleSelectRune}
+                            href={`${runePathUrl}/${getRuneSlug(initialRunes.get(rune.id) ?? rune)}`}
                           />
                         </div>
                       )

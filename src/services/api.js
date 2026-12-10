@@ -13,20 +13,24 @@ export function toRiotLocale(locale) {
 
 const BASE_URL = "https://ddragon.leagueoflegends.com/cdn"
 
-export const getLatestVersion = async () =>{
-    const res = await fetch("https://ddragon.leagueoflegends.com/api/versions.json")
-    const verions = await res.json()
-    return verions[0] 
+export const getLatestVersion = async (options) =>{
+    const res = await fetch("https://ddragon.leagueoflegends.com/api/versions.json", options)
+    if (!res.ok) throw new Error(`Data Dragon versions request failed (${res.status})`)
+    const versions = await res.json()
+    return versions[0]
 }
 
-export const fetchChampions = async (version, locale) =>{
-    const res = await fetch(`${BASE_URL}/${version}/data/${locale}/champion.json`)
+export const fetchChampions = async (version, locale, options) =>{
+    const res = await fetch(`${BASE_URL}/${version}/data/${locale}/champion.json`, options)
+    if (!res.ok) throw new Error(`Data Dragon champions request failed (${res.status})`)
     const data = await res.json()
     return data.data
 }
 
-export const fetchChampionDetails = async (version, id, locale) =>{
-    const res = await fetch(`${BASE_URL}/${version}/data/${locale}/champion/${id}.json`)
+export const fetchChampionDetails = async (version, id, locale, options) =>{
+    const res = await fetch(`${BASE_URL}/${version}/data/${locale}/champion/${encodeURIComponent(id)}.json`, options)
+    if (res.status === 404) return null
+    if (!res.ok) throw new Error(`Data Dragon champion request failed (${res.status})`)
     const data = await  res.json()
     return data.data[id]
 }
@@ -45,8 +49,9 @@ export const fetchItemsTree = async (version, locale) => {
 }
 
 
-export const fetchRunes = async (version, locale) => {
-  const res = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/${locale}/runesReforged.json`)
+export const fetchRunes = async (version, locale, options) => {
+  const res = await fetch(`${BASE_URL}/${version}/data/${locale}/runesReforged.json`, options)
+  if (!res.ok) throw new Error(`Data Dragon runes request failed (${res.status})`)
   const data = await res.json()
   return data
 }

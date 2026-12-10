@@ -1,14 +1,13 @@
 import { Badge } from '@/components/ui/badge'
 import React from 'react'
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { getChampImage } from '@/utils/helpers'
 
 export const ChampionListItem = React.memo(({ champion, version }) => {
-  const router = useRouter()
   const iconUrl = getChampImage(version, champion.id)
 
   return (
-    <div
+    <Link href={`/champions/${champion.id}`} prefetch={false}
       className="lol-list-item"
       style={{
         display: 'flex',
@@ -19,7 +18,6 @@ export const ChampionListItem = React.memo(({ champion, version }) => {
         gap: '20px',
         transition: 'all 0.2s ease',
       }}
-      onClick={() => router.push(`/champions/${champion.id}`)}
     >
       {/* Container Imagine cu Border Hextech */}
       <div
@@ -112,6 +110,6 @@ export const ChampionListItem = React.memo(({ champion, version }) => {
           filter: brightness(1.1);
         }
       `}</style>
-    </div>
+    </Link>
   )
 })

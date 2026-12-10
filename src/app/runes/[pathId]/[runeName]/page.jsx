@@ -1,1 +1,1 @@
-export { RunePathPage as default } from '../../../../views/RunesPage/RunesPathPage'
+export { default, generateMetadata } from '../page'

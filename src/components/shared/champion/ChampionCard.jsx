@@ -1,14 +1,14 @@
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { getChampLoading } from '@/utils/helpers'
 
 export const ChampionCard = ({ champion }) => {
-  const router = useRouter()
   const cardImageUrl = getChampLoading(champion.id)
 
   return (
-    <div
+    <Link href={`/champions/${champion.id}`} prefetch={false}
       className="champion-card-wrapper"
       style={{
+        display: 'block',
         position: 'relative',
         width: '100%',
         maxWidth: '240px',
@@ -18,7 +18,6 @@ export const ChampionCard = ({ champion }) => {
         transition: 'all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
         overflow: 'hidden',
       }}
-      onClick={() => router.push(`/champions/${champion.id}`)}
     >
       {/* Imaginea Champion-ului cu gradient de umbră */}
       <div
@@ -92,6 +91,6 @@ export const ChampionCard = ({ champion }) => {
                         transform: scale(1.05);
                     }
                 `}</style>
-    </div>
+    </Link>
   )
 }

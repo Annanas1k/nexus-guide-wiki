@@ -1,11 +1,10 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { motion as Motion, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { useTranslation } from 'react-i18next'
-import { LoadingSpinner } from '../NotFound/LoadingSpinner'
 import { getRunePathSlug } from './runeRoutes'
 
 const PATH_SUBTITLES = {
@@ -35,14 +34,13 @@ const PATH_ART = {
 const ENTRANCE_EASE = [0.22, 1, 0.36, 1]
 const DDRAGON = 'https://ddragon.leagueoflegends.com/cdn/img/'
 
-export const RunesPage = () => {
-  const paths = useCatalogStore(state => state.runes)
-  const loading = useCatalogStore(state => state.loading)
-  const router = useRouter()
+const MotionLink = Motion.create(Link)
+
+export const RunesPage = ({ initialPaths }) => {
+  const localizedPaths = useCatalogStore(state => state.runes)
+  const paths = localizedPaths.length ? localizedPaths : initialPaths
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
-
-  if (loading) return <LoadingSpinner />
 
   return (
     <div className="flex h-dvh flex-col bg-[#05070a] font-[Syne,Rajdhani,sans-serif]">
@@ -50,7 +48,7 @@ export const RunesPage = () => {
         className={cn(
           'flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#010a13] md:flex-row',
           // cand treci peste un panou, ceilalti se estompeaza usor
-          '[&:hover>button:not(:hover)]:brightness-80 [&:hover>button:not(:hover)]:saturate-75',
+          '[&:hover>a:not(:hover)]:brightness-80 [&:hover>a:not(:hover)]:saturate-75',
         )}
       >
         {paths.map((path, index) => {
@@ -58,9 +56,9 @@ export const RunesPage = () => {
           const art = PATH_ART[path.id]
 
           return (
-            <Motion.button
+            <MotionLink
               key={path.id}
-              type="button"
+              href={`/runes/${getRunePathSlug(path)}`}
               aria-label={path.name}
               className={cn(
                 'group relative isolate min-h-0 min-w-0 flex-1 cursor-pointer overflow-hidden max-md:first:basis-[var(--header-height)]',
@@ -77,7 +75,6 @@ export const RunesPage = () => {
               initial={reduceMotion ? false : { clipPath: 'inset(22% 0% 0% 0%)', opacity: 0 }}
               animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
               transition={{ delay: index * 0.12, duration: 1.35, ease: ENTRANCE_EASE }}
-              onClick={() => router.push(`/runes/${getRunePathSlug(path)}`)}
             >
               {/* Fundal: artwork daca exista, altfel gradient in culoarea path-ului */}
               {art ? (
@@ -151,7 +148,7 @@ export const RunesPage = () => {
                   ))}
                 </span>
               </span>
-            </Motion.button>
+            </MotionLink>
           )
         })}
       </div>

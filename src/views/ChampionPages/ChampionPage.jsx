@@ -5,7 +5,6 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useMemo } from 'react'
 import { useCatalogStore } from '@/stores/catalogStore'
 import { ChampionCard } from '@/components/shared/champion/ChampionCard'
-import { ChampionSkeleton } from '../../components/shared/skeletons/ChampionSkeleton'
 import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'
 import { useStoredPreference } from '../../hooks/useStoredPreference'
 import roles from '../../data/roles.json'
@@ -13,11 +12,12 @@ import { ChampionListItem } from '@/components/shared/champion/ChampionListItem'
 import { useTranslation } from 'react-i18next'
 import { FaThLarge, FaList } from 'react-icons/fa'
 
-export const ChampionPage = () => {
+export const ChampionPage = ({ initialChampions, initialVersion }) => {
   const { t } = useTranslation()
-  const champions = useCatalogStore(state => state.champions)
-  const loading = useCatalogStore(state => state.loading)
-  const version = useCatalogStore(state => state.version)
+  const localizedChampions = useCatalogStore(state => state.champions)
+  const localizedVersion = useCatalogStore(state => state.version)
+  const champions = localizedChampions.length ? localizedChampions : initialChampions
+  const version = localizedChampions.length ? localizedVersion : initialVersion
   const [searchParams, setSearchParams] = useCatalogSearchParams()
 
   const [viewMode, setViewMode] = useStoredPreference('viewMode', 'grid')
@@ -185,11 +185,7 @@ export const ChampionPage = () => {
               : 'list-view-container'
           }
         >
-          {loading
-            ? Array(15)
-                .fill(0)
-                .map((_, i) => <ChampionSkeleton key={i} />)
-            : renderedChampions}
+          {renderedChampions}
         </div>
       </main>
 
