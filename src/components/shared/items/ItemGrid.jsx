@@ -1,4 +1,7 @@
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { XIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useState, useRef, useEffect } from 'react'
 
 // ── Recursiv: construieste tree-ul de componente ──────────────────────────
@@ -160,6 +163,7 @@ const getDepth = (node) => {
 // ── Popover ───────────────────────────────────────────────────────────────
 const ItemPopover = ({ item, version, anchorRef, onClose, allItemsMap }) => {
   const popRef = useRef(null)
+  const { t } = useTranslation()
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -236,6 +240,10 @@ const ItemPopover = ({ item, version, anchorRef, onClose, allItemsMap }) => {
           font-size: 11px; margin-left: 3px;
         }
       `}</style>
+
+      <Button type="button" variant="ghost" size="icon" className="mobile-item-close hidden" onClick={onClose} aria-label={t('item_close')}>
+        <XIcon />
+      </Button>
 
       <div
         className="pop-header"

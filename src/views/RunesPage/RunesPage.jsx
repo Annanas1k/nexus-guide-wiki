@@ -43,10 +43,10 @@ export const RunesPage = ({ initialPaths }) => {
   const reduceMotion = useReducedMotion()
 
   return (
-    <div className="flex h-dvh flex-col bg-[#05070a] font-[Syne,Rajdhani,sans-serif]">
+    <div className="rune-directory flex h-dvh flex-col bg-[#05070a] font-[Syne,Rajdhani,sans-serif]">
       <div
         className={cn(
-          'flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#010a13] md:flex-row',
+          'rune-directory-list flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#010a13] md:flex-row',
           // cand treci peste un panou, ceilalti se estompeaza usor
           '[&:hover>a:not(:hover)]:brightness-80 [&:hover>a:not(:hover)]:saturate-75',
         )}
@@ -61,7 +61,7 @@ export const RunesPage = ({ initialPaths }) => {
               href={`/runes/${getRunePathSlug(path)}`}
               aria-label={path.name}
               className={cn(
-                'group relative isolate min-h-0 min-w-0 flex-1 cursor-pointer overflow-hidden max-md:first:basis-[var(--header-height)]',
+                'rune-directory-card group relative isolate min-h-0 min-w-0 flex-1 cursor-pointer overflow-hidden max-md:first:basis-[var(--header-height)]',
                 'border border-[#c8a84b]/15 bg-[#06090e] text-left',
                 // hover: panoul se largeste (accordion) si primeste un chenar auriu/colorat
                 'transition-[flex-grow,filter,border-color,box-shadow] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -111,7 +111,7 @@ export const RunesPage = ({ initialPaths }) => {
               {/* Text + iconite keystone */}
               <span
                 className={cn(
-                  'absolute right-2 bottom-1.5 left-1/3 flex flex-col items-center border border-[#c8a84b]/40 px-2 py-1.5 text-center md:inset-x-2 md:bottom-3 md:px-3 md:py-4 lg:inset-x-4 lg:bottom-5',
+                  'rune-directory-label absolute right-2 bottom-1.5 left-1/3 flex flex-col items-center border border-[#c8a84b]/40 px-2 py-1.5 text-center md:inset-x-2 md:bottom-3 md:px-3 md:py-4 lg:inset-x-4 lg:bottom-5',
                   'bg-linear-to-t from-[#010a13]/65 to-[#162330]/20 shadow-[0_4px_16px_#0005] backdrop-blur-[2px]',
                   'before:absolute before:inset-x-1/4 before:-top-px before:h-px before:bg-linear-to-r before:from-transparent before:via-[#e2c47b] before:to-transparent',
                   '[text-shadow:0_1px_4px_#010a13,0_0_8px_#010a13]',

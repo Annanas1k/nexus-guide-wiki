@@ -153,7 +153,7 @@ export const ChampionPage = ({ initialChampions, initialVersion }) => {
               if (role) updateFilter('role', role)
             }}
             aria-label={t('role_stats')}
-            className="mx-auto w-full flex-wrap justify-center gap-[15px]"
+            className="champion-role-filters mx-auto w-full flex-wrap justify-center gap-[15px]"
           >
             <ToggleGroupItem
               value="All"
@@ -176,17 +176,17 @@ export const ChampionPage = ({ initialChampions, initialVersion }) => {
       </header>
 
       {/* Content Grid */}
-      <main className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] py-12">
+      <div className="champion-catalog mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px] py-12">
         <div
           className={
             viewMode === 'grid'
-              ? 'grid grid-cols-2 gap-6 min-[768px]:grid-cols-3 min-[992px]:grid-cols-4 min-[1200px]:grid-cols-5'
+              ? 'champion-grid grid grid-cols-2 gap-6 min-[768px]:grid-cols-3 min-[992px]:grid-cols-4 min-[1200px]:grid-cols-5'
               : 'list-view-container'
           }
         >
           {renderedChampions}
         </div>
-      </main>
+      </div>
 
       <style>{`
                 .lol-search-input {

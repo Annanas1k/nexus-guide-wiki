@@ -61,6 +61,14 @@ export const Footer = () => {
 
           {/* Legal Links */}
           <div className="flex justify-center flex-wrap gap-6 pt-4 border-t border-gold-transparent">
+            <a
+              href="https://github.com/Annanas1k/react-LoL-wiki"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mobile-footer-github legal-link hidden"
+            >
+              GitHub
+            </a>
             {legalDocuments.map(({ key, title, sections }) => (
               <Dialog key={key}>
                 <DialogTrigger asChild>

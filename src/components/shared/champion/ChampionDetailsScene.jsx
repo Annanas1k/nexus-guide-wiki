@@ -1,12 +1,15 @@
 'use client'
 
-import { motion as Motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { useRef } from 'react'
+import { motion as Motion, useInView, useMotionValue, useSpring, useTransform } from 'motion/react'
 import { getChampSplash } from '@/utils/helpers'
 import { ChampionDetailsInfo } from './ChampionDetailsInfo'
 import { ChampionDetailsAbility } from './ChampionDetailAbitily'
 
-export function ChampionDetailsScene({ champion, version, section, active, progress, reduce, transition, onDetails }) {
+export function ChampionDetailsScene({ champion, version, section, active, progress, reduce, compact, transition, onDetails }) {
   const abilitiesVisible = section === 'abilities'
+  const abilitiesRef = useRef(null)
+  const abilitiesInView = useInView(abilitiesRef, { amount: 0.35 })
   const smooth = useSpring(progress, { stiffness: 64, damping: 22, mass: 1 })
   const still = useMotionValue(1)
   const animation = reduce ? still : smooth
@@ -16,8 +19,8 @@ export function ChampionDetailsScene({ champion, version, section, active, progr
   const sideShade = useTransform(animation, [0.08, 0.35], [0, 1])
 
   return (
-    <div className="relative isolate h-svh overflow-hidden bg-[#010a13]">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div className="champion-scene relative isolate h-svh overflow-hidden bg-[#010a13]">
+      <div aria-hidden="true" className="champion-scene-art pointer-events-none absolute inset-0 overflow-hidden">
         <Motion.img
           src={getChampSplash(champion.id)}
           alt=""
@@ -38,8 +41,8 @@ export function ChampionDetailsScene({ champion, version, section, active, progr
       </div>
 
       <Motion.div
-        inert={abilitiesVisible || !active}
-        className="absolute inset-0 overflow-y-auto"
+        inert={!compact && (abilitiesVisible || !active)}
+        className="champion-scene-section absolute inset-0 overflow-y-auto"
         initial={false}
         animate={{ opacity: abilitiesVisible ? 0 : 1 }}
         transition={transition}
@@ -53,8 +56,9 @@ export function ChampionDetailsScene({ champion, version, section, active, progr
       </Motion.div>
 
       <Motion.div
-        inert={!abilitiesVisible || !active}
-        className="absolute inset-0 overflow-y-auto"
+        ref={abilitiesRef}
+        inert={!compact && (!abilitiesVisible || !active)}
+        className="champion-scene-section absolute inset-0 overflow-y-auto"
         initial={false}
         animate={{ opacity: abilitiesVisible ? 1 : 0 }}
         transition={transition}
@@ -62,7 +66,7 @@ export function ChampionDetailsScene({ champion, version, section, active, progr
         <ChampionDetailsAbility
           champion={champion}
           version={version}
-          active={active && abilitiesVisible}
+          active={compact ? abilitiesInView : active && abilitiesVisible}
           transition={transition}
         />
       </Motion.div>

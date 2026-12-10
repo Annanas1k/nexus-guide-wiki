@@ -255,3 +255,597 @@ html {
 .lol-list-item:hover .champion-icon {
   filter: brightness(1.1);
 }
+
+@media (width < 768px), (width < 992px) and (hover: none) and (orientation: landscape) {
+  .site-header {
+    background: #010a13;
+  }
+
+  .site-header > div {
+    gap: 0.5rem;
+    padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .site-brand > span {
+    font-size: 1rem !important;
+    letter-spacing: 2px !important;
+  }
+
+  .site-menu-trigger,
+  .quick-actions > button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .quick-actions {
+    top: calc((var(--header-height) - 44px) / 2);
+    right: calc(max(0.75rem, env(safe-area-inset-right)) + 48px) !important;
+    bottom: auto !important;
+  }
+
+  .quick-action-theme,
+  .quick-action-github {
+    display: none;
+  }
+
+  .footer-lol .legal-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-lol .footer-legal-text {
+    color: #a09b8c !important;
+    font-size: 0.75rem !important;
+  }
+
+  .home-hero-title {
+    font-size: clamp(1.75rem, 7.2vw, 2.75rem);
+    overflow-wrap: anywhere;
+  }
+
+  .home-hero-description {
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .home-hero,
+  .home-hero-content {
+    min-height: min(100svh, 42rem);
+  }
+
+  .home-hero-scrim {
+    height: 100%;
+    background: linear-gradient(to top, #010a13 1%, #010a13bb 37%, #010a1366 75%, transparent);
+  }
+
+  .home-hero-content {
+    padding-inline: 0.25rem;
+  }
+
+  .home-hero-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .home-hero-stats {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem 0.75rem;
+  }
+
+  .home-hero-stats dt {
+    letter-spacing: 1px;
+  }
+
+  .home-hero-slices {
+    pointer-events: none;
+  }
+
+  .home-hero-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    pointer-events: auto;
+  }
+
+  .home-hero-picker button {
+    min-height: 44px;
+    font-size: 0.75rem;
+    background: #010a13d9;
+  }
+
+  .home-hero-picker button[aria-pressed="true"] {
+    border-color: #c8a84b;
+    color: #f0d488;
+  }
+
+  .home-map,
+  .home-lanes,
+  .abilities-section,
+  .home-lanes-content {
+    min-height: 0;
+  }
+
+  .home-map,
+  .home-lanes,
+  .abilities-section {
+    padding-block: 2.75rem;
+  }
+
+  .home-map h2,
+  .home-lanes h2,
+  .abilities-section h2 {
+    font-size: clamp(1.65rem, 6.4vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .home-map-tabs [role="tab"],
+  .home-ability-tabs [role="tab"] {
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    white-space: normal;
+  }
+
+  .home-lane-controls {
+    gap: 0.5rem;
+  }
+
+  .home-lane-controls button {
+    width: clamp(44px, 13vw, 64px);
+  }
+
+  .home-lane-controls button img {
+    width: 100%;
+    height: auto;
+  }
+
+  .home-lanes-map {
+    margin-top: 1.5rem;
+  }
+
+  .champion-page-header {
+    padding: calc(var(--header-height) + 1rem) 0 1rem !important;
+  }
+
+  .champion-page-header .page-title {
+    margin-bottom: 1.25rem !important;
+    font-size: clamp(1.55rem, 7vw, 2.5rem) !important;
+    letter-spacing: 2px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .champion-toolbar {
+    gap: 0.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .champion-toolbar .search-wrapper {
+    min-width: 0;
+  }
+
+  .champion-toolbar .view-btn {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0.5rem !important;
+  }
+
+  .champion-role-filters {
+    gap: 0.375rem;
+  }
+
+  .champion-role-filters .role-item {
+    min-height: 44px;
+    gap: 0.375rem;
+    padding-inline: 0.625rem;
+    font-size: 0.7rem;
+    letter-spacing: 0;
+  }
+
+  .champion-role-filters img {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .champion-catalog {
+    padding-block: 1rem 2rem;
+  }
+
+  .champion-grid {
+    gap: 0.625rem;
+  }
+
+  .champion-card-wrapper {
+    height: auto !important;
+    max-width: none !important;
+    aspect-ratio: 3 / 4;
+  }
+
+  .champion-card-wrapper .champion-info {
+    padding: 0.5rem !important;
+  }
+
+  .champion-card-wrapper .champion-name {
+    font-size: 0.75rem !important;
+    letter-spacing: 1px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .lol-list-item {
+    display: grid !important;
+    grid-template-columns: 3.125rem minmax(0, 1fr);
+    gap: 0.375rem 0.75rem !important;
+    padding: 0.625rem !important;
+  }
+
+  .lol-list-item .tags-container {
+    grid-column: 2;
+    flex-wrap: wrap;
+    margin-inline-start: 0;
+  }
+
+  .lol-list-item .champion-details {
+    overflow-wrap: anywhere;
+  }
+
+  .champion-details-wrapper {
+    min-height: 0 !important;
+    padding-top: var(--header-height);
+  }
+
+  .champion-viewport,
+  .champion-panel,
+  .champion-scene,
+  .champion-scene-section {
+    position: relative;
+    inset: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .champion-panel,
+  .champion-scene-section {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  .champion-desktop-nav,
+  .champion-scene-intro {
+    display: none;
+  }
+
+  .champion-mobile-nav {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 31;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding: 0.375rem 0.75rem;
+    background: #010a13;
+    border-bottom: 1px solid #c8a84b33;
+  }
+
+  .champion-mobile-nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.375rem;
+    border-radius: 0.25rem;
+    background: #c8a84b12;
+    color: #f0d488;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .champion-scene-art {
+    bottom: auto;
+    height: min(62vw, 20rem);
+  }
+
+  .champion-scene-art img {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #champion-overview,
+  #champion-details,
+  .champion-scene #abilities {
+    min-height: 0;
+  }
+
+  #champion-details {
+    position: relative;
+    padding-top: min(48vw, 15rem);
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  #champion-details,
+  #abilities,
+  #skins {
+    scroll-margin-top: 4rem;
+  }
+
+  #champion-details h1 {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .champion-lore {
+    display: block;
+  }
+
+  .champion-stat-card {
+    min-width: 0;
+    flex: 1 1 7.5rem;
+    padding-inline: 0.75rem;
+  }
+
+  .champion-scene #abilities {
+    padding-block: 1.5rem;
+  }
+
+  .champion-ability-content {
+    transform: none !important;
+  }
+
+  .champion-ability-copy {
+    min-height: 0;
+    margin-top: 1.25rem;
+  }
+
+  .champion-ability-description {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .champion-skins-anchor {
+    min-height: 15rem;
+  }
+
+  .champion-skins-section {
+    min-height: max(27rem, 65svh);
+  }
+
+  .items-page {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  .items-sidebar-col {
+    display: none;
+  }
+
+  .items-main {
+    padding: calc(var(--header-height) + 1rem) 0.75rem 1.5rem !important;
+  }
+
+  .items-topbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .items-topbar .items-search-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .items-topbar .items-search {
+    min-height: 44px;
+    font-size: 1rem !important;
+  }
+
+  .items-topbar .sort-select,
+  .mobile-item-filters,
+  .mobile-item-close {
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 0;
+  }
+
+  .items-topbar .sort-select {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .mobile-item-filter-sheet {
+    max-height: 82dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .mobile-item-filter-sheet .item-sidebar {
+    padding: 0 !important;
+  }
+
+  .mobile-item-filter-sheet .sidebar-tag-row {
+    min-height: 44px;
+  }
+
+  .item-grid-wrap {
+    grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)) !important;
+    gap: 0.25rem !important;
+  }
+
+  .item-popover {
+    inset: auto 0.75rem max(0.75rem, env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-height: min(68dvh, 32rem) !important;
+    overscroll-behavior: contain;
+  }
+
+  .item-popover .pop-header {
+    padding-right: 2.75rem;
+  }
+
+  .mobile-item-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .rune-directory {
+    height: auto;
+    padding-top: var(--header-height);
+  }
+
+  .rune-directory-list {
+    flex-direction: column;
+  }
+
+  .rune-directory-card {
+    min-height: clamp(7.5rem, 26vw, 10rem);
+    flex: none;
+  }
+
+  .rune-directory-label {
+    inset: 0.5rem 0.5rem 0.5rem auto;
+    width: min(66%, 19rem);
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .rune-path-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .rune-path-back {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-bottom: 0.375rem;
+    color: #c8bea5;
+  }
+
+  .rune-path-header {
+    gap: 0.75rem;
+  }
+
+  .rune-path-emblem {
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+
+  .rune-path-emblem img {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .rune-path-choice {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rune-slot {
+    padding-block: 0.625rem;
+  }
+
+  .rune-keystone-slot {
+    padding-top: 1.875rem;
+  }
+
+  .rune-slot-nodes {
+    gap: 0.625rem;
+    margin-left: 3.25rem;
+  }
+
+  .rune-slot-label,
+  .rune-slot-divider {
+    left: 3.25rem;
+  }
+
+  .rune-rail-dot {
+    left: -1.6875rem;
+  }
+
+  .rune-node-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rune-node-icon img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .rune-node-keystone {
+    width: 54px;
+    height: 54px;
+  }
+
+  .rune-node-keystone img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rune-info {
+    padding: 1rem;
+    overflow-wrap: anywhere;
+  }
+
+  .rune-info-header {
+    gap: 0.75rem;
+  }
+
+  .rune-info-header > div:first-child {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .rune-info-header > div:first-child > span:last-child {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .not-found-page {
+    padding-top: max(19rem, 48svh);
+  }
+
+  .not-found-heading {
+    inset-inline: 0.75rem;
+    top: var(--header-height);
+    height: 42svh;
+  }
+
+  .not-found-heading > span {
+    scale: 1 1.45;
+  }
+
+  .not-found-art {
+    top: var(--header-height);
+    right: -23%;
+    height: min(54svh, 29rem);
+  }
+
+  .not-found-home {
+    margin-left: 0;
+  }
+
+  .not-found-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .not-found-links a {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 64px;
+    gap: 0.75rem;
+  }
+}

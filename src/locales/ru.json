@@ -1,4 +1,6 @@
 {
+  "item_filters": "Фильтры",
+  "item_close": "Закрыть описание предмета",
   "catalog_unavailable": "Не удалось загрузить каталог.",
   "catalog_retry": "Повторить",
   "quick_actions_label": "Быстрые действия",

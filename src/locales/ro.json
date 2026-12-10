@@ -1,4 +1,6 @@
 {
+  "item_filters": "Filtre",
+  "item_close": "Închide detaliile obiectului",
   "catalog_unavailable": "Catalogul nu a putut fi încărcat.",
   "catalog_retry": "Încearcă din nou",
   "quick_actions_label": "Acțiuni rapide",

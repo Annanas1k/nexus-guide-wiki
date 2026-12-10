@@ -1,6 +1,8 @@
 'use client'
 
 import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
   Select,
@@ -12,6 +14,7 @@ import {
 } from '@/components/ui/select'
 import { useMemo, useCallback } from 'react'
 import { useParams, useRouter } from 'next/navigation'
+import { useCompactLayout } from '@/hooks/useCompactLayout'
 import { useCatalogResource } from '@/hooks/useCatalogResource'
 import { ItemSidebar } from '@/components/shared/items/ItemSidebar'
 import { ItemSectionAccordion } from '@/components/shared/items/ItemSectionAccordion'
@@ -21,6 +24,7 @@ import { useCatalogSearchParams } from '../../hooks/useCatalogSearchParams'
 
 export const ItemsPage = () => {
   const { t } = useTranslation()
+  const compact = useCompactLayout()
   const { data, loading, version, error, reload } = useCatalogResource('items')
   const { items, itemTree } = data ?? {}
   const { section } = useParams()
@@ -144,11 +148,12 @@ export const ItemsPage = () => {
 
   const handleSectionClick = (header) => {
     const slug = header.toLowerCase()
-    if (activeSection === slug) {
-      router.replace('/items')
-    } else {
-      router.push(`/items/${encodeURIComponent(slug)}`)
-    }
+    const nextPath = activeSection === slug ? '/items' : `/items/${encodeURIComponent(slug)}`
+    const query = compact ? searchParams.toString() : ''
+    const href = query ? `${nextPath}?${query}` : nextPath
+    const options = compact ? { scroll: false } : undefined
+    if (activeSection === slug) router.replace(href, options)
+    else router.push(href, options)
   }
 
   if (loading && !data)
@@ -257,6 +262,17 @@ export const ItemsPage = () => {
               onChange={(e) => setSearch(e.target.value)}
             />
           </div>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button type="button" variant="outline" className="mobile-item-filters hidden">
+                {t('item_filters')}{selectedTags.size > 0 ? ` (${selectedTags.size})` : ''}
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="bottom" aria-describedby={undefined} className="mobile-item-filter-sheet">
+              <SheetTitle>{t('item_filters')}</SheetTitle>
+              <ItemSidebar selectedTags={selectedTags} onTagToggle={onTagToggle} onClear={onClear} />
+            </SheetContent>
+          </Sheet>
           <Select value={sort} onValueChange={setSort}>
             <SelectTrigger
               className="sort-select h-auto"

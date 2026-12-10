@@ -67,7 +67,7 @@ const SlotDivider = () => (
   <span
     aria-hidden="true"
     className={cn(
-      'absolute top-0 right-2 left-[76px] h-px bg-linear-to-r from-[#c8a84b]/70 via-[#c8a84b]/30 to-transparent',
+      'rune-slot-divider absolute top-0 right-2 left-[76px] h-px bg-linear-to-r from-[#c8a84b]/70 via-[#c8a84b]/30 to-transparent',
       'before:absolute before:top-1/2 before:left-0 before:size-[5px] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:border before:border-[#c8a84b]/70 before:bg-[#05070a]',
     )}
   />
@@ -89,7 +89,7 @@ const RuneInfo = ({ rune, path, slotLabel, reduceMotion }) => {
   return (
     <article
       aria-live="polite"
-      className="relative w-full max-w-[550px] overflow-hidden rounded-lg border border-white/8 bg-[#05070a]/70 p-6 shadow-[0_24px_70px_#000000b0] backdrop-blur-md sm:p-7"
+      className="rune-info relative w-full max-w-[550px] overflow-hidden rounded-lg border border-white/8 bg-[#05070a]/70 p-6 shadow-[0_24px_70px_#000000b0] backdrop-blur-md sm:p-7"
     >
       {/* fir de lumina colorata sus */}
       <span
@@ -108,7 +108,7 @@ const RuneInfo = ({ rune, path, slotLabel, reduceMotion }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.22, ease: ENTRANCE_EASE }}
         >
-          <header className="relative mb-6 flex items-center gap-5">
+          <header className="rune-info-header relative mb-6 flex items-center gap-5">
             <div className="relative flex size-[92px] shrink-0 items-center justify-center">
               <span
                 aria-hidden="true"
@@ -196,7 +196,7 @@ export const RunePathPage = ({ path: initialPath, pathLinks, runeId }) => {
   return (
     <div
       className={cn(
-        'relative isolate flex min-h-dvh flex-col overflow-hidden bg-black font-[Syne,Rajdhani,sans-serif]',
+        'rune-path-page relative isolate flex min-h-dvh flex-col overflow-hidden bg-black font-[Syne,Rajdhani,sans-serif]',
         '[--rune-glow:color-mix(in_srgb,var(--rune-accent)_35%,transparent)]',
         PATH_COLORS[path.id] || PATH_COLORS[8000],
       )}
@@ -218,19 +218,19 @@ export const RunePathPage = ({ path: initialPath, pathLinks, runeId }) => {
       />
 
       {/* ---------- CONTINUT ---------- */}
-      <div className="mx-auto grid w-full flex-1 grid-cols-1 content-start justify-items-center gap-8 px-4 pb-8 pt-[calc(var(--header-height)+16px)] sm:px-6 lg:grid-cols-[minmax(0,450px)_minmax(0,450px)] lg:justify-start lg:justify-items-start lg:gap-8 lg:pl-[200px] lg:pt-[max(calc(var(--header-height)+16px),12dvh)]">
+      <div className="rune-path-content mx-auto grid w-full flex-1 grid-cols-1 content-start justify-items-center gap-8 px-4 pb-8 pt-[calc(var(--header-height)+16px)] sm:px-6 lg:grid-cols-[minmax(0,450px)_minmax(0,450px)] lg:justify-start lg:justify-items-start lg:gap-8 lg:pl-[200px] lg:pt-[max(calc(var(--header-height)+16px),12dvh)]">
         {/* ===== Antet + sina ===== */}
         <div className="flex w-full max-w-[490px] lg:max-w-none flex-col">
           <Link
             href="/runes"
-            className="mb-5 w-fit cursor-pointer text-[12px] text-[#c8bea5]/55 transition-colors hover:text-(--rune-accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--rune-accent)"
+            className="rune-path-back mb-5 w-fit cursor-pointer text-[12px] text-[#c8bea5]/55 transition-colors hover:text-(--rune-accent) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--rune-accent)"
           >
             ← {t('rune_paths', { defaultValue: 'Rune Paths' })}
           </Link>
 
           {/* Cercul caii + selector de cai */}
-          <div className="flex items-center gap-5">
-            <div className="relative flex size-16 shrink-0 items-center justify-center rounded-full border border-(--rune-accent)/70 bg-black/60 shadow-[0_0_26px_var(--rune-glow),inset_0_0_12px_#000000a0]">
+          <div className="rune-path-header flex items-center gap-5">
+            <div className="rune-path-emblem relative flex size-16 shrink-0 items-center justify-center rounded-full border border-(--rune-accent)/70 bg-black/60 shadow-[0_0_26px_var(--rune-glow),inset_0_0_12px_#000000a0]">
               <span aria-hidden="true" className="absolute -inset-1.5 rounded-full border border-(--rune-accent)/25" />
               <img className="size-9 object-contain drop-shadow-[0_0_8px_var(--rune-accent)]" src={`${DDRAGON}${path.icon}`} alt="" />
             </div>
@@ -250,7 +250,7 @@ export const RunePathPage = ({ path: initialPath, pathLinks, runeId }) => {
                       aria-label={name}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'group flex size-8 cursor-pointer items-center justify-center rounded-full border transition-[border-color,box-shadow,transform] duration-300',
+                        'rune-path-choice group flex size-8 cursor-pointer items-center justify-center rounded-full border transition-[border-color,box-shadow,transform] duration-300',
                         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--rune-accent)',
                         active
                           ? 'border-(--rune-accent)/80 shadow-[0_0_12px_var(--rune-glow)]'
@@ -285,7 +285,7 @@ export const RunePathPage = ({ path: initialPath, pathLinks, runeId }) => {
               return (
                 <Motion.section
                   key={`${path.id}-${slotIdx}`}
-                  className={cn('relative', isFirst ? 'pt-10 pb-8' : 'py-7')}
+                  className={cn('rune-slot relative', isFirst ? 'rune-keystone-slot pt-10 pb-8' : 'py-7')}
                   aria-label={isFirst ? 'Keystone' : `Slot ${slotIdx}`}
                   initial={reduceMotion ? false : { opacity: 0.55, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -300,7 +300,7 @@ export const RunePathPage = ({ path: initialPath, pathLinks, runeId }) => {
                   {!isFirst && <SlotDivider />}
 
                   {isFirst && (
-                    <div className="absolute top-2.5 right-2 left-[76px] flex items-center gap-3">
+                    <div className="rune-slot-label absolute top-2.5 right-2 left-[76px] flex items-center gap-3">
                       <span className="text-[11px] tracking-[0.16em] text-(--rune-accent)/85 uppercase">
                         {t('rune_keystones', { defaultValue: 'Keystones' })}
                       </span>
@@ -308,12 +308,12 @@ export const RunePathPage = ({ path: initialPath, pathLinks, runeId }) => {
                     </div>
                   )}
 
-                  <div className="relative ml-[76px] flex flex-wrap items-center gap-4">
+                  <div className="rune-slot-nodes relative ml-[76px] flex flex-wrap items-center gap-4">
                     {/* nodul de pe sina */}
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'absolute top-1/2 -left-[51px] size-3.5 -translate-y-1/2 rounded-full border-2 transition-[background-color,box-shadow,border-color] duration-300',
+                        'rune-rail-dot absolute top-1/2 -left-[51px] size-3.5 -translate-y-1/2 rounded-full border-2 transition-[background-color,box-shadow,border-color] duration-300',
                         hasActive
                           ? 'border-(--rune-accent) bg-(--rune-accent) shadow-[0_0_14px_var(--rune-accent)]'
                           : 'border-(--rune-accent)/60 bg-[#0a0d14]',

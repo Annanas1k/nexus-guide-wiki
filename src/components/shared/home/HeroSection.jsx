@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useCompactLayout } from '@/hooks/useCompactLayout'
 import {
   AnimatePresence,
   MotionConfig,
@@ -93,6 +94,7 @@ export const HeroSection = () => {
     target.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' })
   }
 
+  const compact = useCompactLayout()
   const titleWords = [
     ...t('hero_title_part1').split(' ').map((w) => ({ w, accent: false })),
     ...t('hero_title_accent').split(' ').map((w) => ({ w, accent: true })),
@@ -109,13 +111,14 @@ export const HeroSection = () => {
     <MotionConfig reducedMotion="user">
       <section
         onPointerMove={handlePointerMove}
-        className="relative min-h-svh overflow-hidden bg-[#010a13] text-[#f8f9fa]"
+        className="home-hero relative min-h-svh overflow-hidden bg-[#010a13] text-[#f8f9fa]"
       >
         {/* ===== Felii cu campioni: luminoase, se extind la hover / click ===== */}
         <div
           role="group"
           aria-label={t('hero_slices', { defaultValue: 'Featured champions' })}
-          className="absolute inset-y-0 -left-[4vw] -right-[4vw] flex"
+          aria-hidden={compact || undefined}
+          className="home-hero-slices absolute inset-y-0 -left-[4vw] -right-[4vw] flex"
         >
           {CHAMPIONS.map((c, i) => {
             const isActive = i === active
@@ -125,6 +128,7 @@ export const HeroSection = () => {
                 key={c.id}
                 type="button"
                 aria-label={c.name}
+                tabIndex={compact ? -1 : undefined}
                 aria-pressed={isActive}
                 onClick={() => setActive(i)}
                 onPointerEnter={(e) => e.pointerType === 'mouse' && selectSoon(i)}
@@ -170,11 +174,11 @@ export const HeroSection = () => {
         </div>
 
         {/* Gradient doar jos (pentru text) și foarte discret sus (pentru header) */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[62%] bg-gradient-to-t from-[#010a13] via-[#010a13]/65 to-transparent" />
+        <div className="home-hero-scrim pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[62%] bg-gradient-to-t from-[#010a13] via-[#010a13]/65 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#010a13]/60 to-transparent" />
 
         {/* ===== Conținut: simplu, ancorat jos-stânga ===== */}
-        <div className="pointer-events-none relative z-20 flex min-h-svh flex-col justify-end pb-6 pt-[calc(var(--header-height)+1.5rem)] sm:pb-8">
+        <div className="home-hero-content pointer-events-none relative z-20 flex min-h-svh flex-col justify-end pb-6 pt-[calc(var(--header-height)+1.5rem)] sm:pb-8">
           <div className={CONTAINER}>
             <div className="max-w-[620px]">
               <Motion.div
@@ -186,7 +190,7 @@ export const HeroSection = () => {
                 {t('hero_eyebrow')}
               </Motion.div>
 
-              <h1 className="mb-4 text-[clamp(2.25rem,6vw,4.5rem)] font-bold uppercase leading-[1.05] [text-shadow:0_2px_24px_rgba(1,10,19,0.85)]">
+              <h1 className="home-hero-title mb-4 text-[clamp(2.25rem,6vw,4.5rem)] font-bold uppercase leading-[1.05] [text-shadow:0_2px_24px_rgba(1,10,19,0.85)]">
                 {titleWords.map(({ w, accent }, i) => (
                   <span
                     key={`${w}-${i}`}
@@ -205,7 +209,7 @@ export const HeroSection = () => {
               </h1>
 
               <Motion.p
-                className="mb-7 max-w-[520px] text-base font-light text-[#f0e6d2]/85 [text-shadow:0_1px_16px_rgba(1,10,19,0.9)] sm:text-lg"
+                className="home-hero-description mb-7 max-w-[520px] text-base font-light text-[#f0e6d2]/85 [text-shadow:0_1px_16px_rgba(1,10,19,0.9)] sm:text-lg"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease, delay: 0.8 }}
@@ -248,12 +252,12 @@ export const HeroSection = () => {
 
             {/* Bară subțire jos: statistici (stânga) + campionul curent (dreapta) */}
             <Motion.div
-              className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#f0e6d2]/15 pt-4"
+              className="home-hero-summary mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#f0e6d2]/15 pt-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 1.1 }}
             >
-              <dl className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <dl className="home-hero-stats flex flex-wrap items-center gap-x-6 gap-y-2">
                 {stats.map(({ key, node }, i) => (
                   <div
                     key={key}
@@ -266,6 +270,21 @@ export const HeroSection = () => {
                   </div>
                 ))}
               </dl>
+
+              <div className="home-hero-picker hidden" aria-label={t('hero_slices', { defaultValue: 'Featured champions' })} role="group">
+                {CHAMPIONS.map((featured, index) => (
+                  <Button
+                    key={featured.id}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    aria-pressed={active === index}
+                    onClick={() => setActive(index)}
+                  >
+                    {featured.name}
+                  </Button>
+                ))}
+              </div>
 
               <div className="pointer-events-auto min-h-6">
                 <AnimatePresence mode="wait" initial={false}>

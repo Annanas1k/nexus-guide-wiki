@@ -11,9 +11,9 @@ export const LanesSection = () => {
   const lane = lanesData.lanes.find((l) => l.id === active)
 
   return (
-    <section className="flex min-h-svh items-center py-12" style={{ background: '#010a13', color: '#f0e6d2', overflow: 'hidden' }}>
+    <section className="home-lanes flex min-h-svh items-center py-12" style={{ background: '#010a13', color: '#f0e6d2', overflow: 'hidden' }}>
       <div className="mx-auto w-full max-w-[1500px] px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-wrap -mx-3 [&>*]:px-3 items-center min-h-[75vh]">
+        <div className="home-lanes-content flex flex-wrap -mx-3 [&>*]:px-3 items-center min-h-[75vh]">
           {/* COLOANA STÂNGA: Control Panel */}
           <div className="w-full min-[992px]:w-5/12 text-center min-[992px]:text-start">
             <h2
@@ -33,7 +33,7 @@ export const LanesSection = () => {
                 if (value) setActive(value)
               }}
               aria-label={t('lanes_header')}
-              className="w-full flex-wrap justify-center gap-4 min-[992px]:justify-start"
+              className="home-lane-controls w-full flex-wrap justify-center gap-4 min-[992px]:justify-start"
             >
               {lanesData.lanes.map((l) => (
                 <ToggleGroupItem
@@ -67,7 +67,7 @@ export const LanesSection = () => {
             </ToggleGroup>
           </div>
 
-          <div className="w-full min-[992px]:w-7/12 relative text-center mt-12 min-[992px]:mt-0">
+          <div className="home-lanes-map w-full min-[992px]:w-7/12 relative text-center mt-12 min-[992px]:mt-0">
             <Motion.div
               className="relative mx-auto aspect-[3288/2100] w-full max-w-[832px] motion-reduce:[clip-path:none]!"
               style={{ maskImage: 'radial-gradient(circle, black 70%, transparent 100%)' }}

@@ -1,10 +1,11 @@
 'use client'
 
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { motion as Motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react'
+import { motion as Motion, useMotionValue, useMotionValueEvent, useInView, useReducedMotion, useScroll } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+import { useCompactLayout } from '@/hooks/useCompactLayout'
 import { ChampionDetailsScene } from '@/components/shared/champion/ChampionDetailsScene'
 const ChampionDetailsSkins = lazy(() =>
   import('@/components/shared/champion/ChampionDetailsSkins').then((module) => ({ default: module.ChampionDetailsSkins })),
@@ -29,14 +30,14 @@ function updateSectionHash(id, method = 'replaceState') {
   if (window.location.hash !== hash) window.history[method](null, '', hash)
 }
 
-function SectionPanel({ active, underneath, children, reduce }) {
+function SectionPanel({ active, underneath, children, reduce, compact }) {
   const visible = active || underneath
 
   return (
     <Motion.div
-      inert={!active}
+      inert={!active && !compact}
       className={cn(
-        'absolute inset-0 overflow-y-auto bg-[#010a13]',
+        'champion-panel absolute inset-0 overflow-y-auto bg-[#010a13]',
         active ? 'z-20' : 'pointer-events-none',
         underneath && 'z-10',
       )}
@@ -52,8 +53,11 @@ function SectionPanel({ active, underneath, children, reduce }) {
 export function ChampionSections({ champion, version }) {
   const { t } = useTranslation()
   const reduce = useReducedMotion()
+  const compact = useCompactLayout()
   const trackRef = useRef(null)
   const viewportRef = useRef(null)
+  const skinsRef = useRef(null)
+  const skinsNearby = useInView(skinsRef, { once: true, margin: '160px' })
   const currentSection = useRef(null)
   const hasSkins = champion.skins.some((skin) => !skin.parentSkin)
   const available = useMemo(() => sections.slice(reduce ? 1 : 0, hasSkins ? undefined : -1), [hasSkins, reduce])
@@ -92,7 +96,7 @@ export function ChampionSections({ champion, version }) {
   }, [available, introProgress, lastIndex, reduce])
 
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
-    if (!currentSection.current) return
+    if (compact || !currentSection.current) return
 
     const index = Math.round(progress * lastIndex)
     const id = available[index].id
@@ -115,6 +119,8 @@ export function ChampionSections({ champion, version }) {
   }, [available, lastIndex, select])
 
   useEffect(() => {
+    if (compact) return
+
     function syncFromHash() {
       const requested = window.location.hash.slice(1)
       const index = available.findIndex(({ id }) => id === requested)
@@ -132,12 +138,17 @@ export function ChampionSections({ champion, version }) {
     syncFromHash()
     window.addEventListener('hashchange', syncFromHash)
     return () => window.removeEventListener('hashchange', syncFromHash)
-  }, [available, goTo, reduce])
+  }, [available, compact, goTo, reduce])
 
   return (
     <div ref={trackRef} className="champion-details-wrapper relative bg-[#010a13]" style={{ minHeight: `${available.length * 100}svh` }}>
-      <div ref={viewportRef} className="sticky top-0 isolate h-svh overflow-hidden">
-        <SectionPanel active={activePanel === 'champion'} underneath={previousPanel === 'champion'} reduce={reduce}>
+      <div ref={viewportRef} className="champion-viewport sticky top-0 isolate h-svh overflow-hidden">
+        <nav aria-label={t('champion_sections', { defaultValue: 'Champion sections' })} className="champion-mobile-nav hidden">
+          {sections.slice(1, hasSkins ? undefined : -1).map(({ id, label }) => (
+            <a key={id} href={`#${id}`}>{t(label)}</a>
+          ))}
+        </nav>
+        <SectionPanel active={activePanel === 'champion'} underneath={previousPanel === 'champion'} reduce={reduce} compact={compact}>
           <ChampionDetailsScene
             champion={champion}
             version={version}
@@ -145,26 +156,31 @@ export function ChampionSections({ champion, version }) {
             active={activePanel === 'champion'}
             progress={introProgress}
             reduce={reduce}
+            compact={compact}
             transition={{ duration: reduce ? 0 : transitionDuration, ease: transitionEase }}
             onDetails={() => goTo(1, true)}
           />
         </SectionPanel>
-        {hasSkins && skinsVisited && (
-          <SectionPanel active={active === 'skins'} underneath={previousPanel === 'skins'} reduce={reduce}>
-            <Suspense fallback={
-              <p role="status" className="grid h-full place-items-center text-[#f0e6d2]">
-                {t('skin_image_loading')}
-              </p>
-            }>
-              <ChampionDetailsSkins champion={champion} active={active === 'skins'} />
-            </Suspense>
-          </SectionPanel>
+        {hasSkins && (
+          <div ref={skinsRef} id={compact || !skinsVisited ? 'skins' : undefined} className="champion-skins-anchor">
+            {(compact ? skinsNearby : skinsVisited) && (
+              <SectionPanel active={active === 'skins'} underneath={previousPanel === 'skins'} reduce={reduce} compact={compact}>
+                <Suspense fallback={
+                  <p role="status" className="grid min-h-32 place-items-center text-[#f0e6d2]">
+                    {t('skin_image_loading')}
+                  </p>
+                }>
+                  <ChampionDetailsSkins champion={champion} active={compact || active === 'skins'} compact={compact} />
+                </Suspense>
+              </SectionPanel>
+            )}
+          </div>
         )}
 
         <TooltipProvider delayDuration={200}>
           <nav
             aria-label={t('champion_sections', { defaultValue: 'Champion sections' })}
-            className="absolute top-[calc(var(--header-height)+3.5rem)] left-1/2 z-30 flex -translate-x-1/2 gap-2 md:top-1/2 md:left-3 md:-translate-y-1/2 md:translate-x-0 md:flex-col md:gap-3 lg:left-5"
+            className="champion-desktop-nav absolute top-[calc(var(--header-height)+3.5rem)] left-1/2 z-30 flex -translate-x-1/2 gap-2 md:top-1/2 md:left-3 md:-translate-y-1/2 md:translate-x-0 md:flex-col md:gap-3 lg:left-5"
           >
             <span
               aria-hidden="true"

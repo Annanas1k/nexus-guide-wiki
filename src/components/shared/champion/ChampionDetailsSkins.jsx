@@ -50,7 +50,7 @@ function SkinSplash({ src, fallback, label }) {
   )
 }
 
-export const ChampionDetailsSkins = ({ champion, active = true }) => {
+export const ChampionDetailsSkins = ({ champion, active = true, compact = false }) => {
   const { t } = useTranslation()
   const reduce = useReducedMotion()
   const ringId = useId()
@@ -98,10 +98,10 @@ export const ChampionDetailsSkins = ({ champion, active = true }) => {
   return (
     <MotionConfig reducedMotion="user">
       <section
-        id="skins"
+        id={compact ? undefined : 'skins'}
         ref={sectionRef}
         aria-labelledby={`${ringId}-heading`}
-        className="relative flex min-h-[max(100svh,34rem)] flex-col overflow-hidden bg-[#010a13]"
+        className="champion-skins-section relative flex min-h-[max(100svh,34rem)] flex-col overflow-hidden bg-[#010a13]"
       >
         <h2 id={`${ringId}-heading`} className="sr-only">{t('avaible_skins')}</h2>
         {/* ===== Splash pe tot ecranul ===== */}

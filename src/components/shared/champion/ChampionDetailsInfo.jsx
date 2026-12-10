@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next'
 
 function StatBox({ label, value }) {
   return (
-    <div className="min-w-[150px] border border-[rgba(200,168,75,0.2)] bg-[rgba(1,10,19,0.6)] px-5 py-2.5 text-left">
+    <div className="champion-stat-card min-w-[150px] border border-[rgba(200,168,75,0.2)] bg-[rgba(1,10,19,0.6)] px-5 py-2.5 text-left">
       <span className="block text-[0.65rem] font-extrabold uppercase tracking-[1px] text-[#777]">
         {label}
       </span>
@@ -31,7 +31,7 @@ export const ChampionDetailsInfo = ({ champion, progress, showDetails, onDetails
       {/* ===== Ecranul 1: titlu + nume, centrat jos ===== */}
       <Motion.div
         style={{ opacity: introOpacity, y: introY }}
-        className="pointer-events-none absolute inset-x-0 bottom-[12svh] z-20 flex flex-col items-center px-4 text-center"
+        className="champion-scene-intro pointer-events-none absolute inset-x-0 bottom-[12svh] z-20 flex flex-col items-center px-4 text-center"
       >
         <div aria-hidden="true" className="flex items-center gap-4">
           <span className="h-px w-8 bg-[#c8a84b]/60 sm:w-20" />
@@ -71,7 +71,7 @@ export const ChampionDetailsInfo = ({ champion, progress, showDetails, onDetails
         <div className="mx-auto w-full px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]">
           <div className="-mx-3 flex flex-wrap items-end pb-8 pt-[var(--header-height)] [&>*]:px-3 min-[992px]:pb-12">
             {/* Stânga: titlu, nume, lore, stat boxes */}
-            <div className="mb-6 w-full min-[992px]:mb-0 min-[992px]:w-7/12">
+            <div className="champion-lore-column mb-6 w-full min-[992px]:mb-0 min-[992px]:w-7/12">
               <p
                 className="mb-[5px] text-[1.2rem] font-extrabold uppercase italic tracking-[4px] text-[#c8a84b]"
               >
@@ -90,7 +90,7 @@ export const ChampionDetailsInfo = ({ champion, progress, showDetails, onDetails
               />
 
               <p
-                className="line-clamp-5 max-w-[550px] text-base leading-[1.7] text-[#a09b8c] min-[992px]:line-clamp-none min-[992px]:text-[1.1rem]"
+                className="champion-lore line-clamp-5 max-w-[550px] text-base leading-[1.7] text-[#a09b8c] min-[992px]:line-clamp-none min-[992px]:text-[1.1rem]"
               >
                 {champion.lore}
               </p>

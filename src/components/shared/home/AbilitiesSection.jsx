@@ -35,7 +35,7 @@ export const AbilitiesSection = () => {
         </h2>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-10">
-          <TabsList variant="line" aria-labelledby="abilities-heading" className="mx-auto h-auto! max-w-full flex-wrap gap-x-4">
+          <TabsList variant="line" aria-labelledby="abilities-heading" className="home-ability-tabs mx-auto h-auto! max-w-full flex-wrap gap-x-4">
             {panels.map((tab) => (
               <TabsTrigger
                 key={tab}

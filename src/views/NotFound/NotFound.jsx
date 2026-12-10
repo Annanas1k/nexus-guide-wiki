@@ -26,11 +26,11 @@ export default function NotFound() {
     <section
       lang="en"
       aria-labelledby="not-found-title"
-      className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_35%,#6657ff_0%,#4a3cf0_45%,#3a2fcf_100%)] pt-[60svh]"
+      className="not-found-page relative flex min-h-svh flex-col justify-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_35%,#6657ff_0%,#4a3cf0_45%,#3a2fcf_100%)] pt-[60svh]"
     >
       <h1
         id="not-found-title"
-        className="@container pointer-events-none absolute inset-x-[20px] top-[40px] grid h-[70svh] select-none grid-cols-1 grid-rows-2 place-items-center overflow-hidden text-center font-black uppercase text-transparent"
+        className="not-found-heading @container pointer-events-none absolute inset-x-[20px] top-[40px] grid h-[70svh] select-none grid-cols-1 grid-rows-2 place-items-center overflow-hidden text-center font-black uppercase text-transparent"
         style={{ WebkitTextStroke: '2px rgba(255,255,255,0.72)' }}
       >
         <span className="block scale-y-[calc(40svh/19cqw)] whitespace-nowrap text-[19cqw] leading-none">404PAGE</span>
@@ -40,7 +40,7 @@ export default function NotFound() {
       </h1>
 
       <Motion.div
-        className="pointer-events-none absolute -top-[3svh] -right-[34%] z-[999] h-[96svh] sm:-right-[12%] lg:right-0 lg:h-[112svh]"
+        className="not-found-art pointer-events-none absolute -top-[3svh] -right-[34%] z-[999] h-[96svh] sm:-right-[12%] lg:right-0 lg:h-[112svh]"
         initial={reduce ? false : { x: 100 }}
         animate={{ x: 0 }}
         transition={{ type: 'spring', stiffness: 70, damping: 16 }}
@@ -66,7 +66,7 @@ export default function NotFound() {
         <Motion.div
           whileHover={reduce ? undefined : { x: 3, y: 3 }}
           whileTap={reduce ? undefined : { x: 5, y: 5 }}
-          className="ml-[18%] border-2 border-[#101014] bg-[#4a3cf0] p-1 shadow-[5px_5px_0_#101014] sm:ml-[24%]"
+          className="not-found-home ml-[18%] border-2 border-[#101014] bg-[#4a3cf0] p-1 shadow-[5px_5px_0_#101014] sm:ml-[24%]"
         >
           <Link
             href="/"
@@ -82,7 +82,7 @@ export default function NotFound() {
             variants={listVariants}
             initial={reduce ? false : 'hidden'}
             animate="show"
-            className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6"
+            className="not-found-links grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6"
           >
             {destinations.map((destination) => {
               const label = t(`nav_${destination}`)

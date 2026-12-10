@@ -1,4 +1,6 @@
 {
+  "item_filters": "Filtros",
+  "item_close": "Cerrar los detalles del objeto",
   "catalog_unavailable": "No se pudo cargar el catálogo.",
   "catalog_retry": "Volver a intentar",
   "quick_actions_label": "Acciones rápidas",

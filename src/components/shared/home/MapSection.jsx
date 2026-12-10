@@ -18,7 +18,7 @@ export const MapSection = () => {
       id="map-section"
       tabIndex={-1}
       aria-labelledby="map-heading"
-      className="flex min-h-svh items-center bg-[#010a13] py-16 text-[#f0e6d2] lg:py-24"
+      className="home-map flex min-h-svh items-center bg-[#010a13] py-16 text-[#f0e6d2] lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1600px] min-w-0 px-5 sm:px-8 lg:px-12">
         <header className="mb-8 text-center">
@@ -34,7 +34,7 @@ export const MapSection = () => {
           <TabsList
             variant="line"
             aria-labelledby="map-heading"
-            className="mx-auto h-auto! max-w-full flex-wrap gap-x-3 gap-y-2"
+            className="home-map-tabs mx-auto h-auto! max-w-full flex-wrap gap-x-3 gap-y-2"
           >
             {zones.map((zone) => (
               <TabsTrigger

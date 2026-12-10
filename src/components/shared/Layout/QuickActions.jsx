@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { useCompactLayout } from '@/hooks/useCompactLayout'
 import { useLanguageStore } from '@/stores/languageStore'
 import { supportedLocales } from '@/i18n'
 
@@ -35,6 +36,7 @@ function ActionTooltip({ children, label }) {
 
 export function QuickActions() {
   const { t } = useTranslation()
+  const compact = useCompactLayout()
   const locale = useLanguageStore(state => state.locale)
   const setLocale = useLanguageStore(state => state.setLocale)
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
@@ -45,7 +47,7 @@ export function QuickActions() {
       <div
         role="group"
         aria-label={t('quick_actions_label')}
-        className="fixed z-40 flex flex-col gap-1"
+        className="quick-actions fixed z-40 flex flex-col gap-1"
         style={{
           right: 'max(14px, env(safe-area-inset-right))',
           bottom: 'max(14px, env(safe-area-inset-bottom))',
@@ -60,7 +62,7 @@ export function QuickActions() {
             </PopoverTrigger>
           </ActionTooltip>
           <PopoverContent
-            side="top"
+            side={compact ? 'bottom' : 'top'}
             align="end"
             sideOffset={4}
             aria-label={languageLabel}
@@ -103,7 +105,7 @@ export function QuickActions() {
             type="button"
             variant="ghost"
             size="icon"
-            className={`${actionClass} opacity-50 hover:bg-transparent`}
+            className={`${actionClass} quick-action-theme opacity-50 hover:bg-transparent`}
             aria-disabled="true"
             aria-label={t('quick_actions_theme')}
           >
@@ -112,7 +114,7 @@ export function QuickActions() {
         </ActionTooltip>
 
         <ActionTooltip label={t('quick_actions_github')}>
-          <Button asChild variant="ghost" size="icon" className={actionClass}>
+          <Button asChild variant="ghost" size="icon" className={`${actionClass} quick-action-github`}>
             <a href="https://github.com/Annanas1k/react-LoL-wiki" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <FaGithub className="size-5" aria-hidden="true" />
             </a>

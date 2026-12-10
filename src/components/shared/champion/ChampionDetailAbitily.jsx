@@ -109,7 +109,7 @@ export const ChampionDetailsAbility = ({ champion, version, active, transition }
           initial={false}
           animate={{ y: active ? 0 : 64 }}
           transition={transition}
-          className="relative z-10 mx-auto flex w-full flex-1 flex-col px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]"
+          className="champion-ability-content relative z-10 mx-auto flex w-full flex-1 flex-col px-3 min-[576px]:max-w-[540px] min-[768px]:max-w-[720px] min-[992px]:max-w-[960px] min-[1200px]:max-w-[1140px] min-[1400px]:max-w-[1320px]"
         >
           <ChampionSectionTitle>{t('abilities')}</ChampionSectionTitle>
 
@@ -159,7 +159,7 @@ export const ChampionDetailsAbility = ({ champion, version, active, transition }
             </ToggleGroup>
 
             {/* Text: înălțime minimă fixă, ca să nu sară pagina la schimbare */}
-            <div className="relative mt-8 min-h-64 sm:mt-10">
+            <div className="champion-ability-copy relative mt-8 min-h-64 sm:mt-10">
               <AnimatePresence mode="wait" custom={direction} initial={false}>
                 <Motion.div
                   key={currentAbility.type}
@@ -179,7 +179,7 @@ export const ChampionDetailsAbility = ({ champion, version, active, transition }
                     {currentAbility.name}
                   </h3>
 
-                  <div className="relative max-h-[300px] overflow-y-auto pr-4 [scrollbar-color:#c8a84b_#010a13] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:bg-[#c8a84b] [&::-webkit-scrollbar-track]:bg-[#010a13] [&::-webkit-scrollbar]:w-1">
+                  <div className="champion-ability-description relative max-h-[300px] overflow-y-auto pr-4 [scrollbar-color:#c8a84b_#010a13] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:bg-[#c8a84b] [&::-webkit-scrollbar-track]:bg-[#010a13] [&::-webkit-scrollbar]:w-1">
                     <div
                       className="text-base leading-[1.6] text-[#a09b8c] [&_font]:!text-[#f0e6d2] [&_span]:!text-[#f0e6d2]"
                       dangerouslySetInnerHTML={{ __html: currentAbility.description }}
